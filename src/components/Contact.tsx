@@ -10,6 +10,13 @@ const links = [
   ...contact.profiles.map(({ label, url }) => ({ label, href: secureUrl(url), Icon: label === 'Instagram' ? Camera : label === 'LinkedIn' ? BriefcaseBusiness : ArrowUpRight })),
 ].flatMap(({ href, ...link }) => href ? [{ ...link, href }] : []);
 
+const examples = [
+  { label: 'Correo electrónico', value: 'hola@example.com', Icon: Mail },
+  { label: 'WhatsApp', value: '+34 XXX XXX XXX', Icon: MessageCircle },
+  { label: 'Instagram', value: '@tu.usuario', Icon: Camera },
+  { label: 'LinkedIn', value: 'Tu perfil profesional', Icon: BriefcaseBusiness },
+];
+
 export function Contact() {
   const [draft, setDraft] = useState('');
   const [status, setStatus] = useState('');
@@ -42,11 +49,24 @@ export function Contact() {
         <div>
           <FocusHeading as="h2">¿Contamos la próxima <em>historia de tu negocio?</em></FocusHeading>
           <p>Cuéntame qué quieres comunicar y qué necesita tu marca. A partir de ahí podemos definir el formato y el alcance del proyecto.</p>
-          {links.length > 0 && <ul className="contact-links">
-            {links.map(({ label, href, Icon }) => <li key={label}>
-              <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer"><Icon size={18} aria-hidden="true" /> {label}</a>
-            </li>)}
-          </ul>}
+          {links.length > 0 ? (
+            <ul className="contact-links">
+              {links.map(({ label, href, Icon }) => <li key={label}>
+                <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer"><Icon size={18} aria-hidden="true" /> {label}</a>
+              </li>)}
+            </ul>
+          ) : (
+            <>
+              <p className="label" id="contact-examples">Datos de ejemplo</p>
+              <ul className="contact-links" aria-labelledby="contact-examples">
+                {examples.map(({ label, value, Icon }) => <li key={label} className="contact-example">
+                  <Icon size={18} aria-hidden="true" />
+                  <span>{label}</span>
+                  <small>{value}</small>
+                </li>)}
+              </ul>
+            </>
+          )}
         </div>
         <form className="contact-form" aria-label="Consulta de proyecto" onSubmit={prepare}>
           <div className="form-grid">
