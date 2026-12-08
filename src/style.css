@@ -116,7 +116,6 @@ h1 em, h2 em { font-weight: 520; color: var(--olive); }
 
 .about-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(25px, 7vw, 110px); }
 .about-image { height: clamp(320px, 40vw, 560px); overflow: hidden; background: var(--olive); }
-.about-layout figcaption { margin-top: 10px; color: var(--muted); }
 .about-layout h2 em { display: block; }
 .about-name { position: relative; }
 .about-name-base { display: block; }
@@ -151,15 +150,25 @@ h1 em, h2 em { font-weight: 520; color: var(--olive); }
 
 .about-role { margin: 24px 0 18px; color: var(--olive); }
 .about-layout p:not(.label) { color: var(--muted); }
-.monogram {
-  position: relative; display: grid; place-items: center; height: 100%;
-  color: var(--paper); background: radial-gradient(ellipse at 68% 32%, #677154, #3b4633 57%, #252b21 100%);
+.portrait-placeholder {
+  position: relative;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  height: 100%;
+  color: var(--paper);
+  background: radial-gradient(ellipse at 68% 32%, #677154, #3b4633 57%, #252b21 100%);
+  font: 580 clamp(2.5rem, 5vw, 4.5rem)/1 var(--serif);
 }
-.monogram::before, .monogram::after { content: ''; pointer-events: none; }
-.monogram::before { position: absolute; inset: 18px; border: 1px solid #d7ddc459; }
-.monogram::after { position: absolute; width: 64%; aspect-ratio: 1; border: 1px solid #d7ddc459; border-radius: 50%; }
-.monogram strong { font: 650 clamp(5rem, 14vw, 12.5rem)/.82 var(--serif); letter-spacing: -.08em; }
-.monogram strong span { color: var(--sage); }
+.portrait-placeholder::before {
+  content: '';
+  position: absolute;
+  inset: clamp(14px, 2vw, 24px);
+  border: 1px dashed #d7ddc480;
+  pointer-events: none;
+}
+.portrait-placeholder svg { color: var(--sage); }
 
 .resume-layout { --date-column: clamp(75px, 12vw, 130px); }
 .resume-layout .editorial-intro { margin-block: 18px 0; }

@@ -12,7 +12,6 @@ export const identity = {
     'Me interesa lo que hace reconocible a cada negocio. Escuchar antes de grabar me ayuda a encontrar los detalles que mejor cuentan quién está detrás de una marca.',
   ],
   introduction: 'Vídeo y contenido para marcas, de la primera idea a la publicación.',
-  portraitNote: 'Monograma provisional. Retrato profesional pendiente.',
 };
 
 export const showreel = {

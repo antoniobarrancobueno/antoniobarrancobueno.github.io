@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, MotionConfig, useInView, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Download, FileText, Menu, Plus, X } from 'lucide-react';
+import { ArrowUpRight, Camera, Download, FileText, Menu, Plus, X } from 'lucide-react';
 import '@fontsource-variable/manrope/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
@@ -65,12 +65,18 @@ function About() {
     <section className="section shell" id="sobre-mi">
       <SectionTop index="02" title="Sobre mí" />
       <div className="about-layout">
-        <figure>
-          <motion.div className="about-image" initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)' }} whileInView={{ clipPath: 'inset(0 0 0% 0)' }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: reduce ? 0 : 0.65 }}>
-            <div className="monogram" aria-hidden="true"><strong>{identity.initials}<span>.</span></strong></div>
+        <motion.figure initial={reduce ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+          <motion.div
+            className="about-image"
+            variants={{ hidden: { clipPath: 'inset(0 0 100% 0)' }, visible: { clipPath: 'inset(0 0 0% 0)' } }}
+            transition={{ duration: reduce ? 0 : 0.65 }}
+          >
+            <div className="portrait-placeholder">
+              <Camera size={42} strokeWidth={1.25} aria-hidden="true" />
+              <span>Tu foto</span>
+            </div>
           </motion.div>
-          <figcaption className="label">{identity.portraitNote}</figcaption>
-        </figure>
+        </motion.figure>
         <div>
           <h2 className="about-name" ref={heading} data-in-view={nameInView}>
             <span className="about-name-base">{name}</span>
