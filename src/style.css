@@ -213,7 +213,7 @@ h1 em, h2 em { font-weight: 520; color: var(--title-accent); }
 .contact-form textarea { resize: vertical; }
 .contact-form > label { margin-top: 14px; }
 .contact-form > .button { margin-top: 14px; }
-.form-note, .form-status { font-size: 0.76rem; color: var(--muted); margin: 9px 0 0; }
+.form-status { font-size: 0.76rem; color: var(--muted); margin: 9px 0 0; }
 .form-status:empty { margin: 0; }
 .draft { margin-top: 9px; }
 .draft .button-row { margin-top: 9px; }
