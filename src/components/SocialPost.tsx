@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowUpRight, Play } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Publication } from '../content';
 import { embedUrl, secureUrl } from '../links';
 import { asset } from '../media';
@@ -8,7 +8,6 @@ import { Video } from './Video';
 const platformNames = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', vimeo: 'Vimeo', local: 'Vídeo local' };
 
 export function SocialPost({ publication }: { publication: Publication }) {
-  const [loaded, setLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
   const platform = platformNames[publication.platform];
   const local = publication.platform === 'local';
@@ -24,10 +23,11 @@ export function SocialPost({ publication }: { publication: Publication }) {
       {publication.description && <p>{publication.description}</p>}
       {local && !publication.unavailable ? <Video source={publication.url} poster={publication.cover} title={title} vertical={Boolean(vertical)} /> : (
         <>
-          {loaded && embed && !failed ? (
+          {embed && !failed ? (
             <iframe
               className={vertical || publication.platform === 'instagram' ? 'embed embed-vertical' : 'embed'}
               src={embed}
+              loading="lazy"
               title={`${title} en ${platform}${publication.account ? ` de ${publication.account}` : ''}`}
               allow="fullscreen; encrypted-media; picture-in-picture"
               allowFullScreen
@@ -35,9 +35,6 @@ export function SocialPost({ publication }: { publication: Publication }) {
               onError={() => setFailed(true)}
             />
           ) : publication.cover && <img loading="lazy" src={asset(publication.cover)} alt={`Portada de ${title}`} />}
-          {embed && !loaded && <button className="button button-outline" onClick={() => setLoaded(true)}><Play size={15} /> Cargar desde {platform}</button>}
-          {embed && !loaded && <small>Al cargar el reproductor, {platform} puede usar cookies y recibir tu dirección IP.</small>}
-          {embed && loaded && <button className="text-link" onClick={() => { setLoaded(false); setFailed(false); }}>Ocultar reproductor</button>}
           {(!embed || failed) && <p>Visualización integrada no disponible.</p>}
         </>
       )}

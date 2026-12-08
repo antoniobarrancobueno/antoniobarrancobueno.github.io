@@ -67,7 +67,7 @@ export function Portfolio() {
             </AnimatePresence>
           </motion.div>
           {projects.length === 0 && <p>Aún no hay proyectos publicados.</p>}
-          <PortfolioPublications />
+          <PortfolioPublications projectOpen={open} />
         </div>
       </section>
 
@@ -99,7 +99,7 @@ export function Portfolio() {
                       </div>
                     </section>
                   ) : null}
-                  {selected.publications?.length ? <section><h3>Publicaciones originales</h3><div className="social-grid">{selected.publications.map((publication) => <SocialPost key={publication.url} publication={publication} />)}</div></section> : null}
+                  {open && selected.publications?.length ? <section><h3>Publicaciones originales</h3><div className="social-grid">{selected.publications.map((publication) => <SocialPost key={publication.url} publication={publication} />)}</div></section> : null}
                   {selected.metrics?.length ? <section><h3>Resultados</h3><dl className="metrics">{selected.metrics.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section> : null}
                   {selected.testimonial && <figure className="testimonial"><blockquote>{selected.testimonial.quote}</blockquote><figcaption>{selected.testimonial.attribution}</figcaption></figure>}
                 </div>
