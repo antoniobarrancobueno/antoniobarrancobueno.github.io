@@ -147,6 +147,30 @@ const recreoPaths = [
   'reel/Df4q8F3IaTE/',
 ];
 
+const limoneInstagram = 'https://www.instagram.com/limoneesaleesp/';
+const limonePaths = [
+  'reel/Dgkw4fKog4S/',
+  'p/DgfRddcCJpu/',
+  'reel/DgXjgPvoqIh/',
+  'reel/DgSoNEboYa0/',
+  'p/DgNQ894kSdQ/',
+  'reel/DgIG_NGIjrc/',
+  'reel/Df7OCDoIE-p/',
+  'p/Df2FJJJkeyV/',
+  'reel/DfruOFExhyr/',
+  'reel/DfkESI6oMe-/',
+  'p/Daut3s1jDgm/',
+];
+
+function instagramPublications(profile: string, account: string, paths: string[]): Publication[] {
+  return paths.map((path, index) => ({
+    platform: 'instagram',
+    account,
+    url: profile + path,
+    kind: `${path.startsWith('reel/') ? 'Reel' : 'Publicación'} ${index + 1}`,
+  }));
+}
+
 export const projects: Project[] = [
   {
     id: 'reel', title: 'Formato vertical', sector: 'Reel para redes', categories: ['Contenido para redes sociales', 'Reels y TikTok'],
@@ -158,13 +182,16 @@ export const projects: Project[] = [
     client: 'Bar Recreo Córdoba', clientUrl: recreoInstagram,
     categories: ['Contenido para redes sociales', 'Gastronomía', 'Reels y TikTok'],
     cover: 'media/projects/bar-recreo.svg', alt: '', format: 'horizontal', featured: true,
-    description: 'Selección de publicaciones y Reels realizados por Antonio para el Instagram de Bar Recreo Córdoba.',
-    publications: recreoPaths.map((path, index) => ({
-      platform: 'instagram',
-      account: '@bar_recreo_cordoba',
-      url: recreoInstagram + path,
-      kind: `${path.startsWith('reel/') ? 'Reel' : 'Publicación'} ${index + 1}`,
-    })),
+    description: 'Contenido realizado por Antonio para las redes sociales de Bar Recreo Córdoba, publicado en Instagram, Facebook y TikTok.',
+    publications: instagramPublications(recreoInstagram, '@bar_recreo_cordoba', recreoPaths),
+  },
+  {
+    id: 'limone-e-sale', title: 'Limone e Sale', sector: 'Redes sociales',
+    client: 'Limone e Sale', clientUrl: limoneInstagram,
+    categories: ['Contenido para redes sociales', 'Reels y TikTok'],
+    cover: 'media/projects/limone-e-sale.svg', alt: '', format: 'horizontal',
+    description: 'Publicaciones y vídeos realizados por Antonio para Limone e Sale y difundidos en Instagram, Facebook y TikTok.',
+    publications: instagramPublications(limoneInstagram, '@limoneesaleesp', limonePaths),
   },
   {
     id: 'campana', title: 'Sistema visual', sector: 'Publicidad', categories: ['Publicidad', 'Gastronomía'],
