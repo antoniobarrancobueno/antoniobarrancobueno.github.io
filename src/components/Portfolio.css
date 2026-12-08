@@ -44,6 +44,11 @@
 .posts h3 { font: 570 clamp(2.3rem, 4vw, 3.8rem)/1 var(--serif); letter-spacing: -.035em; }
 .posts h3 em { font-weight: 520; }
 .posts-note { margin: 10px 0 28px; color: var(--muted); font-size: .88rem; }
+.client-posts + .client-posts { margin-top: 40px; }
+.client-posts-header, .client-posts-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.client-posts-header { justify-content: space-between; margin-bottom: 16px; }
+.client-posts-header h4 { font: 650 clamp(1.55rem, 3vw, 2.25rem)/1 var(--serif); }
+.client-posts-actions .button:hover { background: #414a35; color: var(--paper); }
 .posts-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
 .post-example, .posts-row > .social-post {
   --muted: #54594b;
@@ -72,5 +77,6 @@
 }
 @media (max-width: 600px) {
   .posts-row { display: flex; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
+  .posts-row-expanded { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible; }
   .posts-row > article { flex: 0 0 80%; scroll-snap-align: start; }
 }

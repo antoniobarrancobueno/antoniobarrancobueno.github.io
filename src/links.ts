@@ -12,8 +12,9 @@ export function embedUrl(publication: Publication): string | undefined {
   const host = url.hostname.replace(/^www\./, '');
   const [, section, id, third] = url.pathname.split('/');
 
-  if (publication.platform === 'instagram' && host === 'instagram.com' && ['p', 'reel', 'tv'].includes(section) && /^[\w-]+$/.test(id ?? '')) {
-    return `https://www.instagram.com/${section}/${id}/embed/`;
+  if (publication.platform === 'instagram' && host === 'instagram.com') {
+    const match = url.pathname.match(/^\/(?:[A-Za-z0-9._]+\/)?(p|reel|tv)\/([\w-]+)(?:\/embed)?\/?$/);
+    if (match) return `https://www.instagram.com/${match[1]}/${match[2]}/embed/`;
   }
   if (publication.platform === 'tiktok' && host === 'tiktok.com') {
     const video = section === 'player' && id === 'v1' ? third : id === 'video' && section.startsWith('@') ? third : '';

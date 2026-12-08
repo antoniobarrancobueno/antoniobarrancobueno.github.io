@@ -109,6 +109,7 @@ export type Project = {
   demo?: boolean;
   publicationExampleCover?: string;
   client?: string;
+  clientUrl?: string;
   clientLogo?: string;
   sector?: string;
   date?: string;
@@ -126,6 +127,26 @@ export type Project = {
   testimonial?: { quote: string; attribution: string };
 };
 
+const recreoInstagram = 'https://www.instagram.com/bar_recreo_cordoba/';
+const recreoPaths = [
+  'p/DgcssHOCNpY/',
+  'reel/DgXifZ9IDnE/',
+  'p/DgPySbGiDac/',
+  'p/DgAOxM3CL6v/',
+  'p/DeUJIlmiKwK/',
+  'reel/DeeZcmOoYTi/',
+  'p/DemLg3eiJE3/',
+  'reel/DewfMggIQaK/',
+  'p/De1jQ9JCAJM/',
+  'reel/De__9i2o7f8/',
+  'p/DfHwN8QCJln/',
+  'reel/DfSB2-jIYSW/',
+  'p/DfZssg4iBEV/',
+  'reel/DfkGpJroWNQ/',
+  'p/DfpN56hCN3y/',
+  'reel/Df4q8F3IaTE/',
+];
+
 export const projects: Project[] = [
   {
     id: 'reel', title: 'Formato vertical', sector: 'Reel para redes', categories: ['Contenido para redes sociales', 'Reels y TikTok'],
@@ -133,8 +154,21 @@ export const projects: Project[] = [
     description: 'Estudio de ritmo y jerarquía tipográfica para una pieza vertical.',
   },
   {
+    id: 'bar-recreo', title: 'Bar Recreo Córdoba', sector: 'Hostelería',
+    client: 'Bar Recreo Córdoba', clientUrl: recreoInstagram,
+    categories: ['Contenido para redes sociales', 'Gastronomía', 'Reels y TikTok'],
+    cover: 'media/projects/bar-recreo.svg', alt: '', format: 'horizontal', featured: true,
+    description: 'Selección de publicaciones y Reels realizados por Antonio para el Instagram de Bar Recreo Córdoba.',
+    publications: recreoPaths.map((path, index) => ({
+      platform: 'instagram',
+      account: '@bar_recreo_cordoba',
+      url: recreoInstagram + path,
+      kind: `${path.startsWith('reel/') ? 'Reel' : 'Publicación'} ${index + 1}`,
+    })),
+  },
+  {
     id: 'campana', title: 'Sistema visual', sector: 'Publicidad', categories: ['Publicidad', 'Gastronomía'],
-    cover: 'media/projects/campana.svg', alt: 'Composición gráfica de campaña con círculos superpuestos', format: 'horizontal', featured: true, demo: true,
+    cover: 'media/projects/campana.svg', alt: 'Composición gráfica de campaña con círculos superpuestos', format: 'horizontal', demo: true,
     publicationExampleCover: 'media/projects/campana-publicacion.svg',
     description: 'Estudio de títulos y transiciones para adaptar un concepto de campaña a varias piezas.',
   },

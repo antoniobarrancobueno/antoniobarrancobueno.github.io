@@ -11,6 +11,8 @@ test('la galería acepta publicaciones oficiales y vídeos verticales', () => {
   const cases = [
     ['instagram', 'https://www.instagram.com/reel/Cod_01/?igsh=demo', 'https://www.instagram.com/reel/Cod_01/embed/'],
     ['instagram', 'https://www.instagram.com/p/Cod_02/', 'https://www.instagram.com/p/Cod_02/embed/'],
+    ['instagram', 'https://www.instagram.com/bar_recreo_cordoba/p/DgcssHOCNpY/', 'https://www.instagram.com/p/DgcssHOCNpY/embed/'],
+    ['instagram', 'https://www.instagram.com/bar_recreo_cordoba/reel/DgXifZ9IDnE/', 'https://www.instagram.com/reel/DgXifZ9IDnE/embed/'],
     ['tiktok', 'https://www.tiktok.com/@marca/video/123456789', 'https://www.tiktok.com/player/v1/123456789'],
     ['youtube', 'https://www.youtube.com/shorts/abcdefgh123', 'https://www.youtube-nocookie.com/embed/abcdefgh123'],
     ['youtube', 'https://youtu.be/abcdefgh123', 'https://www.youtube-nocookie.com/embed/abcdefgh123'],
@@ -22,6 +24,7 @@ test('la galería acepta publicaciones oficiales y vídeos verticales', () => {
 test('los reproductores rechazan URLs no oficiales y respetan publicaciones deshabilitadas', () => {
   assert.equal(embedUrl({ platform: 'youtube', url: 'https://youtube.com.example.org/watch?v=abcdefgh123' }), undefined);
   assert.equal(embedUrl({ platform: 'instagram', url: 'https://www.instagram.com/p/demo/', unavailable: true }), undefined);
+  assert.equal(embedUrl({ platform: 'instagram', url: 'https://www.instagram.com/bar_recreo_cordoba/' }), undefined);
   assert.equal(embedUrl({ platform: 'local', url: 'media/reels/demo.mp4' }), undefined);
   assert.equal(embedUrl({ platform: 'vimeo', url: 'https://player.vimeo.com/video/12', officialEmbedUrl: 'javascript:alert(1)' }), undefined);
   assert.equal(secureUrl('javascript:alert(1)'), undefined);

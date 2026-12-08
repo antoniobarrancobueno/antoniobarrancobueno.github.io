@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#22271b"/>
+  <g fill="none" stroke="#bca674">
+    <path d="M37 121V37h84m718 0h84v84m0 298v84h-84m-718 0H37v-84" stroke-width="2"/>
+    <circle cx="805" cy="226" r="118" opacity=".65"/>
+    <circle cx="805" cy="226" r="95" opacity=".4"/>
+    <path d="M687 226h236M805 108v236" opacity=".4"/>
+    <path d="M77 398h806" opacity=".55"/>
+  </g>
+  <text x="77" y="196" fill="#d0bb89" font-family="system-ui,sans-serif" font-size="21" letter-spacing="5">CONTENIDO PARA INSTAGRAM</text>
+  <text x="72" y="312" fill="#f6f3eb" font-family="Georgia,serif" font-size="91" letter-spacing="-3">Bar Recreo</text>
+  <text x="77" y="452" fill="#f6f3eb" font-family="system-ui,sans-serif" font-size="24" letter-spacing="6">CÓRDOBA</text>
+</svg>

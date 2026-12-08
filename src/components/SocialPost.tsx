@@ -28,7 +28,7 @@ export function SocialPost({ publication }: { publication: Publication }) {
             <iframe
               className={vertical || publication.platform === 'instagram' ? 'embed embed-vertical' : 'embed'}
               src={embed}
-              title={`Publicación en ${platform}`}
+              title={`${title} en ${platform}${publication.account ? ` de ${publication.account}` : ''}`}
               allow="fullscreen; encrypted-media; picture-in-picture"
               allowFullScreen
               referrerPolicy="strict-origin-when-cross-origin"
