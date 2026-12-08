@@ -150,30 +150,12 @@ h1 em, h2 em { font-weight: 520; color: var(--title-accent); }
 .service-card p { margin: 0; color: var(--muted); }
 
 .about-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(25px, 7vw, 110px); }
-.about-image { height: clamp(250px, 35vw, 425px); overflow: hidden; background: var(--olive); }
+.about-image { width: min(100%, 340px); margin-inline: auto; overflow: hidden; background: var(--olive); }
+.about-image img { width: 100%; height: auto; }
 .about-layout h2 em { display: block; }
 .about-layout h2 + p { margin-top: 18px; }
 .about-layout p { color: var(--muted); }
 .about-layout p:last-child { margin-bottom: 0; }
-.portrait-placeholder {
-  position: relative;
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 14px;
-  height: 100%;
-  color: var(--paper);
-  background: radial-gradient(ellipse at 68% 32%, #677154, #3b4633 57%, #252b21 100%);
-  font: 580 clamp(2.5rem, 5vw, 4.5rem)/1 var(--serif);
-}
-.portrait-placeholder::before {
-  content: '';
-  position: absolute;
-  inset: clamp(14px, 2vw, 24px);
-  border: 1px dashed #d7ddc480;
-  pointer-events: none;
-}
-.portrait-placeholder svg { color: var(--sage); }
 
 .curriculum {
   margin-top: clamp(24px, 4vw, 42px);

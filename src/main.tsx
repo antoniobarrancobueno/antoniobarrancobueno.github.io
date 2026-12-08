@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
-import { Camera, Download, FileText, Menu, X } from 'lucide-react';
+import { Download, FileText, Menu, X } from 'lucide-react';
 import '@fontsource-variable/manrope/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
@@ -85,10 +85,14 @@ function About() {
             variants={{ hidden: { clipPath: 'inset(0 0 100% 0)' }, visible: { clipPath: 'inset(0 0 0% 0)' } }}
             transition={{ duration: reduce ? 0 : 0.65 }}
           >
-            <div className="portrait-placeholder">
-              <Camera size={42} strokeWidth={1.25} aria-hidden="true" />
-              <span>Tu foto</span>
-            </div>
+            <img
+              src={asset('media/identity/antonio-con-camara.webp')}
+              alt="Antonio David Barranco Bueno de perfil, con la cámara en la mano"
+              width={1122}
+              height={1402}
+              loading="lazy"
+              decoding="async"
+            />
           </motion.div>
         </motion.figure>
         <div>
