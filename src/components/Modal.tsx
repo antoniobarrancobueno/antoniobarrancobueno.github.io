@@ -1,15 +1,16 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, useRef, type KeyboardEvent, type ReactNode, type RefObject } from 'react';
 import { X } from 'lucide-react';
 
-export function Modal({ open, onClose, title, className = '', children }: {
-  open: boolean; onClose: () => void; title: string; className?: string; children: ReactNode;
+export function Modal({ open, onClose, title, titleId, returnFocus, className = '', children }: {
+  open: boolean; onClose: () => void; title: string; titleId?: string;
+  returnFocus?: RefObject<HTMLElement | null>; className?: string; children: ReactNode;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
     const element = dialog.current;
     if (!element || !open) return;
-    const trigger = document.activeElement;
+    const trigger = returnFocus?.current ?? document.activeElement;
     element.showModal();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -18,13 +19,33 @@ export function Modal({ open, onClose, title, className = '', children }: {
       document.body.style.overflow = previousOverflow;
       if (trigger instanceof HTMLElement && trigger.isConnected) trigger.focus({ preventScroll: true });
     };
-  }, [open]);
+  }, [open, returnFocus]);
+
+  function trapFocus(event: KeyboardEvent<HTMLDialogElement>) {
+    if (event.key !== 'Tab' || event.defaultPrevented) return;
+    const stops = Array.from(event.currentTarget.querySelectorAll<HTMLElement>(
+      'button:not(:disabled), a[href], iframe, video[controls], input:not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]',
+    )).filter((node) => node.tabIndex >= 0 && !node.closest('[inert]') && node.getClientRects().length > 0);
+    const first = stops[0];
+    const last = stops.at(-1);
+    const target = event.shiftKey && document.activeElement === first ? last
+      : !event.shiftKey && document.activeElement === last ? first : undefined;
+    if (!target) return;
+    event.preventDefault();
+    target.focus();
+  }
+
+  const close = <button className="icon-button" type="button" aria-label="Cerrar ventana" autoFocus onClick={onClose}><X size={21} aria-hidden="true" /></button>;
 
   return (
     <dialog
       className={`modal ${className}`}
       ref={dialog}
-      aria-label={title}
+      role={titleId ? 'dialog' : undefined}
+      aria-modal={titleId ? true : undefined}
+      aria-labelledby={titleId}
+      aria-label={titleId ? undefined : title}
+      onKeyDown={titleId ? trapFocus : undefined}
       onCancel={(event) => { event.preventDefault(); onClose(); }}
       onClick={(event) => {
         if (event.target !== event.currentTarget) return;
@@ -32,10 +53,7 @@ export function Modal({ open, onClose, title, className = '', children }: {
         if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) onClose();
       }}
     >
-      <div className="modal-top">
-        <h2>{title}</h2>
-        <button className="icon-button" type="button" aria-label="Cerrar ventana" autoFocus onClick={onClose}><X size={21} /></button>
-      </div>
+      {titleId ? close : <div className="modal-top"><h2>{title}</h2>{close}</div>}
       {children}
     </dialog>
   );

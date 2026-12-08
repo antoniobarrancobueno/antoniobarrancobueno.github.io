@@ -1,6 +1,7 @@
-import { useId, useState } from 'react';
-import { ArrowLeft, ArrowRight } from 'lucide-react';
+import { useCallback, useEffect, useId, useRef, useState, type TouchEvent } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import type { Project, ProjectClip, Publication } from '../content';
+import { embedUrl, secureUrl } from '../links';
 import { asset } from '../media';
 import { SocialPost } from './SocialPost';
 import { Video } from './Video';
@@ -24,45 +25,113 @@ function projectPieces(project: Project): Piece[] {
   return pieces;
 }
 
+function MediaPiece({ piece }: { piece: Piece }) {
+  if (piece.kind === 'publication') return <SocialPost publication={piece.publication} />;
+  if (piece.kind === 'photo') return <img className="project-media-photo" src={asset(piece.src)} alt={piece.alt} />;
+  const { file, title, poster, format } = piece.clip;
+  return (
+    <figure>
+      <Video source={file} title={title} poster={poster} vertical={format === 'vertical'} />
+      <figcaption>{title}</figcaption>
+    </figure>
+  );
+}
+
 export function ProjectMediaCarousel({ project }: { project: Project }) {
-  const [index, setIndex] = useState(0);
+  const [{ index, versions }, setPosition] = useState<{ index: number; versions: Record<number, number> }>({ index: 0, versions: {} });
+  const region = useRef<HTMLElement>(null);
+  const touch = useRef<{ x: number; y: number } | null>(null);
   const headingId = useId();
   const slideId = useId();
   const pieces = projectPieces(project);
+  const count = pieces.length;
   const active = pieces[index];
-  if (!active) return null;
+  const next = (index + 1) % count;
+  const nextPiece = pieces[next];
+  const shouldPreload = count > 1 && nextPiece?.kind === 'publication' && Boolean(embedUrl(nextPiece.publication));
+  const publication = active?.kind === 'publication' ? active.publication : undefined;
+  const original = publication && (publication.platform === 'local' ? asset(publication.url) : secureUrl(publication.url));
 
-  function move(direction: number) {
-    setIndex((current) => (current + direction + pieces.length) % pieces.length);
+  const move = useCallback((direction: number) => {
+    setPosition(({ index, versions }) => ({
+      index: (index + direction + count) % count,
+      // Remount the outgoing embed if it becomes the next item, so it cannot keep playing offscreen.
+      versions: { ...versions, [index]: (versions[index] ?? 0) + 1 },
+    }));
+  }, [count]);
+
+  useEffect(() => {
+    const dialog = region.current?.closest('dialog');
+    if (!dialog || count < 2) return;
+
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (event.target instanceof Element && event.target.closest('video, input, textarea, select, [contenteditable]')) return;
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+
+    dialog.addEventListener('keydown', onKeyDown);
+    return () => dialog.removeEventListener('keydown', onKeyDown);
+  }, [count, move]);
+
+  function swipeStart(event: TouchEvent<HTMLElement>) {
+    const start = event.touches.length === 1 ? event.touches[0] : undefined;
+    touch.current = start ? { x: start.clientX, y: start.clientY } : null;
   }
 
+  function swipeEnd(event: TouchEvent<HTMLElement>) {
+    const start = touch.current;
+    touch.current = null;
+    const end = event.changedTouches[0];
+    if (!start || !end || event.touches.length > 0 || count < 2) return;
+    const x = end.clientX - start.x;
+    const y = end.clientY - start.y;
+    if (Math.abs(x) >= 50 && Math.abs(x) > Math.abs(y)) move(x < 0 ? 1 : -1);
+  }
+
+  if (!active) return null;
+
   return (
-    <section className="project-media" aria-labelledby={headingId} aria-roledescription={pieces.length > 1 ? 'carrusel' : undefined}>
+    <section
+      className="project-media"
+      ref={region}
+      aria-labelledby={headingId}
+      aria-roledescription={count > 1 ? 'carrusel' : undefined}
+      onTouchStart={swipeStart}
+      onTouchEnd={swipeEnd}
+      onTouchCancel={() => { touch.current = null; }}
+    >
       <h3 id={headingId}>Piezas del proyecto</h3>
-      <div className="project-media-layout">
+      <div className="project-media-layout" data-navigation={count > 1}>
         <div className="project-media-slide" id={slideId}>
-          <div key={index}>
-            {active.kind === 'publication' && <SocialPost publication={active.publication} />}
-            {active.kind === 'photo' && <img className="project-media-photo" src={asset(active.src)} alt={active.alt} />}
-            {active.kind === 'video' && (
-              <figure>
-                <Video source={active.clip.file} title={active.clip.title} poster={active.clip.poster} vertical={active.clip.format === 'vertical'} />
-                <figcaption>{active.clip.title}</figcaption>
-              </figure>
-            )}
-          </div>
+          {(shouldPreload ? [index, next] : [index]).map((pieceIndex) => (
+            <div
+              key={`${pieceIndex}:${versions[pieceIndex] ?? 0}`}
+              className={pieceIndex === index ? 'project-media-card' : 'project-media-card project-media-preload'}
+              inert={pieceIndex !== index}
+              aria-hidden={pieceIndex !== index || undefined}
+            >
+              <MediaPiece piece={pieces[pieceIndex]} />
+            </div>
+          ))}
         </div>
-        {pieces.length > 1 && (
-          <div className="project-media-controls">
-            <button type="button" className="icon-button" aria-label="Pieza anterior" aria-controls={slideId} onClick={() => move(-1)}>
-              <ArrowLeft size={18} />
-            </button>
-            <span className="label" role="status">{index + 1} de {pieces.length}</span>
-            <button type="button" className="icon-button" aria-label="Pieza siguiente" aria-controls={slideId} onClick={() => move(1)}>
-              <ArrowRight size={18} />
-            </button>
-          </div>
+        {count > 1 && (
+          <>
+            <div className="project-media-controls">
+              <button type="button" className="icon-button" aria-label="Pieza anterior" aria-controls={slideId} onClick={() => move(-1)}>
+                <ArrowLeft size={18} aria-hidden="true" />
+              </button>
+              <span className="label" role="status">{index + 1} / {count}</span>
+              <button type="button" className="icon-button" aria-label="Pieza siguiente" aria-controls={slideId} onClick={() => move(1)}>
+                <ArrowRight size={18} aria-hidden="true" />
+              </button>
+            </div>
+            <progress className="project-media-progress" value={index + 1} max={count} aria-label="Progreso de las piezas" />
+          </>
         )}
+        {original && <a className="text-link project-media-original" href={original} target="_blank" rel="noreferrer">Abrir publicación original <ArrowUpRight size={15} aria-hidden="true" /></a>}
       </div>
     </section>
   );

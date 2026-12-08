@@ -75,6 +75,7 @@ export type Project = {
   clientUrl?: string;
   clientLogo?: string;
   sector?: string;
+  location?: string;
   date?: string;
   description?: string;
   need?: string;
@@ -136,7 +137,7 @@ function instagramPublications(profile: string, account: string, paths: string[]
 
 export const projects: Project[] = [
   {
-    id: 'bar-recreo', title: 'Bar Recreo Córdoba', sector: 'Hostelería',
+    id: 'bar-recreo', title: 'Bar Recreo Córdoba', sector: 'Hostelería', location: 'Córdoba',
     client: 'Bar Recreo Córdoba', clientUrl: recreoInstagram,
     categories: ['Contenido para redes sociales', 'Gastronomía', 'Reels y TikTok'],
     cover: 'media/projects/bar-recreo.svg', coverIncludesTitle: true, alt: '', format: 'horizontal',

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { projects, type Project } from '../content';
@@ -8,15 +8,26 @@ import { FocusHeading } from './FocusHeading';
 import { Modal } from './Modal';
 import { ProjectMediaCarousel } from './ProjectMediaCarousel';
 import './Portfolio.css';
+import './ProjectModal.css';
 
 export function Portfolio() {
   const [preview, setPreview] = useState<string>();
   const [selected, setSelected] = useState<Project>();
   const [open, setOpen] = useState(false);
+  const titleId = useId();
+  const opener = useRef<HTMLButtonElement>(null);
+  const scroll = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const index = projects.findIndex((project) => project.id === selected?.id);
   const gridLayout = projects.length >= 4 ? 'mosaic' : projects.length === 1 ? 'single' : 'pairs';
   const clientUrl = selected?.clientUrl && secureUrl(selected.clientUrl);
+  const nextProject = projects[index + 1];
+
+  function changeProject(project: Project) {
+    setSelected(project);
+    scroll.current?.scrollTo({ top: 0, behavior: 'instant' });
+    scroll.current?.closest('dialog')?.querySelector<HTMLButtonElement>(':scope > button')?.focus({ preventScroll: true });
+  }
 
   return (
     <>
@@ -38,7 +49,12 @@ export function Portfolio() {
                         if (!reduce && event.pointerType === 'mouse' && previewSource) setPreview(project.id);
                       }}
                       onPointerLeave={() => setPreview(undefined)}
-                      onClick={() => { setPreview(undefined); setSelected(project); setOpen(true); }}
+                      onClick={(event) => {
+                        opener.current = event.currentTarget;
+                        setPreview(undefined);
+                        changeProject(project);
+                        setOpen(true);
+                      }}
                     >
                       <div className="project-poster">
                         <img src={asset(project.cover)} alt={project.alt} loading="lazy" decoding="async" />
@@ -72,35 +88,45 @@ export function Portfolio() {
         </div>
       </section>
 
-      <Modal open={open} onClose={() => setOpen(false)} title={selected?.title || 'Proyecto'} className="project-modal">
+      <Modal open={open} onClose={() => setOpen(false)} title={selected?.title || 'Proyecto'} titleId={titleId} returnFocus={opener} className="project-modal">
         {selected && (
           <>
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div key={selected.id} className="project-detail" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduce ? 1 : 0 }} transition={{ duration: reduce ? 0 : 0.18 }}>
-                <img className="detail-cover" src={asset(selected.cover)} alt={selected.alt} />
-                <div className="detail-copy">
-                  {selected.demo && <span className="tag">Proyecto de demostración</span>}
-                  {selected.description && <p className="detail-description">{selected.description}</p>}
-                  {selected.clientLogo && <img className="client-logo" src={asset(selected.clientLogo)} alt={selected.client || 'Logotipo del cliente'} />}
-                  <dl className="project-facts">
-                    {selected.client && <div><dt>Cliente</dt><dd>{clientUrl ? <a href={clientUrl} target="_blank" rel="noreferrer">{selected.client} <ArrowUpRight size={13} aria-hidden="true" /></a> : selected.client}</dd></div>}
-                    {([
-                      ['Sector', selected.sector], ['Fecha', selected.date],
-                      ['Necesidad inicial', selected.need], ['Objetivos', selected.objectives], ['Propuesta creativa', selected.proposal],
-                      ['Proceso de trabajo', selected.workflow], ['Servicios realizados', selected.services?.join(' · ')],
-                    ] as const).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-                  </dl>
-                  {open && <ProjectMediaCarousel project={selected} />}
-                  {selected.metrics?.length ? <section><h3>Resultados</h3><dl className="metrics">{selected.metrics.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section> : null}
-                  {selected.testimonial && <figure className="testimonial"><blockquote>{selected.testimonial.quote}</blockquote><figcaption>{selected.testimonial.attribution}</figcaption></figure>}
-                </div>
-              </motion.div>
-            </AnimatePresence>
-            <nav className="project-navigation" aria-label="Navegar entre proyectos">
-              <button className="text-link" type="button" disabled={index <= 0} onClick={() => setSelected(projects[index - 1])}><ArrowLeft size={17} /> Anterior</button>
-              <span>{index + 1} / {projects.length}</span>
-              <button className="text-link" type="button" disabled={index >= projects.length - 1} onClick={() => setSelected(projects[index + 1])}>Siguiente <ArrowRight size={17} /></button>
-            </nav>
+            <div className="project-modal-scroll" ref={scroll}>
+              <div className="project-hero">
+                <p className="label">{selected.categories[0] || selected.sector}</p>
+                <h2 id={titleId}>{selected.title}</h2>
+                {selected.location && <p className="project-location">{selected.location}</p>}
+              </div>
+              <div className="detail-copy">
+                {selected.demo && <span className="tag">Proyecto de demostración</span>}
+                {selected.description && <p className="detail-description">{selected.description}</p>}
+                {selected.clientLogo && <img className="client-logo" src={asset(selected.clientLogo)} alt={selected.client || 'Logotipo del cliente'} />}
+                <dl className="project-facts">
+                  {selected.client && <div><dt>Cliente</dt><dd>{clientUrl ? <a href={clientUrl} target="_blank" rel="noreferrer">{selected.client} <ArrowUpRight size={13} aria-hidden="true" /></a> : selected.client}</dd></div>}
+                  {([
+                    ['Sector', selected.sector], ['Año', selected.date?.match(/\b\d{4}\b/)?.[0] ?? selected.date],
+                    ['Servicio', selected.services?.join(' · ')],
+                    ['Necesidad inicial', selected.need], ['Objetivos', selected.objectives], ['Propuesta creativa', selected.proposal],
+                    ['Proceso de trabajo', selected.workflow],
+                  ] as const).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+                </dl>
+                {open && <ProjectMediaCarousel key={selected.id} project={selected} />}
+                {selected.metrics?.length ? <section><h3>Resultados</h3><dl className="metrics">{selected.metrics.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section> : null}
+                {selected.testimonial && <figure className="testimonial"><blockquote>{selected.testimonial.quote}</blockquote><figcaption>{selected.testimonial.attribution}</figcaption></figure>}
+              </div>
+            </div>
+            {projects.length > 1 && (
+              <nav className="project-navigation" aria-label="Navegar entre proyectos">
+                <button className="text-link" type="button" aria-label="Proyecto anterior" disabled={index <= 0} onClick={() => changeProject(projects[index - 1])}>
+                  <ArrowLeft size={17} aria-hidden="true" />
+                  <span className="project-nav-wide">Proyecto anterior</span><span className="project-nav-compact">Anterior</span>
+                </button>
+                <button className="text-link" type="button" aria-label={nextProject ? `Siguiente: ${nextProject.title}` : 'Proyecto siguiente'} disabled={!nextProject} onClick={() => changeProject(nextProject)}>
+                  <span className="project-nav-wide">{nextProject ? `Siguiente: ${nextProject.title}` : 'Proyecto siguiente'}</span><span className="project-nav-compact">Siguiente</span>
+                  <ArrowRight size={17} aria-hidden="true" />
+                </button>
+              </nav>
+            )}
           </>
         )}
       </Modal>
