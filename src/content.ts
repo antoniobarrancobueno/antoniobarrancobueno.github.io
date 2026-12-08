@@ -149,6 +149,17 @@ const capillaPaths = [
   'reel/Ddb0T-yjxvm/',
 ];
 
+const tamesisInstagram = 'https://www.instagram.com/restaurantetamesis/';
+const tamesisPaths = [
+  'reel/Dge3WbKnBDy/',
+  'reel/DgH9TxgHOM0/',
+  'reel/DfZVOyOGas2/',
+  'p/DeuJTsfFmEe/',
+  'reel/DfCYj2GktVr/',
+  'reel/Dd8pV_riWeP/',
+  'reel/DdGkIhVFI85/',
+];
+
 function instagramPublications(profile: string, account: string, paths: string[]): Publication[] {
   return paths.map((path, index) => ({
     platform: 'instagram',
@@ -197,9 +208,10 @@ export const projects: Project[] = [
   },
   {
     id: 'tamesis', title: 'Támesis', sector: 'Hostelería', location: 'Jaén',
-    client: 'Támesis', clientUrl: 'https://www.instagram.com/restaurantetamesis/',
+    client: 'Támesis', clientUrl: tamesisInstagram,
     categories: ['Contenido para redes sociales'], format: 'horizontal',
     description: 'Restaurante de cocina creativa y de autor.',
+    publications: instagramPublications(tamesisInstagram, '@restaurantetamesis', tamesisPaths),
   },
   {
     id: 'la-cafetera', title: 'La Cafetera', sector: 'Hostelería', location: 'Jaén',
