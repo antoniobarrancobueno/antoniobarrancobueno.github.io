@@ -14,7 +14,6 @@ export const identity = {
   ],
   introduction: 'Producción audiovisual y contenido para marcas que quieren conectar con su público. Desde la primera idea hasta la publicación final.',
   portraitNote: 'Monograma provisional. Retrato profesional pendiente.',
-  showreel: { poster: 'media/showreel/titulos.svg', video: 'media/showreel/secuencia.mp4' },
 };
 
 export const contact = {
@@ -142,6 +141,6 @@ export const faq = [
   ['¿Puedes encargarte de todo el proceso creativo?', 'Sí. Puedo acompañarte desde las primeras ideas y el guion hasta el rodaje, la edición y la publicación, según lo que necesites.'],
   ['¿Trabajas con negocios pequeños?', 'Sí. La propuesta se puede adaptar a la escala del negocio y a los canales donde tenga sentido comunicar.'],
   ['¿Puedes crear contenido para Instagram y TikTok?', 'Sí. Puedo preparar vídeos verticales y adaptar su duración, encuadre y ritmo a cada plataforma.'],
-  ['¿Cómo puedo solicitar un presupuesto?', 'Cuéntame qué necesita tu negocio en el formulario de contacto. Si ya tienes un objetivo o un formato en mente, inclúyelo para que pueda entender el alcance.'],
+  ['¿Cómo puedo solicitar un presupuesto?', 'Prepara tu consulta con tus datos de contacto. Si ya tienes una idea para tu proyecto, puedes añadir una nota breve.'],
   ['¿Es posible contratar servicios de forma recurrente?', 'Podemos plantear un calendario y un alcance recurrentes si necesitas mantener una línea de contenido a lo largo del tiempo.'],
 ];

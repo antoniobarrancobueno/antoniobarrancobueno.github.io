@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Copy, Camera, BriefcaseBusiness, Mail, MessageCircle } from 'lucide-react';
-import { contact, services } from '../content';
+import { contact } from '../content';
 import { messageLinks, secureUrl } from '../links';
 
 const links = [
@@ -18,9 +18,7 @@ export function Contact() {
     const form = new FormData(event.currentTarget);
     const get = (field: string) => String(form.get(field) || '').trim();
     const rows = [
-      ['Nombre', get('name')], ['Negocio', get('business')], ['Correo', get('email')], ['Teléfono', get('phone')],
-      ['Servicios', form.getAll('services').join(', ')], ['Presupuesto aproximado', get('budget')],
-      ['Preferencia de contacto', get('preference')], ['Proyecto', get('project')],
+      ['Nombre', get('name')], ['Correo', get('email')], ['Teléfono', get('phone')], ['Mensaje', get('message')],
     ];
     setDraft(`Hola, Antonio. Me gustaría solicitar información sobre un proyecto.\n\n${rows.filter(([, value]) => value).map(([label, value]) => `${label}: ${value}`).join('\n')}`);
     setStatus('Borrador preparado. Puedes revisarlo antes de compartirlo.');
@@ -51,24 +49,15 @@ export function Contact() {
           </ul>
         </div>
         <form className="contact-form" onSubmit={prepare}>
-          <h3>Solicitud de presupuesto</h3>
+          <h3>Consulta tu proyecto</h3>
           <div className="form-grid">
             <label>Nombre <input name="name" autoComplete="name" required maxLength={100} /></label>
-            <label>Negocio o empresa <input name="business" autoComplete="organization" required maxLength={120} /></label>
             <label>Correo electrónico <input name="email" type="email" autoComplete="email" required maxLength={160} /></label>
-            <label>Teléfono <span>(opcional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={35} /></label>
           </div>
-          <fieldset>
-            <legend>Servicios de interés</legend>
-            <div className="service-options">{services.map(({ title }) => <label key={title}><input type="checkbox" name="services" value={title} /> {title}</label>)}</div>
-          </fieldset>
-          <div className="form-grid">
-            <label>Presupuesto aproximado <span>(opcional)</span><input name="budget" placeholder="Indica un rango si lo conoces" maxLength={80} /></label>
-            <label>Preferencia de contacto <select name="preference" required><option value="">Selecciona un canal</option><option>Correo electrónico</option><option>WhatsApp</option><option>Llamada</option></select></label>
-          </div>
-          <label>Cuéntame sobre tu proyecto <textarea name="project" rows={4} required maxLength={2500} placeholder="¿Qué necesitas comunicar o conseguir?" /></label>
+          <label>Teléfono <span>(opcional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={35} /></label>
+          <label>Mensaje <span>(opcional)</span><textarea name="message" rows={3} maxLength={600} placeholder="Cuéntame brevemente qué tienes en mente" /></label>
           <button type="submit" className="button button-dark">Preparar solicitud <ArrowRight size={17} /></button>
-          <p className="form-note">{contact.email || contact.whatsapp ? 'Revisa tu mensaje y compártelo desde tu aplicación de correo o WhatsApp.' : 'Los canales de contacto están pendientes de configurar. Puedes preparar y copiar el borrador de tu solicitud.'}</p>
+          <p className="form-note">{contact.email || contact.whatsapp ? 'Revisa tu mensaje y compártelo desde tu aplicación de correo o WhatsApp.' : 'El formulario aún no envía mensajes. Puedes preparar y copiar tu consulta.'}</p>
           <p className="form-status" role="status">{status}</p>
           {draft && <div className="draft">
             <label htmlFor="contact-draft">Borrador</label>

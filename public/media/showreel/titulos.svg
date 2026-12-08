@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
-<defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#f6f3eb" opacity=".17"/></pattern></defs>
-<rect width="100%" height="100%" fill="#343e2c"/><rect width="100%" height="100%" fill="url(#grid)"/>
-<g fill="none" stroke="#f6f3eb" stroke-width="2"><path d="M251 132V72h60m338 0h60v60m0 167v60h-60m-338 0h-60v-60"/><circle cx="480" cy="213" r="116"/><path d="M480 95q14 104 118 118-104 14-118 118-14-104-118-118 104-14 118-118Z" fill="#d7ddc4"/></g>
-<g fill="#f6f3eb" font-family="DejaVu Sans,sans-serif"><text x="30" y="46" font-size="16" letter-spacing="3">ABB / REEL</text>
-<text x="30" y="474" font-size="96" font-weight="bold" letter-spacing="-2">ABB / MOTION</text>
-<text x="32" y="509" font-size="13" letter-spacing="2">ESTUDIO DE MOVIMIENTO</text></g></svg>

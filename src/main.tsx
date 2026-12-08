@@ -1,7 +1,7 @@
 import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-motion';
-import { Aperture, ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Clapperboard, Download, FileText, Menu, Play, Plus, ScanLine, X } from 'lucide-react';
+import { Aperture, ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Clapperboard, Download, FileText, Menu, Plus, ScanLine, X } from 'lucide-react';
 import '@fontsource-variable/manrope/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
@@ -10,11 +10,9 @@ import { secureUrl } from './links';
 import { asset } from './media';
 import { Contact } from './components/Contact';
 import { DocumentViewer } from './components/DocumentViewer';
-import { Modal } from './components/Modal';
 import { Portfolio } from './components/Portfolio';
 import { EditComposition, StageDiagram } from './components/MotionGraphics';
 import { Opening } from './components/Opening';
-import { Video } from './components/Video';
 import './style.css';
 
 const number = (index: number) => String(index + 1).padStart(2, '0');
@@ -44,12 +42,11 @@ function Header() {
 function Hero() {
   const reduce = useReducedMotion();
   const [intro, setIntro] = useState(() => {
-    try { return !sessionStorage.getItem('abb-cinematic-intro'); } catch { return true; }
+    try { return !sessionStorage.getItem('abb-opening-v2'); } catch { return true; }
   });
-  const [showreel, setShowreel] = useState(false);
   const showOpening = intro && !reduce;
   const dismissIntro = useCallback(() => {
-    try { sessionStorage.setItem('abb-cinematic-intro', '1'); } catch { /* storage is optional */ }
+    try { sessionStorage.setItem('abb-opening-v2', '1'); } catch { /* storage is optional */ }
     setIntro(false);
   }, []);
 
@@ -71,17 +68,11 @@ function Hero() {
             </div>
           </motion.div>
           <motion.div className="hero-media" initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 0.78, delay: reduce ? 0 : intro ? 0.24 : 0, ease: [0.2, 0.65, 0.3, 1] }}>
-            <EditComposition enabled={!showOpening && !showreel} />
-            <button type="button" className="showreel-play" aria-label="Reproducir showreel de demostración" onClick={() => setShowreel(true)}><Play size={24} fill="currentColor" /></button>
-            <div className="frame-caption label"><span><span className="frame-dot" /> Showreel</span><span>Secuencia de muestra</span></div>
+            <EditComposition enabled={!showOpening} />
           </motion.div>
         </div>
         <div className="hero-footer label"><span>{identity.name}</span><a href="#proyectos" aria-label="Bajar a proyectos"><ArrowDown size={16} /></a><span>{identity.role}</span></div>
       </section>
-      <Modal open={showreel} onClose={() => setShowreel(false)} title="Showreel · Secuencia de muestra" className="project-modal">
-        {showreel && <Video source={identity.showreel.video} poster={identity.showreel.poster} title="Secuencia audiovisual de demostración" />}
-        <p className="modal-note">Composición audiovisual de demostración.</p>
-      </Modal>
     </>
   );
 }

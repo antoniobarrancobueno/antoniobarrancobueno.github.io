@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
-import { Aperture, ArrowRight } from 'lucide-react';
+import { Aperture } from 'lucide-react';
 import { identity } from '../content';
 
 export function Opening({ onDismiss }: { onDismiss: () => void }) {
@@ -10,7 +10,7 @@ export function Opening({ onDismiss }: { onDismiss: () => void }) {
     const element = dialog.current;
     if (!element) return;
     element.showModal();
-    const timer = window.setTimeout(onDismiss, 2800);
+    const timer = window.setTimeout(onDismiss, 5000);
     return () => {
       window.clearTimeout(timer);
       element.close();
@@ -39,9 +39,7 @@ export function Opening({ onDismiss }: { onDismiss: () => void }) {
           </div>
           <div className="opening-stages label"><span>Idea</span><span>Rodaje</span><span>Montaje</span></div>
         </div>
-        <button type="button" className="opening-skip" onClick={onDismiss}>
-          Saltar intro <ArrowRight size={15} />
-        </button>
+
       </div>
     </motion.dialog>
   );
