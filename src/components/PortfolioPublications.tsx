@@ -62,15 +62,15 @@ export function PortfolioPublications({ projectOpen }: { projectOpen: boolean })
         ? 'Piezas publicadas en redes y enlaces a los originales.'
         : 'Aquí aparecerán las publicaciones reales de cada proyecto y sus enlaces originales.'}</p>
       {posts.length ? (
-        <div ref={region} role="region" aria-label="Publicaciones en redes" aria-roledescription="carrusel">
+        <div className={canRotate ? 'posts-layout has-navigation' : 'posts-layout'} ref={region} role="region" aria-label="Publicaciones en redes" aria-roledescription="carrusel">
           {canRotate && (
             <div className="posts-controls">
               <span className="label" aria-live={rotating ? 'off' : 'polite'}>{index + 1} de {posts.length}</span>
-              <button type="button" className="icon-button" aria-label="Publicación anterior" aria-controls="carrusel-publicaciones" onClick={() => move(-1)}><ArrowLeft size={18} /></button>
-              <button type="button" className="icon-button" aria-label={rotating ? 'Pausar carrusel' : 'Reanudar carrusel'} aria-controls="carrusel-publicaciones" onClick={() => setRotation(!rotating)}>
+              <button type="button" className="icon-button posts-prev" aria-label="Publicación anterior" aria-controls="carrusel-publicaciones" onClick={() => move(-1)}><ArrowLeft size={18} /></button>
+              <button type="button" className="icon-button posts-toggle" aria-label={rotating ? 'Pausar carrusel' : 'Reanudar carrusel'} aria-controls="carrusel-publicaciones" onClick={() => setRotation(!rotating)}>
                 {rotating ? <Pause size={17} /> : <Play size={17} />}
               </button>
-              <button type="button" className="icon-button" aria-label="Publicación siguiente" aria-controls="carrusel-publicaciones" onClick={() => move(1)}><ArrowRight size={18} /></button>
+              <button type="button" className="icon-button posts-next" aria-label="Publicación siguiente" aria-controls="carrusel-publicaciones" onClick={() => move(1)}><ArrowRight size={18} /></button>
             </div>
           )}
           <div

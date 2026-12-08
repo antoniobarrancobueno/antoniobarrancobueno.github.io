@@ -80,7 +80,27 @@
 }
 @media (max-width: 600px) {
   .posts-row { display: flex; overflow-x: auto; padding-bottom: 12px; scroll-snap-type: x mandatory; }
-  .posts-row.posts-carousel { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible; }
-  .post-slide:nth-child(n + 2) { display: none; }
   .posts-row > article { flex: 0 0 80%; scroll-snap-align: start; }
+
+  .posts-layout { max-width: 420px; margin-inline: auto; }
+  .posts-layout.has-navigation {
+    display: grid;
+    grid-template-columns: 42px minmax(0, 1fr) 42px;
+    grid-template-areas: "previous cards next" ". playback .";
+    align-items: center;
+    gap: 10px 6px;
+  }
+  .posts-controls { display: contents; }
+  .posts-controls .label { grid-area: playback; justify-self: start; margin-right: 0; }
+  .posts-toggle { grid-area: playback; justify-self: end; }
+  .posts-prev { grid-area: previous; }
+  .posts-next { grid-area: next; }
+  .posts-prev, .posts-next { border-radius: 50%; }
+  .posts-row.posts-carousel { display: grid; grid-template-columns: minmax(0, 1fr); overflow: visible; padding-bottom: 0; }
+  .has-navigation .posts-carousel { grid-area: cards; }
+  .post-slide:nth-child(n + 2) { display: none; }
+  .post-client { display: grid; justify-items: start; gap: 0; }
+  .post-client strong { font-size: 1.2rem; }
+  .post-slide .social-post { padding: 8px; overflow-wrap: anywhere; }
+  .post-slide .embed-vertical { max-height: min(382px, 51svh); }
 }

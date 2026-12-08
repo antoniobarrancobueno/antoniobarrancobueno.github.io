@@ -67,11 +67,11 @@ npm run preview
 
 - El menú y el orden de las secciones siguen la referencia HTML. La portada sitúa el texto junto a la pantalla del showreel. La galería usa un mosaico oscuro con una zona de publicaciones y muestra las fichas y los datos opcionales de resultados y testimonios.
 - Los proyectos pendientes tienen portadas SVG propias y sus fichas admiten archivos y publicaciones reales. Los servicios se agrupan en tres tarjetas y el proceso conserva sus ocho fases en cuatro pasos desplegables. La trayectoria conserva las descargas y el visor PDF.
-- El showreel se reproduce en bucle y con audio cuando el navegador permite el inicio automático con sonido. Si requiere una interacción, comienza silenciado y dispone de un botón de sonido en el marco. El reproductor ampliado también admite bucle y recupera el estado de la pantalla al cerrarlo. La duración mostrada procede de los metadatos del vídeo.
+- El showreel se reproduce en bucle y con audio cuando el navegador permite el inicio automático con sonido. Si requiere una interacción, comienza silenciado y dispone de un botón de sonido en el marco. El vídeo se ve en la pantalla integrada de la portada.
 
 ### Sustituir el showreel
 
-En `public/videos/`, guarda el MP4 original en `showreel.mp4`. La portada y el reproductor comparten el mismo archivo. El actual conserva el MP4 entregado byte por byte, incluidos sus 31 segundos, el audio y la resolución 1920 × 1080. Extrae un fotograma a `showreel-poster.webp` y actualiza la versión de las rutas en `src/content.ts` y la imagen Open Graph en `index.html`.
+En `public/videos/`, guarda el MP4 original en `showreel.mp4`. El reproductor de portada conserva el MP4 entregado byte por byte, incluidos sus 31 segundos, el audio y la resolución 1920 × 1080. Extrae un fotograma a `showreel-poster.webp` y actualiza la versión de las rutas en `src/content.ts` y la imagen Open Graph en `index.html`.
 
 ```bash
 ffmpeg -ss 1 -i public/videos/showreel.mp4 -frames:v 1 -vf 'scale=-2:900' -c:v libwebp -quality 87 public/videos/showreel-poster.webp

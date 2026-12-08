@@ -52,13 +52,13 @@
 .tv-controls {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 4px 12px;
+  justify-content: flex-end;
+  gap: 2px;
   padding-block: 4px 0;
   color: var(--paper);
 }
-.tv-showreel, .tv-button {
+.tv-button {
+  min-width: 42px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -70,12 +70,8 @@
   background: transparent;
   color: inherit;
 }
-.tv-showreel { font-size: .79rem; font-weight: 750; }
-.tv-buttons { display: flex; gap: 2px; margin-left: auto; }
-.tv-button { min-width: 42px; }
-.tv-showreel:hover, .tv-button:hover { background: #f6f3eb1c; }
+.tv-button:hover { background: #f6f3eb1c; }
 .tv-controls :focus-visible { outline-color: var(--sage); outline-offset: -2px; }
-.showreel-modal .video video { max-height: 75dvh; }
 
 @media (max-width: 800px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }

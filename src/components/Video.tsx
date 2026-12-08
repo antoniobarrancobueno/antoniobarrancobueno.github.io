@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { asset } from '../media';
 
-export function Video({ source, poster, title, vertical = false, autoPlay = false, loop = false, muted = false, onDuration }: {
-  source: string; poster?: string; title: string; vertical?: boolean; autoPlay?: boolean; loop?: boolean; muted?: boolean;
-  onDuration?: (duration: number) => void;
+export function Video({ source, poster, title, vertical = false }: {
+  source: string; poster?: string; title: string; vertical?: boolean;
 }) {
   const [unavailable, setUnavailable] = useState(false);
   return (
@@ -15,9 +14,8 @@ export function Video({ source, poster, title, vertical = false, autoPlay = fals
         </div>
       ) : (
         <video
-          controls playsInline autoPlay={autoPlay} loop={loop} muted={muted} preload={autoPlay ? 'auto' : 'none'}
+          controls playsInline preload="none"
           src={asset(source)} poster={poster && asset(poster)} aria-label={title}
-          onLoadedMetadata={(event) => onDuration?.(event.currentTarget.duration)}
           onError={() => setUnavailable(true)}
         />
       )}
