@@ -1,12 +1,10 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { embedUrl, secureUrl, messageLinks } from '../src/links.ts';
-import { pagesBase } from '../vite.config.ts';
+import config from '../vite.config.ts';
 
-test('GitHub Pages distingue sitios de cuenta y de proyecto', () => {
-  assert.equal(pagesBase('antoniobarrancobueno/antoniobarranco.github.io'), '/antoniobarranco.github.io/');
-  assert.equal(pagesBase('Equipo/Equipo.github.io'), '/');
-  assert.equal(pagesBase(), '/');
+test('Vite sirve el portfolio desde la raíz de GitHub Pages', () => {
+  assert.equal(config.base, '/');
 });
 
 test('la galería acepta publicaciones oficiales y vídeos verticales', () => {

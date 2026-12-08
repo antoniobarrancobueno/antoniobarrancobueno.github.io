@@ -51,18 +51,16 @@ Ejemplo para una entrada de `publications`. Los valores ilustran el formato y de
 
 ## GitHub Pages
 
-En el repositorio `antoniobarrancobueno/antoniobarranco.github.io`, selecciona **Settings → Pages → Source → GitHub Actions**. El workflow se ejecuta al incorporar cambios a `main` y también admite ejecución manual. Tras desplegar, comprueba la portada y los recursos del showreel en la URL pública de Pages.
+El repositorio `antoniobarrancobueno/antoniobarrancobueno.github.io` se publica en [antoniobarrancobueno.github.io](https://antoniobarrancobueno.github.io/). En **Settings → Pages → Source**, selecciona **GitHub Actions**. El workflow se ejecuta al actualizar `main` y también admite ejecución manual. Después de desplegar, comprueba la portada y los recursos en la URL raíz.
 
-Aunque el repositorio termina en `.github.io`, su nombre no coincide con `antoniobarrancobueno.github.io`. GitHub Pages lo sirve como sitio de proyecto bajo `/antoniobarranco.github.io/`. Vite distingue automáticamente ambos casos con `GITHUB_REPOSITORY`. Las fichas se abren en modales y las secciones usan anclas de la misma página, por lo que Pages no necesita redirecciones especiales.
+Vite utiliza `base: '/'`. Las fichas se abren en modales y las secciones usan anclas de la misma página. Si cambia el dominio, actualiza las URLs absolutas de las etiquetas canonical y Open Graph en `index.html`.
 
-Para previsualizar con la misma ruta de producción:
+Para previsualizar la compilación en la raíz con Vite:
 
 ```bash
-GITHUB_REPOSITORY=antoniobarrancobueno/antoniobarranco.github.io npm run build
-GITHUB_REPOSITORY=antoniobarrancobueno/antoniobarranco.github.io npm run preview
+npm run build
+npm run preview
 ```
-
-Abre la ruta `/antoniobarranco.github.io/` que indica Vite. Si trasladas el proyecto a otro dominio o repositorio, actualiza las URLs absolutas de las etiquetas canonical y Open Graph en `index.html`.
 
 
 ## Cambios de la V0.3

@@ -38,6 +38,7 @@ jobs:
           path: dist
 
   deploy:
+    if: github.repository == 'antoniobarrancobueno/antoniobarrancobueno.github.io'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -55,6 +56,7 @@ jobs:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
           ENTRY: ${{ needs.build.outputs.entry }}
         run: |
+          test "${PAGE_URL%/}" = "https://antoniobarrancobueno.github.io"
           test -n "$ENTRY"
           for attempt in {1..12}; do
             if curl -fsSL --max-time 10 -H 'Cache-Control: no-cache' "${PAGE_URL%/}/" -o "$RUNNER_TEMP/portfolio.html" &&
@@ -66,7 +68,7 @@ jobs:
             sleep 5
           done
           exit 1
-      - name: Verificar los recursos públicos del showreel
+      - name: Verificar los recursos públicos
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
         run: |
@@ -74,12 +76,16 @@ jobs:
             response="$(curl --fail --silent --show-error --location \
               --retry 8 --retry-all-errors --retry-delay 5 --max-time 15 \
               --range 0-63 --output /dev/null --write-out '%{http_code} %{content_type}' \
-              "${PAGE_URL%/}/videos/$1")"
+              "${PAGE_URL%/}/$1")"
             printf '%s: %s\n' "$1" "$response"
             case "$response" in
               "206 $2"* | "200 $2"*) return 0 ;;
               *) return 1 ;;
             esac
           }
-          check_asset showreel.mp4 video/mp4
-          check_asset showreel-poster.webp image/webp
+          check_asset videos/showreel.mp4 video/mp4
+          check_asset videos/showreel-poster.webp image/webp
+          check_asset media/identity/abb.svg image/svg+xml
+          check_asset media/projects/reel.svg image/svg+xml
+          check_asset media/curriculum/cv-demo.pdf application/pdf
+          check_asset media/letters/carta-demo.pdf application/pdf
