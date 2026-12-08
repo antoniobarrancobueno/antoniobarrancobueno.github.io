@@ -186,7 +186,7 @@ export const projects: Project[] = [
     publications: instagramPublications(recreoInstagram, '@bar_recreo_cordoba', recreoPaths),
   },
   {
-    id: 'limone-e-sale', title: 'Limone e Sale', sector: 'Redes sociales',
+    id: 'limone-e-sale', title: 'Limone e Sale', sector: 'Hostelería',
     client: 'Limone e Sale', clientUrl: limoneInstagram,
     categories: ['Contenido para redes sociales', 'Reels y TikTok'],
     cover: 'media/projects/limone-e-sale.svg', alt: '', format: 'horizontal',
