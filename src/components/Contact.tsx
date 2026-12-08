@@ -48,7 +48,6 @@ export function Contact() {
       <div className="shell contact-layout">
         <div>
           <FocusHeading as="h2">¿Contamos la próxima <em>historia de tu negocio?</em></FocusHeading>
-          <p>Cuéntame qué quieres comunicar y qué necesita tu marca. A partir de ahí podemos definir el formato y el alcance del proyecto.</p>
           {links.length > 0 ? (
             <ul className="contact-links">
               {links.map(({ label, href, Icon }) => <li key={label}>
@@ -56,16 +55,13 @@ export function Contact() {
               </li>)}
             </ul>
           ) : (
-            <>
-              <p className="label" id="contact-examples">Datos de ejemplo</p>
-              <ul className="contact-links" aria-labelledby="contact-examples">
-                {examples.map(({ label, value, Icon }) => <li key={label} className="contact-example">
-                  <Icon size={18} aria-hidden="true" />
-                  <span>{label}</span>
-                  <small>{value}</small>
-                </li>)}
-              </ul>
-            </>
+            <ul className="contact-links" aria-label="Ejemplos de contacto">
+              {examples.map(({ label, value, Icon }) => <li key={label} className="contact-example">
+                <Icon size={18} aria-hidden="true" />
+                <span>{label}</span>
+                <small>{value}</small>
+              </li>)}
+            </ul>
           )}
         </div>
         <form className="contact-form" aria-label="Consulta de proyecto" onSubmit={prepare}>

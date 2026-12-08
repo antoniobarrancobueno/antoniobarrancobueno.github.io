@@ -191,8 +191,7 @@ h1 em, h2 em { font-weight: 520; color: var(--title-accent); }
 
 .contact-section { padding-block: clamp(40px, 5vw, 76px); }
 .contact-layout { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: clamp(25px, 6vw, 95px); }
-.contact-layout > div > p { margin: 16px 0 0; max-width: 39ch; color: var(--muted); }
-.contact-links { list-style: none; padding: 0; margin: 12px 0 0; }
+.contact-links { list-style: none; padding: 0; margin: 24px 0 0; }
 .contact-links a, .contact-example { display: flex; align-items: center; gap: 9px; border-bottom: 1px solid var(--line); padding: 11px 0; font-size: 0.82rem; font-weight: 730; }
 .contact-example { flex-wrap: wrap; }
 .contact-example small { margin-inline-start: auto; color: var(--muted); font-size: 0.75rem; font-weight: 600; }
