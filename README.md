@@ -34,7 +34,7 @@ npm run preview
 - Añade las publicaciones a `project.publications`. Usa un enlace público permanente de Instagram (`/p/` o `/reel/`, incluidos carruseles cuando la plataforma los permita), TikTok (`/@cuenta/video/…`), YouTube o Shorts, o Vimeo. Para un archivo local usa `platform: 'local'` y una ruta `media/…`. Puedes indicar cuenta, portada, descripción, fecha, tipo y métricas. Si el proveedor entrega código HTML, guarda únicamente la URL oficial del reproductor en `officialEmbedUrl`. Si la inserción está deshabilitada, usa `unavailable: true` y facilita una portada. El enlace original permanece disponible cuando se facilita una URL HTTPS. El visitante debe activar cada reproductor externo individualmente. El resultado depende de los permisos de la publicación y de las restricciones del proveedor, incluidos los bloqueos que solo se muestran dentro del iframe.
 - Actualiza `resume.experiences` y `resume.sections` con los datos definitivos. Sustituye el PDF enlazado desde `resume.document`. En cualquier experiencia puedes añadir uno o varios `documents` con título, archivo y formato `pdf` o `image`. Revisa los datos personales del documento antes de publicarlo.
 - En `contact`, configura el correo real, el número de WhatsApp con prefijo internacional, los perfiles y las URLs legales. El formulario prepara el texto en el navegador y ofrece copiarlo o abrir correo y WhatsApp, según los canales configurados. Para añadir un sistema de envío en el futuro, usa el controlador del formulario en `src/components/Contact.tsx` como punto de integración.
-- Sustituye las imágenes generadas y las secuencias de muestra sin audio por contenido propio o con licencia y permisos adecuados. Los vídeos de esta versión son animaciones de imágenes generadas, no grabaciones de clientes. Los PDF se han creado para esta demo y no contienen una recomendación ni un historial profesional real. Para mantener rápida la carga, exporta portadas WebP y vídeos H.264 en MP4 optimizados para web. Si un vídeo incluye voz o información sonora relevante, acompáñalo de subtítulos o una transcripción.
+- Sustituye las portadas vectoriales y las secuencias gráficas sin audio por contenido propio o con licencia y permisos adecuados. Los PDF se han creado para esta demo y no contienen una recomendación ni un historial profesional real. Para mantener rápida la carga, exporta portadas WebP y vídeos H.264 en MP4 optimizados para web. Si un vídeo incluye voz o información sonora relevante, acompáñalo de subtítulos o una transcripción.
 
 Ejemplo para una entrada de `publications`. Los valores ilustran el formato y deben sustituirse por datos reales autorizados.
 
@@ -62,3 +62,12 @@ GITHUB_REPOSITORY=antoniobarrancobueno/antoniobarranco.github.io npm run preview
 ```
 
 Abre la ruta `/antoniobarranco.github.io/` que indica Vite. Si trasladas el proyecto a otro dominio o repositorio, actualiza las URLs absolutas de las etiquetas canonical y Open Graph en `index.html`.
+
+
+## Cambios de la V0.2
+
+- Portada con composición vectorial por capas, visor, pistas, ondas y un marcador animado. El panel abre un montaje gráfico reproducible hasta que esté disponible el showreel definitivo.
+- Identidad luminosa en marfil, violeta y lima. Las seis viñetas de servicios comparten el lenguaje vectorial de las ocho fases del proceso interactivo.
+- Cuatro estudios gráficos provisionales para reel, campaña, marca y producción. Los reproductores usan vídeos creados a partir de las portadas SVG. El modelo de proyecto sigue admitiendo fotos, vídeos y publicaciones reales.
+- Monograma ADB como espacio de retrato. Las imágenes y los vídeos basados en las escenas generadas de la V0.1 se retiraron del contenido actual.
+- Los componentes vectoriales de portada y proceso están en `src/components/MotionGraphics.tsx`. Las portadas editables están en `public/media/projects/`. Los movimientos de presentación respetan la preferencia del sistema.

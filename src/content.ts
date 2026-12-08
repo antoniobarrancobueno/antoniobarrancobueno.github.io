@@ -13,9 +13,8 @@ export const identity = {
     'Me interesa lo que hace reconocible a cada negocio. Escuchar antes de grabar me ayuda a encontrar los detalles que mejor cuentan quién está detrás de una marca.',
   ],
   introduction: 'Producción audiovisual y contenido para marcas que quieren conectar con su público. Desde la primera idea hasta la publicación final.',
-  portrait: 'media/personal/rodaje.webp',
-  portraitNote: 'Imagen editorial de muestra. Retrato profesional pendiente.',
-  showreel: { poster: 'media/showreel/hero.webp', compactPoster: 'media/showreel/hero-800.webp', video: 'media/showreel/secuencia.mp4' },
+  portraitNote: 'Monograma provisional. Retrato profesional pendiente.',
+  showreel: { poster: 'media/showreel/titulos.svg', video: 'media/showreel/secuencia.mp4' },
 };
 
 export const contact = {
@@ -99,25 +98,24 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: 'origen', title: 'El sabor del origen', categories: ['Producción audiovisual', 'Gastronomía', 'Publicidad'],
-    cover: 'media/projects/origen.webp', alt: 'Aceite de oliva servido en un cuenco de cerámica', format: 'horizontal', demo: true,
-    sector: 'Gastronomía', description: 'Un ejercicio visual sobre la forma de mostrar un producto a través de su luz, su textura y sus gestos cotidianos.',
-    objectives: 'Explorar una presentación sensorial de producto para una pieza de marca.',
-    proposal: 'Planos cercanos, una paleta ámbar y un montaje pausado que deja espacio para observar.', video: 'media/videos/origen.mp4',
-    services: ['Dirección creativa', 'Montaje'],
+    id: 'reel', title: 'Reel / Formato vertical', categories: ['Contenido para redes sociales', 'Reels y TikTok'],
+    cover: 'media/projects/reel.svg', alt: 'Mockup de teléfono con una composición de círculos y tipografía', format: 'vertical', demo: true,
+    description: 'Estudio de ritmo y jerarquía tipográfica para una pieza vertical.', video: 'media/reels/reel.mp4',
   },
   {
-    id: 'cotidiano', title: 'Rituales cotidianos', categories: ['Contenido para redes sociales', 'Comercio y negocios locales', 'Reels y TikTok'],
-    cover: 'media/projects/cotidiano.webp', alt: 'Manos trabajando en la barra de una cafetería iluminada por el sol', format: 'vertical', demo: true,
-    sector: 'Comercio local', description: 'Una pieza vertical de muestra inspirada en los pequeños gestos que dan personalidad a una cafetería.',
-    proposal: 'Contar un momento reconocible mediante detalles cercanos y un encuadre pensado para móvil.',
-    video: 'media/reels/cotidiano.mp4', services: ['Concepto creativo', 'Edición vertical'],
+    id: 'campana', title: 'Campaña / Sistema visual', categories: ['Publicidad', 'Gastronomía'],
+    cover: 'media/projects/campana.svg', alt: 'Composición gráfica de campaña con círculos superpuestos', format: 'horizontal', demo: true,
+    description: 'Estudio de títulos y transiciones para adaptar un concepto de campaña a varias piezas.', video: 'media/videos/campana.mp4',
   },
   {
-    id: 'materia', title: 'Materia y luz', categories: ['Publicidad', 'Contenido de marca'],
-    cover: 'media/projects/materia.webp', alt: 'Frasco de vidrio ámbar entre luz y sombra sobre un pedestal', format: 'horizontal', demo: true,
-    sector: 'Producto', description: 'Una exploración de luz y encuadre para comunicar el carácter de un objeto en pocos segundos.',
-    video: 'media/videos/materia.mp4', services: ['Dirección creativa', 'Postproducción'],
+    id: 'marca', title: 'Marca / Títulos en movimiento', categories: ['Contenido de marca', 'Comercio y negocios locales'],
+    cover: 'media/projects/marca.svg', alt: 'Título sobre una trama de bandas diagonales', format: 'horizontal', demo: true,
+    description: 'Exploración de contraste, repetición y color para una secuencia de marca.', video: 'media/videos/marca.mp4',
+  },
+  {
+    id: 'produccion', title: 'Producción / Encuadre', categories: ['Producción audiovisual'],
+    cover: 'media/projects/produccion.svg', alt: 'Encuadre gráfico con marcas de enfoque y una estrella central', format: 'horizontal', demo: true,
+    description: 'Composición experimental sobre encuadre y cambios de escala.', video: 'media/videos/produccion.mp4',
   },
 ];
 
