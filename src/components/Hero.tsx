@@ -17,6 +17,7 @@ export function Hero() {
   const [intro, setIntro] = useState(() => {
     try { return !sessionStorage.getItem(openingSessionKey); } catch { return true; }
   });
+  const [headlineReady, setHeadlineReady] = useState(!intro);
   const [playPreference, setPlayPreference] = useState<boolean>();
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -62,7 +63,9 @@ export function Hero() {
 
   return (
     <>
-      <AnimatePresence>{showOpening && <Opening onDismiss={dismissIntro} />}</AnimatePresence>
+      <AnimatePresence onExitComplete={() => setHeadlineReady(true)}>
+        {showOpening && <Opening onDismiss={dismissIntro} />}
+      </AnimatePresence>
       <section id="inicio" className="hero-video">
         <div className="shell hero-grid">
           <motion.div
@@ -72,7 +75,10 @@ export function Hero() {
             transition={{ duration: reduce ? 0 : 0.45 }}
           >
             <p className="label hero-role"><span />{identity.role}</p>
-            <h1>{identity.headline} <em>{identity.headlineEmphasis}</em></h1>
+            <h1 data-focus-ready={headlineReady}>
+              <span className="hero-headline-first">{identity.headline}</span>{' '}
+              <span className="hero-headline-frame"><em>{identity.headlineEmphasis}</em></span>
+            </h1>
             <p className="hero-description">{identity.tagline} {identity.introduction}</p>
             <div className="button-row hero-actions">
               <a className="button button-dark" href="#proyectos">Ver proyectos <ArrowDownRight size={17} /></a>
