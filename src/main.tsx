@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, MotionConfig, useInView, useReducedMotion } from 'framer-motion';
-import { Camera, Menu, X } from 'lucide-react';
+import { Camera, Download, FileText, Menu, X } from 'lucide-react';
 import '@fontsource-variable/manrope/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
-import { contact, identity, navigation } from './content';
+import { contact, identity, navigation, resume } from './content';
 import { secureUrl } from './links';
+import { asset } from './media';
 import { Contact } from './components/Contact';
+import { DocumentViewer } from './components/DocumentViewer';
 import { Portfolio } from './components/Portfolio';
 import { Hero } from './components/Hero';
 import { Services } from './components/Services';
@@ -51,6 +53,25 @@ function Header() {
   );
 }
 
+function Curriculum() {
+  const [open, setOpen] = useState(false);
+  const { document } = resume;
+
+  return (
+    <section className="curriculum" id="curriculum" aria-labelledby="curriculum-title">
+      <div>
+        <h3 id="curriculum-title">Currículum</h3>
+        {document.demo && <p>Documento provisional. Los datos definitivos se incorporarán más adelante.</p>}
+      </div>
+      <div className="button-row">
+        <button type="button" className="button button-dark" onClick={() => setOpen(true)}><FileText size={17} aria-hidden="true" /> Ver CV</button>
+        <a className="button button-outline" href={asset(document.file)} download><Download size={17} aria-hidden="true" /> Descargar CV</a>
+      </div>
+      <DocumentViewer document={document} open={open} onClose={() => setOpen(false)} />
+    </section>
+  );
+}
+
 function About() {
   const reduce = useReducedMotion();
   const heading = useRef<HTMLHeadingElement>(null);
@@ -81,6 +102,7 @@ function About() {
           {identity.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </div>
+      <Curriculum />
     </section>
   );
 }

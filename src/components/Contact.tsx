@@ -40,7 +40,7 @@ export function Contact() {
       <div className="shell contact-layout">
         <div>
           <h2>Contacto</h2>
-          <p>Cuéntame qué tienes en mente para tu próximo proyecto.</p>
+          <p>Cuéntame qué quieres comunicar y qué necesita tu marca. A partir de ahí podemos definir el formato y el alcance del proyecto.</p>
           {links.length > 0 && <ul className="contact-links">
             {links.map(({ label, href, Icon }) => <li key={label}>
               <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer"><Icon size={18} aria-hidden="true" /> {label}</a>

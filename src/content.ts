@@ -7,8 +7,10 @@ export const identity = {
   headline: 'Tu negocio tiene',
   headlineEmphasis: 'una historia.',
   tagline: 'Hagamos que la gente la vea.',
+  introduction: 'Vídeo y contenido para marcas, de la primera idea a la publicación.',
   bio: [
-    'Trabajo con negocios y marcas para contar las historias que los hacen reconocibles.',
+    'Trabajo con negocios y marcas para transformar sus ideas en historias que se entiendan y se recuerden. Desarrollo el concepto, escribo el guion y acompaño cada pieza hasta el rodaje, la edición y la publicación.',
+    'Me interesa lo que hace reconocible a cada negocio. Escuchar antes de grabar me ayuda a encontrar los detalles que mejor cuentan quién está detrás de una marca.',
     'Me desplazo para rodajes según las necesidades del proyecto.',
   ],
 };
@@ -31,14 +33,14 @@ export const contact = {
 };
 
 export const navigation = [
-  ['Proyectos', 'proyectos'], ['Sobre mí', 'sobre-mi'], ['Servicios', 'servicios'],
+  ['Proyectos', 'proyectos'], ['Sobre mí', 'sobre-mi'], ['CV', 'curriculum'], ['Servicios', 'servicios'],
   ['Contacto', 'contacto'],
 ] as const;
 
 export const serviceGroups = [
-  { id: 'idea', title: 'Dirección creativa', description: 'Concepto, guion y estrategia de contenido para tu marca.' },
-  { id: 'production', title: 'Rodaje y edición', description: 'Grabación, montaje, color y sonido para cada formato.' },
-  { id: 'social', title: 'Redes sociales', description: 'Creación de reels y vídeos promocionales, planificación y gestión de publicaciones.' },
+  { id: 'idea', title: 'Dirección creativa', description: 'Doy forma a tus ideas y las convierto en un concepto y un guion que suenen a tu marca. A partir de tus objetivos, propongo qué contar, a quién y en qué formato.' },
+  { id: 'production', title: 'Rodaje y edición', description: 'Planifico y grabo piezas para presentar tu negocio, mostrar un producto o explicar un servicio. En el montaje cuido el ritmo, el color y el sonido, y preparo las versiones para cada formato.' },
+  { id: 'social', title: 'Redes sociales', description: 'Creo reels y vídeos promocionales pensados para cómo se descubre el contenido en cada red. También puedo organizar el calendario y gestionar las publicaciones con una línea coherente con tu marca.' },
 ] as const;
 
 export const categories = ['Producción audiovisual', 'Contenido para redes sociales', 'Publicidad', 'Gastronomía', 'Comercio y negocios locales', 'Contenido de marca', 'Reels y TikTok'] as const;

@@ -85,10 +85,10 @@ h1 em, h2 em { font-weight: 520; color: var(--olive); }
 
 @media (prefers-reduced-motion: no-preference) {
   @supports (-webkit-text-stroke: 1px currentColor) and (clip-path: inset(0 100% 0 0)) {
-    .about-name[data-in-view="true"] .about-name-base {
+    body:not(:has(.opening[open])) .about-name[data-in-view="true"] .about-name-base {
       animation: about-name-outline 1.3s step-end;
     }
-    .about-name[data-in-view="true"] .about-name-fill {
+    body:not(:has(.opening[open])) .about-name[data-in-view="true"] .about-name-fill {
       display: block;
       position: absolute;
       inset: 0;
@@ -132,6 +132,20 @@ h1 em, h2 em { font-weight: 520; color: var(--olive); }
   pointer-events: none;
 }
 .portrait-placeholder svg { color: var(--sage); }
+
+.curriculum {
+  margin-top: clamp(24px, 4vw, 42px);
+  padding: clamp(16px, 2.5vw, 28px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.curriculum h3 { font: 650 2rem/1 var(--serif); }
+.curriculum p { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
 
 .contact-section { background: var(--olive); color: var(--paper); padding-block: clamp(40px, 5vw, 76px); }
 .contact-layout { display: grid; grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr); gap: clamp(25px, 6vw, 95px); }

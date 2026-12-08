@@ -42,12 +42,17 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero-headline-first { --focus-start-opacity: .6; }
   .hero-headline-frame em { --focus-start-opacity: 0; }
-  .hero-video h1 :is(.hero-headline-first, em) {
+  .hero-video[data-focus-ready="false"] :is(.hero-headline-first, em) {
+    filter: blur(0.13em);
+    opacity: var(--focus-start-opacity);
+  }
+  .hero-video[data-focus-ready="true"] :is(.hero-headline-first, em) {
     animation: hero-sharpen 600ms ease-out both;
   }
-  .hero-video h1 em { animation-delay: 600ms; }
+  .hero-video[data-focus-ready="true"] em { animation-delay: 600ms; }
 
-  .hero-video h1 .hero-headline-frame::after {
+  .hero-video[data-focus-ready="false"] .hero-headline-frame::after { opacity: 0; }
+  .hero-video[data-focus-ready="true"] .hero-headline-frame::after {
     animation: hero-viewfinder 280ms ease-out 1200ms backwards;
   }
 }
