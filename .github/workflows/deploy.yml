@@ -82,5 +82,4 @@ jobs:
             esac
           }
           check_asset showreel.mp4 video/mp4
-          check_asset showreel-background.mp4 video/mp4
           check_asset showreel-poster.webp image/webp

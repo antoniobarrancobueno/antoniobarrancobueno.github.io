@@ -25,7 +25,7 @@ npm run preview
 | `src/style.css` | Colores, tipografía, composición editorial y estilos responsive. |
 | `src/links.ts` | Enlaces de contacto y adaptación de URLs oficiales para los reproductores. |
 | `public/media/` | Portadas gráficas, currículum, carta de recomendación e identidad. |
-| `public/videos/` | Showreel original, vídeo silencioso de fondo y fotograma de portada. |
+| `public/videos/` | Showreel original y fotograma de portada. |
 | `.github/workflows/deploy.yml` | Compilación, pruebas y despliegue automático en GitHub Pages. |
 
 ## Actualizar el portfolio
@@ -51,7 +51,7 @@ Ejemplo para una entrada de `publications`. Los valores ilustran el formato y de
 
 ## GitHub Pages
 
-En el repositorio `antoniobarrancobueno/antoniobarranco.github.io`, selecciona **Settings → Pages → Source → GitHub Actions**. El workflow se ejecuta al incorporar cambios a `main` y también admite ejecución manual. Tras desplegar, comprueba los tres recursos del showreel en la URL pública de Pages.
+En el repositorio `antoniobarrancobueno/antoniobarranco.github.io`, selecciona **Settings → Pages → Source → GitHub Actions**. El workflow se ejecuta al incorporar cambios a `main` y también admite ejecución manual. Tras desplegar, comprueba la portada y los recursos del showreel en la URL pública de Pages.
 
 Aunque el repositorio termina en `.github.io`, su nombre no coincide con `antoniobarrancobueno.github.io`. GitHub Pages lo sirve como sitio de proyecto bajo `/antoniobarranco.github.io/`. Vite distingue automáticamente ambos casos con `GITHUB_REPOSITORY`. Las fichas se abren en modales y las secciones usan anclas de la misma página, por lo que Pages no necesita redirecciones especiales.
 
@@ -67,19 +67,16 @@ Abre la ruta `/antoniobarranco.github.io/` que indica Vite. Si trasladas el proy
 
 ## Cambios de la V0.3
 
-- La portada a pantalla completa, el menú y el orden de las secciones siguen la referencia HTML. La galería usa un mosaico oscuro con una zona de publicaciones y conserva los filtros, las fichas y los datos opcionales de resultados y testimonios.
+- El menú y el orden de las secciones siguen la referencia HTML. La portada sitúa el texto junto a la pantalla del showreel. La galería usa un mosaico oscuro con una zona de publicaciones y conserva los filtros, las fichas y los datos opcionales de resultados y testimonios.
 - Los proyectos pendientes tienen portadas SVG propias y sus fichas admiten archivos y publicaciones reales. Los servicios se agrupan en tres tarjetas y el proceso conserva sus ocho fases en cuatro pasos desplegables. La trayectoria conserva las descargas y el visor PDF.
-- El showreel se reproduce como fondo silenciado con opción de pausa. El botón abre el original con controles nativos, y al cerrar el reproductor se recupera el estado del fondo. La duración mostrada procede de los metadatos del vídeo.
+- El showreel empieza silenciado dentro del televisor. El marco ofrece pausa y sonido. El botón abre un reproductor con controles nativos y recupera el estado de la pantalla al cerrarlo. La duración mostrada procede de los metadatos del vídeo.
 
 ### Sustituir el showreel
 
-En `public/videos/`, deja el MP4 original en `showreel.mp4`. El actual conserva el archivo entregado byte por byte, incluidos sus 31 segundos, el audio y la resolución 1920 × 1080. Genera `showreel-background.mp4` con la misma duración y encuadre, a menor resolución y sin audio, y extrae un fotograma a `showreel-poster.webp`. La versión actual de fondo pesa unos 1,3 MB.
-
-Estos comandos de FFmpeg regeneran el fondo y el fotograma.
+En `public/videos/`, guarda el MP4 original en `showreel.mp4`. La portada y el reproductor comparten el mismo archivo. El actual conserva el MP4 entregado byte por byte, incluidos sus 31 segundos, el audio y la resolución 1920 × 1080. Extrae un fotograma a `showreel-poster.webp` y actualiza la versión de las rutas en `src/content.ts` y la imagen Open Graph en `index.html`.
 
 ```bash
-ffmpeg -i public/videos/showreel.mp4 -map 0:v:0 -an -vf 'scale=-2:720' -c:v libx264 -preset slow -crf 26 -maxrate 1150k -bufsize 2300k -pix_fmt yuv420p -movflags +faststart public/videos/showreel-background.mp4
 ffmpeg -ss 1 -i public/videos/showreel.mp4 -frames:v 1 -vf 'scale=-2:900' -c:v libwebp -quality 87 public/videos/showreel-poster.webp
 ```
 
-La portada carga la versión ligera. El original empieza a descargarse al abrir el reproductor. Con la preferencia de movimiento reducido, el fondo empieza detenido y se puede activar manualmente.
+Con la preferencia de movimiento reducido, la pantalla empieza detenida y se puede activar manualmente.

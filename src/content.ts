@@ -17,9 +17,8 @@ export const identity = {
 };
 
 export const showreel = {
-  full: 'videos/showreel.mp4',
-  background: 'videos/showreel-background.mp4',
-  poster: 'videos/showreel-poster.webp',
+  full: 'videos/showreel.mp4?v=2',
+  poster: 'videos/showreel-poster.webp?v=2',
 };
 
 export const contact = {
