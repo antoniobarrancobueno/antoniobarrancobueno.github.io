@@ -8,6 +8,8 @@ import { Opening } from './Opening';
 import { Video } from './Video';
 import './Hero.css';
 
+const openingSessionKey = 'abb-opening-v4';
+
 function formatDuration(seconds: number) {
   const total = Math.round(seconds);
   const hours = Math.floor(total / 3600);
@@ -23,30 +25,40 @@ export function Hero() {
   const inView = useInView(screen, { amount: 0.15 });
 
   const [intro, setIntro] = useState(() => {
-    try { return !sessionStorage.getItem('abb-opening-v2'); } catch { return true; }
+    try { return !sessionStorage.getItem(openingSessionKey); } catch { return true; }
   });
   const [showreelOpen, setShowreelOpen] = useState(false);
   const [playPreference, setPlayPreference] = useState<boolean>();
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(true);
+  const [muted, setMuted] = useState(false);
+  const [muteByChoice, setMuteByChoice] = useState(false);
   const [backgroundUnavailable, setBackgroundUnavailable] = useState(false);
   const [duration, setDuration] = useState<number>();
   const showOpening = intro && !reduce;
   const shouldPlay = inView && !showOpening && !showreelOpen && (playPreference ?? !reduce);
 
   const dismissIntro = useCallback(() => {
-    try { sessionStorage.setItem('abb-opening-v2', '1'); } catch { /* storage is optional */ }
+    try { sessionStorage.setItem(openingSessionKey, '1'); } catch { /* storage is optional */ }
     setIntro(false);
   }, []);
 
   useEffect(() => {
     const video = background.current;
     if (!video) return;
-    if (shouldPlay) {
-      void video.play().catch(() => {});
-    } else {
+    if (!shouldPlay) {
       video.pause();
+      return;
     }
+
+    let active = true;
+    void video.play().catch((error: unknown) => {
+      if (!active || !(error instanceof DOMException) || error.name !== 'NotAllowedError' || video.muted) return;
+      // Audible autoplay can require a visitor gesture. Start the loop silently in that case.
+      video.muted = true;
+      setMuted(true);
+      void video.play().catch(() => {});
+    });
+    return () => { active = false; };
   }, [shouldPlay]);
 
   function rememberDuration(seconds: number) {
@@ -121,6 +133,7 @@ export function Hero() {
                       if (!video) return;
                       video.muted = !video.muted;
                       setMuted(video.muted);
+                      setMuteByChoice(video.muted);
                     }} aria-label={muted ? 'Activar sonido' : 'Silenciar vídeo'}>
                       {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
                     </button>
@@ -133,7 +146,7 @@ export function Hero() {
       </section>
       <Modal open={showreelOpen} onClose={() => setShowreelOpen(false)} title="Showreel" className="showreel-modal">
         {showreelOpen && (
-          <Video source={showreel.full} poster={showreel.poster} title="Showreel de Antonio David Barranco Bueno" autoPlay muted onDuration={rememberDuration} />
+          <Video source={showreel.full} poster={showreel.poster} title="Showreel de Antonio David Barranco Bueno" autoPlay loop muted={muteByChoice} onDuration={rememberDuration} />
         )}
       </Modal>
     </>

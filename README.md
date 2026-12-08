@@ -69,7 +69,7 @@ Abre la ruta `/antoniobarranco.github.io/` que indica Vite. Si trasladas el proy
 
 - El menú y el orden de las secciones siguen la referencia HTML. La portada sitúa el texto junto a la pantalla del showreel. La galería usa un mosaico oscuro con una zona de publicaciones y conserva los filtros, las fichas y los datos opcionales de resultados y testimonios.
 - Los proyectos pendientes tienen portadas SVG propias y sus fichas admiten archivos y publicaciones reales. Los servicios se agrupan en tres tarjetas y el proceso conserva sus ocho fases en cuatro pasos desplegables. La trayectoria conserva las descargas y el visor PDF.
-- El showreel empieza silenciado dentro del televisor. El marco ofrece pausa y sonido. El botón abre un reproductor con controles nativos y recupera el estado de la pantalla al cerrarlo. La duración mostrada procede de los metadatos del vídeo.
+- El showreel se reproduce en bucle y con audio cuando el navegador permite el inicio automático con sonido. Si requiere una interacción, comienza silenciado y dispone de un botón de sonido en el marco. El reproductor ampliado también admite bucle y recupera el estado de la pantalla al cerrarlo. La duración mostrada procede de los metadatos del vídeo.
 
 ### Sustituir el showreel
 
