@@ -142,7 +142,7 @@ function Footer() {
         <div className="footer-main">
           <div><Logo /><p>{identity.role}</p></div>
           <nav aria-label="Navegación de pie de página">{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</nav>
-          <div className="footer-contact">{contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}{contact.profiles.map(({ url, label }) => secureUrl(url) && <a href={url} key={label} target="_blank" rel="noreferrer">{label}</a>)}<p>{identity.location}</p></div>
+          <div className="footer-contact">{contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}{contact.profiles.map(({ url, label }) => secureUrl(url) && <a href={url} key={label} target="_blank" rel="noreferrer">{label}</a>)}</div>
         </div>
         <div className="footer-base label">
           <div className="footer-credit">

@@ -4,7 +4,6 @@ export const identity = {
   givenNames: 'Antonio David',
   familyNames: 'Barranco Bueno',
   role: 'Filmmaker & Creative Content Producer',
-  location: 'Jaén, Andalucía',
   headline: 'Tu negocio tiene',
   headlineEmphasis: 'una historia.',
   tagline: 'Hagamos que la gente la vea.',

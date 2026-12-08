@@ -176,7 +176,6 @@ h1 em, h2 em { font-weight: 520; color: var(--olive); }
 .footer-main { display: grid; grid-template-columns: 1fr auto auto; justify-content: space-between; gap: 30px; padding-bottom: 28px; }
 .footer-main p { color: var(--muted); font-size: 0.73rem; margin: 10px 0 0; }
 .footer-main nav, .footer-contact { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 17px; font-size: 0.75rem; font-weight: 750; }
-.footer-contact p { margin: 0; }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-block: 16px; color: var(--muted); }
 .footer-base div { display: flex; flex-wrap: wrap; gap: 10px 20px; }
 .footer-credit a { text-decoration: underline; text-underline-offset: .2em; }
