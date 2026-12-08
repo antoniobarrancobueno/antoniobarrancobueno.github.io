@@ -173,23 +173,25 @@ export function Hero() {
                       <span className="cine__record" data-playing={playing}>REC</span>
                       <span ref={timecode}>00:00:00</span>
                     </div>
-                    <div className="cine__controls">
-                      <button type="button" className="cine__button" onClick={toggleBackground} aria-label={playing ? 'Pausar vídeo' : 'Reproducir vídeo'}>
-                        {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
-                      </button>
-                      <button type="button" className="cine__button" onClick={() => {
-                        const video = background.current;
-                        if (!video) return;
-                        video.muted = !video.muted;
-                        setMuted(video.muted);
-                      }} aria-label={muted ? 'Activar sonido' : 'Silenciar vídeo'}>
-                        {muted ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
-                      </button>
-                    </div>
                     <div className="cine__progress" aria-hidden="true"><span ref={progress} /></div>
                   </>
                 )}
               </div>
+              {!backgroundUnavailable && (
+                <div className="cine__controls">
+                  <button type="button" className="cine__button" onClick={toggleBackground} aria-label={playing ? 'Pausar vídeo' : 'Reproducir vídeo'}>
+                    {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
+                  </button>
+                  <button type="button" className="cine__button" onClick={() => {
+                    const video = background.current;
+                    if (!video) return;
+                    video.muted = !video.muted;
+                    setMuted(video.muted);
+                  }} aria-label={muted ? 'Activar sonido' : 'Silenciar vídeo'}>
+                    {muted ? <VolumeX size={18} aria-hidden="true" /> : <Volume2 size={18} aria-hidden="true" />}
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </div>

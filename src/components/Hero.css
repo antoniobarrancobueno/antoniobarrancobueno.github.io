@@ -59,7 +59,9 @@
   pointer-events: none;
 }
 .cine__frame {
-  padding: 10px;
+  --cine-bezel: 10px;
+  position: relative;
+  padding: var(--cine-bezel);
   border-radius: 22px;
   background: linear-gradient(145deg, #4a5043, #232720 45%, #181b15);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 30px 60px -20px rgb(25 30 20 / 50%), 0 0 120px rgb(139 90 30 / 15%);
@@ -134,8 +136,8 @@
 .cine__controls {
   position: absolute;
   z-index: 2;
-  right: 44px;
-  bottom: 16px;
+  right: calc(44px + var(--cine-bezel));
+  bottom: calc(16px + var(--cine-bezel));
   display: flex;
   align-items: center;
   gap: 2px;
@@ -202,5 +204,5 @@
   .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
   .hero-video h1 { font-size: clamp(3rem, 10.5vw, 5.4rem); }
   .cine__glow, .cine__glass, .cine__hud { display: none; }
-  .cine__controls { right: 12px; bottom: 12px; }
+  .cine__controls { position: static; width: fit-content; margin: 8px 0 0 auto; }
 }
