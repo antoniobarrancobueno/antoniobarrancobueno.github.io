@@ -39,7 +39,7 @@ export function Contact() {
     <section className="contact-section" id="contacto">
       <div className="shell contact-layout">
         <div>
-          <h2>Contacto</h2>
+          <h2>¿Contamos la próxima <em>historia de tu negocio?</em></h2>
           <p>Cuéntame qué quieres comunicar y qué necesita tu marca. A partir de ahí podemos definir el formato y el alcance del proyecto.</p>
           {links.length > 0 && <ul className="contact-links">
             {links.map(({ label, href, Icon }) => <li key={label}>
