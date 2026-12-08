@@ -190,7 +190,7 @@ export const projects: Project[] = [
     client: 'Limone e Sale', clientUrl: limoneInstagram,
     categories: ['Contenido para redes sociales', 'Reels y TikTok'],
     cover: 'media/projects/limone-e-sale.svg', coverIncludesTitle: true, alt: '', format: 'horizontal',
-    description: 'Publicaciones y vídeos realizados por Antonio para Limone e Sale y difundidos en Instagram, Facebook y TikTok.',
+    description: 'Publicaciones y vídeos realizados por Antonio para la pizzería Limone e Sale y difundidos en Instagram, Facebook y TikTok.',
     publications: instagramPublications(limoneInstagram, '@limoneesaleesp', limonePaths),
   },
   {
