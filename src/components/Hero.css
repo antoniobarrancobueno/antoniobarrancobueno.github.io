@@ -26,6 +26,25 @@
   width: fit-content;
   max-width: 100%;
 }
+.hero-headline-frame::after {
+  content: '';
+  position: absolute;
+  inset: -0.07em -0.12em;
+  pointer-events: none;
+  color: var(--olive-light);
+  --corner-line: linear-gradient(currentColor, currentColor);
+  --corner-length: clamp(9px, 0.17em, 18px);
+  background:
+    var(--corner-line) top left / var(--corner-length) 1px,
+    var(--corner-line) top left / 1px var(--corner-length),
+    var(--corner-line) top right / var(--corner-length) 1px,
+    var(--corner-line) top right / 1px var(--corner-length),
+    var(--corner-line) bottom left / var(--corner-length) 1px,
+    var(--corner-line) bottom left / 1px var(--corner-length),
+    var(--corner-line) bottom right / var(--corner-length) 1px,
+    var(--corner-line) bottom right / 1px var(--corner-length);
+  background-repeat: no-repeat;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .hero-headline-first { --focus-start-opacity: .6; }
@@ -39,25 +58,9 @@
   }
   .hero-video h1[data-focus-ready="true"] em { animation-delay: 800ms; }
 
+  .hero-video h1[data-focus-ready="false"] .hero-headline-frame::after { opacity: 0; }
   .hero-video h1[data-focus-ready="true"] .hero-headline-frame::after {
-    content: '';
-    position: absolute;
-    inset: -0.07em -0.12em;
-    pointer-events: none;
-    color: var(--olive-light);
-    --corner-line: linear-gradient(currentColor, currentColor);
-    --corner-length: clamp(9px, 0.17em, 18px);
-    background:
-      var(--corner-line) top left / var(--corner-length) 1px,
-      var(--corner-line) top left / 1px var(--corner-length),
-      var(--corner-line) top right / var(--corner-length) 1px,
-      var(--corner-line) top right / 1px var(--corner-length),
-      var(--corner-line) bottom left / var(--corner-length) 1px,
-      var(--corner-line) bottom left / 1px var(--corner-length),
-      var(--corner-line) bottom right / var(--corner-length) 1px,
-      var(--corner-line) bottom right / 1px var(--corner-length);
-    background-repeat: no-repeat;
-    animation: hero-viewfinder 1250ms ease-out 900ms both;
+    animation: hero-viewfinder 350ms ease-out 900ms backwards;
   }
 }
 
@@ -67,9 +70,8 @@
 }
 
 @keyframes hero-viewfinder {
-  0% { opacity: 0; transform: scale(1.05, 1.12); }
-  28%, 65% { opacity: 1; transform: scale(1); }
-  100% { opacity: 0; }
+  from { opacity: 0; transform: scale(1.05, 1.12); }
+  to { opacity: 1; transform: none; }
 }
 
 .hero-description { max-width: 39ch; margin-bottom: 24px; color: var(--muted); font-size: 1.02rem; }
