@@ -1,3 +1,4 @@
+import { identity } from '../content';
 import { motion, useReducedMotion } from 'framer-motion';
 
 const wave = [18, 30, 60, 42, 84, 55, 24, 39, 72, 94, 58, 36, 20, 50, 76, 43, 62, 27, 16, 37, 80, 53, 27, 16];
@@ -5,7 +6,7 @@ const wave = [18, 30, 60, 42, 84, 55, 24, 39, 72, 94, 58, 36, 20, 50, 76, 43, 62
 export function EditComposition() {
   const reduce = useReducedMotion();
   return <div className="edit-composition" aria-hidden="true">
-    <div className="edit-meta label"><span><i /> ADB / Motion study</span><span>16:9</span></div>
+    <div className="edit-meta label"><span><i /> {identity.initials} / Motion study</span><span>16:9</span></div>
     <div className="edit-screen">
       <svg viewBox="0 0 640 345" preserveAspectRatio="xMidYMid slice">
         <defs><pattern id="edit-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" strokeOpacity=".17" /></pattern></defs>

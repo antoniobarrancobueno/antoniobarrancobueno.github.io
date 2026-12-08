@@ -1,5 +1,5 @@
 export const identity = {
-  initials: 'ADB',
+  initials: 'ABB',
   name: 'Antonio David Barranco Bueno',
   givenNames: 'Antonio David',
   familyNames: 'Barranco Bueno',

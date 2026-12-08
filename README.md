@@ -69,5 +69,5 @@ Abre la ruta `/antoniobarranco.github.io/` que indica Vite. Si trasladas el proy
 - Portada con composición vectorial por capas, visor, pistas, ondas y un marcador animado. El panel abre un montaje gráfico reproducible hasta que esté disponible el showreel definitivo.
 - Identidad luminosa en marfil, violeta y lima. Las seis viñetas de servicios comparten el lenguaje vectorial de las ocho fases del proceso interactivo.
 - Cuatro estudios gráficos provisionales para reel, campaña, marca y producción. Los reproductores usan vídeos creados a partir de las portadas SVG. El modelo de proyecto sigue admitiendo fotos, vídeos y publicaciones reales.
-- Monograma ADB como espacio de retrato. Las imágenes y los vídeos basados en las escenas generadas de la V0.1 se retiraron del contenido actual.
+- Monograma ABB como espacio de retrato. Las imágenes y los vídeos basados en las escenas generadas de la V0.1 se retiraron del contenido actual.
 - Los componentes vectoriales de portada y proceso están en `src/components/MotionGraphics.tsx`. Las portadas editables están en `public/media/projects/`. Los movimientos de presentación respetan la preferencia del sistema.

@@ -43,13 +43,13 @@ function Header() {
 function Hero() {
   const reduce = useReducedMotion();
   const [intro, setIntro] = useState(() => {
-    try { return !sessionStorage.getItem('adb-intro'); } catch { return true; }
+    try { return !sessionStorage.getItem('abb-intro'); } catch { return true; }
   });
   const [showreel, setShowreel] = useState(false);
 
   useEffect(() => {
     if (!intro || reduce) return;
-    try { sessionStorage.setItem('adb-intro', '1'); } catch { /* storage is optional */ }
+    try { sessionStorage.setItem('abb-intro', '1'); } catch { /* storage is optional */ }
     const timer = window.setTimeout(() => setIntro(false), 610);
     return () => window.clearTimeout(timer);
   }, [intro, reduce]);
@@ -149,7 +149,7 @@ function About() {
       <div className="about-layout">
         <figure>
           <motion.div className="about-image" initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)' }} whileInView={{ clipPath: 'inset(0 0 0% 0)' }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: reduce ? 0 : 0.65 }}>
-            <div className="monogram"><span className="label">Identidad / ADB</span><strong aria-hidden="true">ADB<span>.</span></strong><span className="label">Retrato pendiente</span></div>
+            <div className="monogram"><span className="label">Identidad / {identity.initials}</span><strong aria-hidden="true">{identity.initials}<span>.</span></strong><span className="label">Retrato pendiente</span></div>
           </motion.div>
           <figcaption className="label">{identity.portraitNote}</figcaption>
         </figure>

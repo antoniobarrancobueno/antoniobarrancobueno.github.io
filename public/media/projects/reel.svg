@@ -2,6 +2,6 @@
 <defs><pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#2520af" opacity=".17"/></pattern></defs>
 <rect width="100%" height="100%" fill="#eaff65"/><rect width="100%" height="100%" fill="url(#grid)"/>
 <g fill="none" stroke="#2520af" stroke-width="2"><rect x="114" y="88" width="204" height="442" rx="33"/><rect x="127" y="103" width="178" height="411" rx="23"/><circle cx="216" cy="292" r="77"/><circle cx="216" cy="292" r="58"/><circle cx="216" cy="292" r="38" fill="#2520af"/><path d="M141 461h90m-90 12h67m49-19h27m-27 17h27m-27 17h27"/></g>
-<g fill="#2520af" font-family="DejaVu Sans,sans-serif"><text x="30" y="46" font-size="16" letter-spacing="3">ADB / 01</text>
+<g fill="#2520af" font-family="DejaVu Sans,sans-serif"><text x="30" y="46" font-size="16" letter-spacing="3">ABB / 01</text>
 <text x="30" y="702" font-size="54" font-weight="bold" letter-spacing="-2">REEL</text>
 <text x="32" y="737" font-size="13" letter-spacing="2">ESTUDIO DE MOVIMIENTO</text></g></svg>
