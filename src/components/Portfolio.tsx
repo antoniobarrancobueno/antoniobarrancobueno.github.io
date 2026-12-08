@@ -19,9 +19,11 @@ export function Portfolio() {
   const scroll = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const index = projects.findIndex((project) => project.id === selected?.id);
-  const gridLayout = projects.length >= 4 ? 'mosaic' : projects.length === 1 ? 'single' : 'pairs';
+  const coverCount = projects.filter((project) => project.cover).length;
+  const gridLayout = coverCount >= 4 ? 'mosaic' : coverCount === 1 ? 'single' : 'pairs';
   const clientUrl = selected?.clientUrl && secureUrl(selected.clientUrl);
   const nextProject = projects[index + 1];
+  const hasMedia = Boolean(selected && (selected.video || selected.clips?.length || selected.photos?.length || selected.publications?.length));
 
   function changeProject(project: Project) {
     setSelected(project);
@@ -41,7 +43,7 @@ export function Portfolio() {
                 const videoCount = (project.video ? 1 : 0) + (project.clips?.length ?? 0);
                 const layout = project.featured ? 'featured' : position === 0 && project.format === 'vertical' ? 'lead-vertical' : '';
                 return (
-                  <motion.article key={project.id} className={`project-card ${project.format} ${layout}`} layout={!reduce} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduce ? 1 : 0 }} transition={reduce ? { duration: 0 } : undefined}>
+                  <motion.article key={project.id} className={`project-card ${project.format} ${layout} ${project.cover ? '' : 'typographic'}`} layout={!reduce} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduce ? 1 : 0 }} transition={reduce ? { duration: 0 } : undefined}>
                     <button
                       type="button"
                       className="project-trigger"
@@ -56,8 +58,8 @@ export function Portfolio() {
                         setOpen(true);
                       }}
                     >
-                      <div className="project-poster">
-                        <img src={asset(project.cover)} alt={project.alt} loading="lazy" decoding="async" />
+                      {project.cover && <div className="project-poster">
+                        <img src={asset(project.cover)} alt={project.alt ?? ''} loading="lazy" decoding="async" />
                         {preview === project.id && previewSource && (
                           <video
                             className="project-preview"
@@ -69,7 +71,7 @@ export function Portfolio() {
                         )}
                         {project.demo && <span className="project-tag">Ejemplo</span>}
                         {videoCount > 1 && <span className="project-count">{videoCount} vídeos</span>}
-                      </div>
+                      </div>}
                       <div className="project-caption">
                         <div>
                           <p>{project.sector || project.categories[0]}</p>
@@ -88,7 +90,7 @@ export function Portfolio() {
         </div>
       </section>
 
-      <Modal open={open} onClose={() => setOpen(false)} title={selected?.title || 'Proyecto'} titleId={titleId} returnFocus={opener} className="project-modal">
+      <Modal open={open} onClose={() => setOpen(false)} title={selected?.title || 'Proyecto'} titleId={titleId} returnFocus={opener} className={`project-modal${hasMedia ? '' : ' project-modal--summary'}`}>
         {selected && (
           <>
             <div className="project-modal-scroll" ref={scroll}>
@@ -102,7 +104,7 @@ export function Portfolio() {
                   <h2 id={titleId}>{selected.title}</h2>
                   {selected.location && <p className="project-location">{selected.location}</p>}
                 </div>
-                {open && <ProjectMediaCarousel key={selected.id} project={selected} />}
+                {open && hasMedia && <ProjectMediaCarousel key={selected.id} project={selected} />}
                 <div className="detail-copy">
                   {selected.demo && <span className="tag">Proyecto de demostración</span>}
                   {selected.description && <p className="detail-description">{selected.description}</p>}

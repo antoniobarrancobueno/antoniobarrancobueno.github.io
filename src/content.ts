@@ -65,9 +65,9 @@ export type Project = {
   id: string;
   title: string;
   categories: Category[];
-  cover: string;
+  cover?: string;
   coverIncludesTitle?: boolean;
-  alt: string;
+  alt?: string;
   format: 'horizontal' | 'vertical';
   featured?: boolean;
   demo?: boolean;
@@ -153,6 +153,48 @@ export const projects: Project[] = [
     cover: 'media/projects/limone-e-sale.svg', coverIncludesTitle: true, alt: '', format: 'horizontal',
     description: 'Publicaciones y vídeos realizados por Antonio para Limone e Sale y difundidos en Instagram, Facebook y TikTok.',
     publications: instagramPublications(limoneInstagram, '@limoneesaleesp', limonePaths),
+  },
+  {
+    id: 'teja-roja', title: 'Teja Roja', sector: 'Hostelería', location: 'Jaén',
+    client: 'Teja Roja', clientUrl: 'https://www.instagram.com/tejaroja.jaen/',
+    categories: ['Contenido para redes sociales'], format: 'horizontal',
+    description: 'Restaurante del Bulevar de Jaén, en el Paseo de España.',
+  },
+  {
+    id: 'real-jaen', title: 'Real Jaén', sector: 'Deporte', location: 'Jaén',
+    client: 'Real Jaén C.F.', clientUrl: 'https://www.instagram.com/realjaencf/',
+    categories: ['Contenido para redes sociales'], format: 'horizontal',
+    description: 'Club de fútbol de la ciudad de Jaén.',
+  },
+  {
+    id: 'capilla-21', title: 'Capilla 21', sector: 'Hostelería', location: 'Jaén',
+    client: 'Capilla 21', clientUrl: 'https://www.instagram.com/capilla21.jaen/',
+    categories: ['Contenido para redes sociales'], format: 'horizontal',
+    description: 'Gastroclub que combina restauración y copas.',
+  },
+  {
+    id: 'tamesis', title: 'Támesis', sector: 'Hostelería', location: 'Jaén',
+    client: 'Támesis', clientUrl: 'https://www.instagram.com/restaurantetamesis/',
+    categories: ['Contenido para redes sociales'], format: 'horizontal',
+    description: 'Restaurante de cocina creativa y de autor.',
+  },
+  {
+    id: 'la-cafetera', title: 'La Cafetera', sector: 'Hostelería', location: 'Jaén',
+    client: 'La Cafetera',
+    categories: ['Contenido para redes sociales'], format: 'horizontal',
+    description: 'Cafetería especializada en desayunos en la avenida Eduardo García Maroto.',
+  },
+  {
+    id: 'julietta', title: 'Julietta', sector: 'Hostelería', location: 'Jaén',
+    client: 'Giulietta House Coffee',
+    categories: ['Contenido para redes sociales'], format: 'horizontal',
+    description: 'Cafetería del centro comercial Jaén Plaza con cafés, tartas caseras, gofres, creps y muffins.',
+  },
+  {
+    id: 'clinica-dental-gonzalez-orta', title: 'Clínica Dental González Orta', sector: 'Salud', location: 'Jaén',
+    client: 'Clínica Dental González Orta',
+    categories: ['Contenido para redes sociales'], format: 'horizontal',
+    description: 'Clínica especializada en salud bucodental, estética dental, ortodoncia e implantología.',
   },
 ];
 

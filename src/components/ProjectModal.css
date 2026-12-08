@@ -271,6 +271,25 @@
   .project-media-progress { width: 200px; flex: 0 1 200px; min-width: 0; }
 }
 
+.modal.project-modal.project-modal--summary { max-width: 660px; }
+.project-modal--summary .project-hero { padding-right: 64px; }
+.project-modal--summary .project-location { display: block; margin: 10px 0 0; color: var(--sage); font-size: .875rem; }
+.project-modal--summary .project-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.project-modal--summary .project-number { display: none; }
+
+@media (min-width: 640px) {
+  .modal.project-modal.project-modal--summary { height: fit-content; }
+}
+@media (min-width: 900px) {
+  .project-modal--summary .project-modal-layout { display: block; }
+  .project-modal--summary .project-modal-layout::before { content: none; }
+  .project-modal--summary .project-hero { padding-bottom: 32px; background: var(--project-green); }
+  .project-modal--summary .detail-copy { padding: 24px 44px 30px; color: var(--ink); }
+  .project-modal--summary .detail-description { margin-top: 0; padding-top: 0; border-top: 0; }
+  .project-modal--summary .project-facts { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+  .project-modal--summary .project-facts dt { color: #8a5a12; }
+}
+
 @media (width < 640px) {
   .modal.project-modal {
     width: 100%;
