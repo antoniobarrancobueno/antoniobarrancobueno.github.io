@@ -22,7 +22,7 @@ export const showreel = {
 
 export const contact = {
   email: '',
-  whatsapp: '',
+  whatsapp: '+34 633830191',
   whatsappMessage: 'Hola, Antonio. Me gustaría hablar contigo sobre un proyecto audiovisual.',
   profiles: [
     { label: 'Instagram', url: '' },
