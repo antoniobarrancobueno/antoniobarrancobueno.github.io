@@ -137,6 +137,18 @@ const tejaRojaPaths = [
   'reel/DdJvXfqDTKd/',
 ];
 
+const capillaInstagram = 'https://www.instagram.com/capilla21.jaen/';
+const capillaPaths = [
+  'reel/DDcXbkYNCa2/',
+  'reel/DECg2Khvqoo/',
+  'reel/DFsI4LVCEfT/',
+  'reel/DHYAmoKvV0p/',
+  'reel/Dfwn-LAjTyL/',
+  'reel/DfKbhi4CJ0U/',
+  'reel/DeoXYURDllV/',
+  'reel/Ddb0T-yjxvm/',
+];
+
 function instagramPublications(profile: string, account: string, paths: string[]): Publication[] {
   return paths.map((path, index) => ({
     platform: 'instagram',
@@ -178,9 +190,10 @@ export const projects: Project[] = [
   },
   {
     id: 'capilla-21', title: 'Capilla 21', sector: 'Hostelería', location: 'Jaén',
-    client: 'Capilla 21', clientUrl: 'https://www.instagram.com/capilla21.jaen/',
+    client: 'Capilla 21', clientUrl: capillaInstagram,
     categories: ['Contenido para redes sociales'], format: 'horizontal',
     description: 'Gastroclub que combina restauración y copas.',
+    publications: instagramPublications(capillaInstagram, '@capilla21.jaen', capillaPaths),
   },
   {
     id: 'tamesis', title: 'Támesis', sector: 'Hostelería', location: 'Jaén',
