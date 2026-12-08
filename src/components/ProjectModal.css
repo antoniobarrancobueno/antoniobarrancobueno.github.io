@@ -110,7 +110,7 @@
 }
 .project-media-layout[data-navigation="true"] {
   grid-template-columns: 44px minmax(0, 1fr) 44px;
-  grid-template-areas: "slide slide slide" "previous count next" "original original original" "jump jump jump";
+  grid-template-areas: "slide slide slide" "previous count next" "original original original";
   align-items: center;
 }
 .project-media-layout[data-navigation="true"] .project-media-slide { grid-area: slide; }
@@ -184,18 +184,6 @@
 .project-media-progress::-webkit-progress-value { background: var(--project-edge); }
 .project-media-progress::-moz-progress-bar { background: var(--project-edge); }
 .project-media-original { justify-self: center; text-align: center; min-height: 28px; padding: 3px 0; }
-.project-media-jump {
-  grid-area: jump;
-  justify-self: center;
-  max-width: 100%;
-  min-height: 32px;
-  padding: 3px 8px;
-  color: var(--ink);
-  background: var(--paper);
-  border: 1px solid var(--line);
-  border-radius: 4px;
-  font-size: .75rem;
-}
 
 .project-navigation {
   display: flex;
@@ -276,7 +264,7 @@
   .project-media-layout[data-navigation="true"] {
     max-width: 492px;
     grid-template-columns: 44px minmax(0, 360px) 44px;
-    grid-template-areas: "previous slide next" ". original ." ". count ." ". jump .";
+    grid-template-areas: "previous slide next" ". original ." ". count .";
     column-gap: 22px;
   }
   .project-media-count { flex-direction: row; gap: 14px; }

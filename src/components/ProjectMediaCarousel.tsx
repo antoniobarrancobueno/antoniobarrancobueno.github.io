@@ -52,10 +52,10 @@ export function ProjectMediaCarousel({ project }: { project: Project }) {
   const publication = active?.kind === 'publication' ? active.publication : undefined;
   const original = publication && (publication.platform === 'local' ? asset(publication.url) : secureUrl(publication.url));
 
-  const move = useCallback((offset: number, destination?: number) => {
+  const move = useCallback((offset: number) => {
     setPosition((previous) => {
       const { index, versions } = previous;
-      const target = destination ?? (index + offset + count) % count;
+      const target = (index + offset + count) % count;
       if (target === index) return previous;
       return {
         index: target,
@@ -137,12 +137,6 @@ export function ProjectMediaCarousel({ project }: { project: Project }) {
           </>
         )}
         {original && <a className="text-link project-media-original" href={original} target="_blank" rel="noreferrer">Abrir publicación original <ArrowUpRight size={15} aria-hidden="true" /></a>}
-        {count > 1 && (
-          <select className="project-media-jump" aria-label="Ir a la pieza" aria-controls={slideId} value="" onChange={(event) => move(0, Number(event.currentTarget.value))}>
-            <option value="" disabled>Ir a la pieza…</option>
-            {pieces.map((_, pieceIndex) => <option key={pieceIndex} value={pieceIndex}>Pieza {pieceIndex + 1}</option>)}
-          </select>
-        )}
       </div>
     </section>
   );
