@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="540" viewBox="0 0 432 540">
+  <rect width="432" height="540" fill="#e9dfcc"/>
+  <g stroke="#414a35" stroke-width="1.5">
+    <path d="M27 32h378v476H27z" fill="none" opacity=".35"/>
+    <path d="M52 349 257 104h51L103 349zm65 0 205-245h51L168 349zm65 0 205-245h18v40L233 349z" fill="#b9bea4"/>
+  </g>
+  <text x="44" y="457" fill="#414a35" font-family="DejaVu Sans,sans-serif" font-size="58" font-weight="bold" letter-spacing="-2">MARCA</text>
+</svg>

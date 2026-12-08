@@ -39,7 +39,7 @@ export function Contact() {
     <section className="contact-section" id="contacto">
       <div className="shell contact-layout">
         <div>
-          <div className="section-top"><span className="label"><span className="index">07 /</span> Contacto</span><ArrowUpRight size={19} /></div>
+          <div className="section-top"><span className="label"><span className="index">06 /</span> Contacto</span><ArrowUpRight size={19} /></div>
           <h2>¿Contamos la próxima <em>historia de tu negocio?</em></h2>
           <p>Cuéntame qué quieres comunicar y qué necesita tu marca. A partir de ahí podemos definir el formato y el alcance del proyecto.</p>
           <ul className="contact-links">

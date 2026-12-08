@@ -1,8 +1,9 @@
 import { useState } from 'react';
 import { asset } from '../media';
 
-export function Video({ source, poster, title, vertical = false }: {
-  source: string; poster?: string; title: string; vertical?: boolean;
+export function Video({ source, poster, title, vertical = false, autoPlay = false, muted = false, onDuration }: {
+  source: string; poster?: string; title: string; vertical?: boolean; autoPlay?: boolean; muted?: boolean;
+  onDuration?: (duration: number) => void;
 }) {
   const [unavailable, setUnavailable] = useState(false);
   return (
@@ -10,9 +11,16 @@ export function Video({ source, poster, title, vertical = false }: {
       {unavailable ? (
         <div className="video-fallback">
           {poster && <img src={asset(poster)} alt="" />}
-          <p>El vídeo no se ha podido reproducir. <a href={asset(source)}>Abrir archivo</a></p>
+          <p>El vídeo no se ha podido reproducir. <a href={asset(source)} target="_blank" rel="noreferrer">Abrir archivo</a></p>
         </div>
-      ) : <video controls playsInline preload="none" src={asset(source)} poster={poster && asset(poster)} aria-label={title} onError={() => setUnavailable(true)} />}
+      ) : (
+        <video
+          controls playsInline autoPlay={autoPlay} muted={muted} preload={autoPlay ? 'auto' : 'none'}
+          src={asset(source)} poster={poster && asset(poster)} aria-label={title}
+          onLoadedMetadata={(event) => onDuration?.(event.currentTarget.duration)}
+          onError={() => setUnavailable(true)}
+        />
+      )}
     </div>
   );
 }

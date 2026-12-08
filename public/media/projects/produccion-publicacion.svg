@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="540" viewBox="0 0 432 540">
+  <rect width="432" height="540" fill="#2e382b"/>
+  <g fill="none" stroke="#f6f3eb" stroke-width="1.5">
+    <path d="M27 32h378v476H27z" opacity=".25"/>
+    <path d="M68 142v-39h39m218 0h39v39m0 153v39h-39m-218 0H68v-39"/>
+    <circle cx="216" cy="220" r="109"/>
+    <path d="M216 111Q229 207 325 220 229 233 216 329 203 233 107 220 203 207 216 111Z" fill="#d7ddc4"/>
+  </g>
+  <text x="44" y="457" fill="#f6f3eb" font-family="DejaVu Sans,sans-serif" font-size="53" font-weight="bold" letter-spacing="-2">ENCUADRE</text>
+</svg>

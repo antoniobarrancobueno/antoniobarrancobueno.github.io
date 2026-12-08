@@ -12,8 +12,14 @@ export const identity = {
     'Con raíces en Jaén, trabajo con negocios y marcas para transformar sus ideas en historias que se entiendan y se recuerden. Desarrollo el concepto, escribo el guion y acompaño cada pieza hasta el rodaje, la edición y la publicación.',
     'Me interesa lo que hace reconocible a cada negocio. Escuchar antes de grabar me ayuda a encontrar los detalles que mejor cuentan quién está detrás de una marca.',
   ],
-  introduction: 'Producción audiovisual y contenido para marcas que quieren conectar con su público. Desde la primera idea hasta la publicación final.',
+  introduction: 'Vídeo y contenido para marcas, de la primera idea a la publicación.',
   portraitNote: 'Monograma provisional. Retrato profesional pendiente.',
+};
+
+export const showreel = {
+  full: 'videos/showreel.mp4',
+  background: 'videos/showreel-background.mp4',
+  poster: 'videos/showreel-poster.webp',
 };
 
 export const contact = {
@@ -29,18 +35,33 @@ export const contact = {
 };
 
 export const navigation = [
-  ['Inicio', 'inicio'], ['Servicios', 'servicios'], ['Proyectos', 'proyectos'],
-  ['Sobre mí', 'sobre-mi'], ['Currículum', 'curriculum'], ['Contacto', 'contacto'],
+  ['Proyectos', 'proyectos'], ['Sobre mí', 'sobre-mi'], ['Servicios', 'servicios'],
+  ['Trayectoria', 'curriculum'], ['Contacto', 'contacto'],
 ] as const;
 
-export const services = [
-  { title: 'Dirección creativa y guionización', description: 'Doy forma a tus ideas y las convierto en un concepto y un guion que suenen a tu marca. Cada pieza parte de lo que quieres comunicar y de a quién quieres llegar.' },
-  { title: 'Producción audiovisual', description: 'Planifico y grabo piezas para presentar tu negocio, mostrar un producto o explicar un servicio con imágenes que ayuden a entender su valor.' },
-  { title: 'Edición y postproducción', description: 'Construyo el ritmo del vídeo en montaje, cuido el color y el sonido y preparo las versiones para cada formato y plataforma.' },
-  { title: 'Creación de contenido para redes sociales', description: 'Diseño y produzco Reels, TikToks y vídeos promocionales adaptados a cómo se descubre y se consume contenido en cada red.' },
-  { title: 'Estrategia de contenido', description: 'Traduzco tus objetivos en una línea editorial y un calendario que ayudan a decidir qué publicar, con qué enfoque y para quién.' },
-  { title: 'Gestión de redes sociales', description: 'Organizo, creo y publico el contenido para que tu presencia digital mantenga un tono coherente con la identidad del negocio.' },
-];
+export const serviceGroups = [
+  {
+    id: 'idea', title: 'Idea', summary: 'Antes de grabar, tenemos claro qué contar y a quién.',
+    services: [
+      { title: 'Dirección creativa y guion', description: 'Doy forma a tus ideas y las convierto en un concepto y un guion que suenen a tu marca. Cada pieza parte de lo que quieres comunicar y de a quién quieres llegar.' },
+      { title: 'Estrategia de contenido', description: 'Traduzco tus objetivos en una línea editorial y un calendario que ayudan a decidir qué publicar, con qué enfoque y para quién.' },
+    ],
+  },
+  {
+    id: 'production', title: 'Rodaje y edición', summary: 'Imagen, sonido y montaje cuidados para cada formato.',
+    services: [
+      { title: 'Producción audiovisual', description: 'Planifico y grabo piezas para presentar tu negocio, mostrar un producto o explicar un servicio con imágenes que ayuden a entender su valor.' },
+      { title: 'Edición y postproducción', description: 'Construyo el ritmo del vídeo en montaje, cuido el color y el sonido y preparo las versiones para cada formato y plataforma.' },
+    ],
+  },
+  {
+    id: 'social', title: 'Redes sociales', summary: 'Contenido que se publica con continuidad y coherencia.',
+    services: [
+      { title: 'Reels, TikToks y promocionales', description: 'Diseño y produzco Reels, TikToks y vídeos promocionales adaptados a cómo se descubre y se consume contenido en cada red.' },
+      { title: 'Gestión de redes sociales', description: 'Organizo, creo y publico el contenido para que tu presencia digital mantenga un tono coherente con la identidad del negocio.' },
+    ],
+  },
+] as const;
 
 export const processStages = [
   { title: 'Conocer el negocio', text: 'Escucho cómo trabajas, qué te hace diferente y qué necesita saber tu público sobre ti.' },
@@ -52,6 +73,13 @@ export const processStages = [
   { title: 'Publicar y gestionar', text: 'Cuando el proyecto lo incluye, organizo la publicación y preparo el contenido para cada red.' },
   { title: 'Analizar los resultados', text: 'Si el alcance lo contempla, revisamos los datos disponibles y qué podemos aprender para próximas piezas.' },
 ];
+
+export const processGroups = [
+  { title: 'Escucho', summary: 'Conozco tu negocio y acordamos objetivos.', stages: [0, 1] },
+  { title: 'Planifico', summary: 'Concepto, guion y plan de rodaje.', stages: [2, 3] },
+  { title: 'Grabo y monto', summary: 'Rodaje, edición, color y sonido.', stages: [4, 5] },
+  { title: 'Publico', summary: 'Entrego o publico, y revisamos resultados.', stages: [6, 7] },
+] as const;
 
 export const categories = ['Producción audiovisual', 'Contenido para redes sociales', 'Publicidad', 'Gastronomía', 'Comercio y negocios locales', 'Contenido de marca', 'Reels y TikTok'] as const;
 export type Category = typeof categories[number];
@@ -70,6 +98,7 @@ export type Publication = {
 };
 
 export type Metric = { label: string; value: string };
+export type ProjectClip = { title: string; file: string; poster?: string; format?: 'horizontal' | 'vertical' };
 export type Project = {
   id: string;
   title: string;
@@ -77,7 +106,9 @@ export type Project = {
   cover: string;
   alt: string;
   format: 'horizontal' | 'vertical';
+  featured?: boolean;
   demo?: boolean;
+  publicationExampleCover?: string;
   client?: string;
   clientLogo?: string;
   sector?: string;
@@ -90,6 +121,7 @@ export type Project = {
   services?: string[];
   photos?: { src: string; alt: string }[];
   video?: string;
+  clips?: ProjectClip[];
   publications?: Publication[];
   metrics?: Metric[];
   testimonial?: { quote: string; attribution: string };
@@ -97,24 +129,27 @@ export type Project = {
 
 export const projects: Project[] = [
   {
-    id: 'reel', title: 'Reel / Formato vertical', categories: ['Contenido para redes sociales', 'Reels y TikTok'],
+    id: 'reel', title: 'Formato vertical', sector: 'Reel para redes', categories: ['Contenido para redes sociales', 'Reels y TikTok'],
     cover: 'media/projects/reel.svg', alt: 'Mockup de teléfono con una composición de círculos y tipografía', format: 'vertical', demo: true,
-    description: 'Estudio de ritmo y jerarquía tipográfica para una pieza vertical.', video: 'media/reels/reel.mp4',
+    description: 'Estudio de ritmo y jerarquía tipográfica para una pieza vertical.',
   },
   {
-    id: 'campana', title: 'Campaña / Sistema visual', categories: ['Publicidad', 'Gastronomía'],
-    cover: 'media/projects/campana.svg', alt: 'Composición gráfica de campaña con círculos superpuestos', format: 'horizontal', demo: true,
-    description: 'Estudio de títulos y transiciones para adaptar un concepto de campaña a varias piezas.', video: 'media/videos/campana.mp4',
+    id: 'campana', title: 'Sistema visual', sector: 'Publicidad', categories: ['Publicidad', 'Gastronomía'],
+    cover: 'media/projects/campana.svg', alt: 'Composición gráfica de campaña con círculos superpuestos', format: 'horizontal', featured: true, demo: true,
+    publicationExampleCover: 'media/projects/campana-publicacion.svg',
+    description: 'Estudio de títulos y transiciones para adaptar un concepto de campaña a varias piezas.',
   },
   {
-    id: 'marca', title: 'Marca / Títulos en movimiento', categories: ['Contenido de marca', 'Comercio y negocios locales'],
+    id: 'marca', title: 'Títulos en movimiento', sector: 'Contenido de marca', categories: ['Contenido de marca', 'Comercio y negocios locales'],
     cover: 'media/projects/marca.svg', alt: 'Título sobre una trama de bandas diagonales', format: 'horizontal', demo: true,
-    description: 'Exploración de contraste, repetición y color para una secuencia de marca.', video: 'media/videos/marca.mp4',
+    publicationExampleCover: 'media/projects/marca-publicacion.svg',
+    description: 'Exploración de contraste, repetición y color para una secuencia de marca.',
   },
   {
-    id: 'produccion', title: 'Producción / Encuadre', categories: ['Producción audiovisual'],
+    id: 'produccion', title: 'Encuadre', sector: 'Producción audiovisual', categories: ['Producción audiovisual'],
     cover: 'media/projects/produccion.svg', alt: 'Encuadre gráfico con marcas de enfoque y una estrella central', format: 'horizontal', demo: true,
-    description: 'Composición experimental sobre encuadre y cambios de escala.', video: 'media/videos/produccion.mp4',
+    publicationExampleCover: 'media/projects/produccion-publicacion.svg',
+    description: 'Composición experimental sobre encuadre y cambios de escala.',
   },
 ];
 
@@ -137,6 +172,7 @@ export const resume = {
 };
 
 export const faq = [
+  ['¿Te desplazas a otras ciudades?', 'Cuéntame dónde sería el rodaje. Podemos valorar el desplazamiento y la logística al preparar tu propuesta.'],
   ['¿Qué tipo de contenido puedes crear para mi negocio?', 'Vídeos de marca, piezas promocionales, contenido de producto y vídeos verticales para redes. El formato se decide en función del mensaje y del público al que quieres llegar.'],
   ['¿Puedes encargarte de todo el proceso creativo?', 'Sí. Puedo acompañarte desde las primeras ideas y el guion hasta el rodaje, la edición y la publicación, según lo que necesites.'],
   ['¿Trabajas con negocios pequeños?', 'Sí. La propuesta se puede adaptar a la escala del negocio y a los canales donde tenga sentido comunicar.'],
