@@ -57,7 +57,9 @@ export function Contact() {
           <label>Teléfono <span>(opcional)</span><input name="phone" type="tel" autoComplete="tel" maxLength={35} /></label>
           <label>Mensaje <span>(opcional)</span><textarea name="message" rows={3} maxLength={600} placeholder="Cuéntame brevemente qué tienes en mente" /></label>
           <button type="submit" className="button button-dark">Preparar solicitud <ArrowRight size={17} /></button>
-          <p className="form-note">{contact.email || contact.whatsapp ? 'Revisa tu mensaje y compártelo desde tu aplicación de correo o WhatsApp.' : 'El formulario aún no envía mensajes. Puedes preparar y copiar tu consulta.'}</p>
+          {(contact.email || contact.whatsapp) && (
+            <p className="form-note">Revisa tu mensaje y compártelo desde tu aplicación de correo o WhatsApp.</p>
+          )}
           <p className="form-status" role="status">{status}</p>
           {draft && <div className="draft">
             <label htmlFor="contact-draft">Borrador</label>
