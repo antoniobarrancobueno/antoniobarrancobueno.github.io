@@ -66,7 +66,7 @@ svg { flex-shrink: 0; vertical-align: middle; }
 
 .opening {
   position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; max-height: none;
-  margin: 0; padding: 18px; border: 0; background: #282f23; color: var(--paper);
+  margin: 0; padding: 18px; border: 0; background: var(--paper);
 }
 .opening[open] { display: grid; place-items: center; }
 .opening::backdrop { background: transparent; }
@@ -75,7 +75,7 @@ body:has(.opening[open]) { overflow: hidden; }
 .opening-frame {
   position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center;
   height: clamp(150px, 60dvh, 390px); border: 1px solid #8a937a;
-  background-color: var(--screen);
+  background-color: var(--screen); color: var(--paper);
   background-image: linear-gradient(90deg, #f6f3eb13 1px, transparent 1px), linear-gradient(#f6f3eb13 1px, transparent 1px);
   background-size: 32px 32px;
 }
