@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
+import { motion, MotionConfig, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Download, FileText, Menu, Plus, X } from 'lucide-react';
 import '@fontsource-variable/manrope/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght.css';
@@ -57,6 +57,10 @@ function Accordion({ title, children }: { title: string; children: ReactNode }) 
 
 function About() {
   const reduce = useReducedMotion();
+  const heading = useRef<HTMLHeadingElement>(null);
+  const nameInView = useInView(heading, { amount: 0.45 });
+  const name = <>{identity.givenNames} <em>{identity.familyNames}.</em></>;
+
   return (
     <section className="section shell" id="sobre-mi">
       <SectionTop index="02" title="Sobre mí" />
@@ -68,7 +72,10 @@ function About() {
           <figcaption className="label">{identity.portraitNote}</figcaption>
         </figure>
         <div>
-          <h2>{identity.givenNames} <em>{identity.familyNames}.</em></h2>
+          <h2 className="about-name" ref={heading} data-in-view={nameInView}>
+            <span className="about-name-base">{name}</span>
+            <span className="about-name-fill" aria-hidden="true">{name}</span>
+          </h2>
           <p className="label about-role">{identity.role}</p>
           {identity.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <a className="text-link" href="#contacto">Hablemos de tu proyecto <ArrowUpRight size={17} /></a>

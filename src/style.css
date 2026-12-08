@@ -118,6 +118,37 @@ h1 em, h2 em { font-weight: 520; color: var(--olive); }
 .about-image { height: clamp(320px, 40vw, 560px); overflow: hidden; background: var(--olive); }
 .about-layout figcaption { margin-top: 10px; color: var(--muted); }
 .about-layout h2 em { display: block; }
+.about-name { position: relative; }
+.about-name-base { display: block; }
+.about-name-fill { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (-webkit-text-stroke: 1px currentColor) and (clip-path: inset(0 100% 0 0)) {
+    body:not(:has(.opening[open])) .about-name[data-in-view="true"] .about-name-base {
+      animation: about-name-outline 1.3s step-end;
+    }
+    body:not(:has(.opening[open])) .about-name[data-in-view="true"] .about-name-fill {
+      display: block;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      user-select: none;
+      clip-path: inset(0 100% 0 0);
+      animation: about-name-fill 1.12s cubic-bezier(.65, 0, .35, 1) .18s;
+    }
+  }
+}
+
+@keyframes about-name-outline {
+  from { -webkit-text-fill-color: transparent; -webkit-text-stroke: 1px currentColor; }
+  to { -webkit-text-fill-color: currentColor; -webkit-text-stroke: 0 currentColor; }
+}
+
+@keyframes about-name-fill {
+  from { clip-path: inset(-0.15em 100% -0.15em -0.1em); }
+  to { clip-path: inset(-0.15em -0.1em -0.15em -0.1em); }
+}
+
 .about-role { margin: 24px 0 18px; color: var(--olive); }
 .about-layout p:not(.label) { color: var(--muted); }
 .monogram {
