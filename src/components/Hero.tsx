@@ -15,7 +15,7 @@ export function Hero() {
   const background = useRef<HTMLVideoElement>(null);
   const inView = useInView(screen, { amount: 0.15 });
 
-  const [opening, setOpening] = useState<'intro' | 'closing' | 'revealed' | 'ready'>(() => {
+  const [opening, setOpening] = useState<'intro' | 'closing' | 'ready'>(() => {
     if (reduce) return 'ready';
     try { return sessionStorage.getItem(openingSessionKey) ? 'ready' : 'intro'; } catch { return 'intro'; }
   });
@@ -23,7 +23,7 @@ export function Hero() {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [backgroundUnavailable, setBackgroundUnavailable] = useState(false);
-  const ready = opening === 'ready' || opening === 'revealed' || reduce;
+  const ready = opening === 'ready' || reduce;
   const shouldPlay = inView && ready && (playPreference ?? !reduce);
 
   const dismissIntro = useCallback(() => {
@@ -64,24 +64,16 @@ export function Hero() {
 
   return (
     <>
-      <AnimatePresence onExitComplete={() => setOpening('revealed')}>
+      <AnimatePresence onExitComplete={() => setOpening('ready')}>
         {!reduce && opening === 'intro' && <Opening onDismiss={dismissIntro} />}
       </AnimatePresence>
       <section id="inicio" className="hero-video">
         <div className="shell hero-grid">
           <div className="hero-copy">
             <p className="label hero-role">{identity.role}</p>
-            <FocusHeading as="h1">
+            <FocusHeading as="h1" enabled={Boolean(ready)}>
               <span className="hero-headline-first">{identity.headline}</span>{' '}
-              <span
-                className="hero-headline-frame"
-                data-viewfinder={opening === 'revealed'}
-                onAnimationEnd={(event) => {
-                  if (event.animationName === 'viewfinder-out') setOpening('ready');
-                }}
-              >
-                <em>{identity.headlineEmphasis}</em>
-              </span>
+              <span className="hero-headline-emphasis"><em>{identity.headlineEmphasis}</em></span>
             </FocusHeading>
             <p className="hero-description">{identity.tagline} {identity.introduction}</p>
             <div className="button-row hero-actions">
