@@ -109,6 +109,7 @@ const recreoPaths = [
   'reel/DfkGpJroWNQ/',
   'p/DfpN56hCN3y/',
   'reel/Df4q8F3IaTE/',
+  'reel/DgsXZwPIS7G/',
 ];
 
 const limoneInstagram = 'https://www.instagram.com/limoneesaleesp/';
@@ -124,6 +125,7 @@ const limonePaths = [
   'reel/DfruOFExhyr/',
   'reel/DfkESI6oMe-/',
   'p/Daut3s1jDgm/',
+  'reel/DgsWAtOIIEf/',
 ];
 
 function instagramPublications(profile: string, account: string, paths: string[]): Publication[] {
