@@ -4,17 +4,18 @@ import { contact } from '../content';
 import { messageLinks, secureUrl } from '../links';
 import { FocusHeading } from './FocusHeading';
 
-const links = [
-  { label: 'Correo electrónico', href: contact.email ? `mailto:${contact.email}` : undefined, Icon: Mail },
-  { label: 'WhatsApp', href: messageLinks('', contact.whatsapp, '', contact.whatsappMessage).whatsapp, Icon: MessageCircle },
-  ...contact.profiles.map(({ label, url }) => ({ label, href: secureUrl(url), Icon: label === 'Instagram' ? Camera : label === 'LinkedIn' ? BriefcaseBusiness : ArrowUpRight })),
-].flatMap(({ href, ...link }) => href ? [{ ...link, href }] : []);
-
-const examples = [
-  { label: 'Correo electrónico', value: 'hola@example.com', Icon: Mail },
-  { label: 'WhatsApp', value: '+34 XXX XXX XXX', Icon: MessageCircle },
-  { label: 'Instagram', value: '@tu.usuario', Icon: Camera },
-  { label: 'LinkedIn', value: 'Tu perfil profesional', Icon: BriefcaseBusiness },
+const contactRows = [
+  { label: 'Correo electrónico', value: contact.email || 'hola@example.com', href: contact.email ? `mailto:${contact.email}` : undefined, Icon: Mail },
+  { label: 'WhatsApp', value: contact.whatsapp || '+34 XXX XXX XXX', href: messageLinks('', contact.whatsapp, '', contact.whatsappMessage).whatsapp, Icon: MessageCircle },
+  ...contact.profiles.map(({ label, url }) => {
+    const href = secureUrl(url);
+    const instagram = label === 'Instagram';
+    return {
+      label, href,
+      value: href ? undefined : instagram ? '@tu.usuario' : 'Tu perfil profesional',
+      Icon: instagram ? Camera : label === 'LinkedIn' ? BriefcaseBusiness : ArrowUpRight,
+    };
+  }),
 ];
 
 export function Contact() {
@@ -48,21 +49,16 @@ export function Contact() {
       <div className="shell contact-layout">
         <div>
           <FocusHeading as="h2">¿Contamos la próxima <em>historia de tu negocio?</em></FocusHeading>
-          {links.length > 0 ? (
-            <ul className="contact-links">
-              {links.map(({ label, href, Icon }) => <li key={label}>
-                <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer"><Icon size={18} aria-hidden="true" /> {label}</a>
-              </li>)}
-            </ul>
-          ) : (
-            <ul className="contact-links" aria-label="Ejemplos de contacto">
-              {examples.map(({ label, value, Icon }) => <li key={label} className="contact-example">
-                <Icon size={18} aria-hidden="true" />
-                <span>{label}</span>
-                <small>{value}</small>
-              </li>)}
-            </ul>
-          )}
+          <ul className="contact-links" aria-label="Vías de contacto">
+            {contactRows.map(({ label, value, href, Icon }) => {
+              const details = <><Icon size={18} aria-hidden="true" /><span>{label}</span>{value && <small>{value}</small>}</>;
+              return href ? (
+                <li key={label}>
+                  <a className="contact-example" href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer">{details}</a>
+                </li>
+              ) : <li key={label} className="contact-example">{details}</li>;
+            })}
+          </ul>
         </div>
         <form className="contact-form" aria-label="Consulta de proyecto" onSubmit={prepare}>
           <div className="form-grid">
