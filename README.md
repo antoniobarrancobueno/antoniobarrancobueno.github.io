@@ -67,7 +67,7 @@ npm run preview
 
 - Una presentación inicial de tres segundos precede a la portada en la primera visita de la sesión cuando están permitidas las animaciones. Le siguen los proyectos publicados, «Sobre mí» con el CV, las tres tarjetas de servicios y el contacto.
 - Cada ficha reúne sus piezas y puede mostrar resultados y testimonios. Si la portada ya incluye el nombre del cliente, `coverIncludesTitle: true` evita repetirlo debajo de la imagen.
-- El showreel se reproduce en bucle y con audio cuando el navegador permite el inicio automático con sonido. Si requiere una interacción, comienza silenciado y dispone de un botón de sonido en el marco. El vídeo se ve en la pantalla integrada de la portada.
+- El showreel se reproduce en bucle y arranca silenciado. El visitante puede activar o silenciar el audio con el botón de sonido dentro de la pantalla.
 
 ### Sustituir el showreel
 

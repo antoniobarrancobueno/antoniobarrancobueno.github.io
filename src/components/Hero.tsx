@@ -22,7 +22,6 @@ export function Hero() {
   const glow = useRef<HTMLCanvasElement>(null);
   const timecode = useRef<HTMLSpanElement>(null);
   const progress = useRef<HTMLSpanElement>(null);
-  const waitingForSound = useRef(false);
   const inView = useInView(screen, { amount: 0.15 });
 
   const [opening, setOpening] = useState<'intro' | 'closing' | 'ready'>(() => {
@@ -31,7 +30,7 @@ export function Hero() {
   });
   const [playPreference, setPlayPreference] = useState<boolean>();
   const [playing, setPlaying] = useState(false);
-  const [muted, setMuted] = useState(false);
+  const [muted, setMuted] = useState(true);
   const [backgroundUnavailable, setBackgroundUnavailable] = useState(false);
   const ready = opening === 'ready' || reduce;
   const shouldPlay = inView && ready && (playPreference ?? !reduce);
@@ -49,30 +48,7 @@ export function Hero() {
       return;
     }
 
-    let active = true;
-    void video.play().catch((error: unknown) => {
-      if (!active || !(error instanceof DOMException) || error.name !== 'NotAllowedError' || video.muted) return;
-      // Audible autoplay can require a visitor gesture. Start the loop silently in that case.
-      waitingForSound.current = true;
-      video.muted = true;
-      setMuted(true);
-      void video.play().catch(() => {});
-    });
-    function enableSound(event: Event) {
-      if (!waitingForSound.current || !event.isTrusted || navigator.userActivation?.isActive === false) return;
-      if (!video || video.paused || (event.target instanceof Element && event.target.closest('.cine__controls'))) return;
-      waitingForSound.current = false;
-      video.muted = false;
-      setMuted(false);
-    }
-
-    document.addEventListener('click', enableSound);
-    document.addEventListener('keydown', enableSound);
-    return () => {
-      active = false;
-      document.removeEventListener('click', enableSound);
-      document.removeEventListener('keydown', enableSound);
-    };
+    void video.play().catch(() => {});
   }, [shouldPlay]);
 
   useEffect(() => {
@@ -134,11 +110,6 @@ export function Hero() {
     const resume = video.paused;
     setPlayPreference(resume);
     if (resume) {
-      if (waitingForSound.current) {
-        waitingForSound.current = false;
-        video.muted = false;
-        setMuted(false);
-      }
       void video.play().catch(() => {});
     } else {
       video.pause();
@@ -209,7 +180,6 @@ export function Hero() {
                       <button type="button" className="cine__button" onClick={() => {
                         const video = background.current;
                         if (!video) return;
-                        waitingForSound.current = false;
                         video.muted = !video.muted;
                         setMuted(video.muted);
                       }} aria-label={muted ? 'Activar sonido' : 'Silenciar vídeo'}>
