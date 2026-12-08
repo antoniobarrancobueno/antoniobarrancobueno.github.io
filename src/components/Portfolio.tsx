@@ -25,7 +25,6 @@ export function Portfolio() {
           <SectionTop index="01" title="Portfolio audiovisual" />
           <div className="section-heading">
             <h2>Proyectos <em>seleccionados.</em></h2>
-            <p>Explora cada pieza y su proceso. Las muestras gráficas están identificadas como ejemplos.</p>
           </div>
           <motion.div className={`project-grid ${gridLayout}`} layout={!reduce}>
             <AnimatePresence mode="popLayout" initial={false}>
