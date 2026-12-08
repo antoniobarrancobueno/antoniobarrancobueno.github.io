@@ -1,6 +1,6 @@
 import { useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, CakeSlice, Coffee, CookingPot, Martini, SmilePlus, Trophy, Utensils, type LucideIcon } from 'lucide-react';
 import { projects, type Project } from '../content';
 import { secureUrl } from '../links';
 import { asset } from '../media';
@@ -9,6 +9,16 @@ import { Modal } from './Modal';
 import { ProjectMediaCarousel } from './ProjectMediaCarousel';
 import './Portfolio.css';
 import './ProjectModal.css';
+
+const projectActivities: Partial<Record<string, { label: string; icon: LucideIcon }>> = {
+  'teja-roja': { label: 'Restaurante', icon: CookingPot },
+  'real-jaen': { label: 'Club de fútbol', icon: Trophy },
+  'capilla-21': { label: 'Gastroclub', icon: Martini },
+  tamesis: { label: 'Cocina de autor', icon: Utensils },
+  'la-cafetera': { label: 'Café y desayunos', icon: Coffee },
+  julietta: { label: 'Café y repostería', icon: CakeSlice },
+  'clinica-dental-gonzalez-orta': { label: 'Clínica dental', icon: SmilePlus },
+};
 
 export function Portfolio() {
   const [preview, setPreview] = useState<string>();
@@ -42,6 +52,8 @@ export function Portfolio() {
                 const previewSource = project.video ?? project.clips?.[0]?.file;
                 const videoCount = (project.video ? 1 : 0) + (project.clips?.length ?? 0);
                 const layout = project.featured ? 'featured' : position === 0 && project.format === 'vertical' ? 'lead-vertical' : '';
+                const activity = projectActivities[project.id];
+                const ActivityIcon = activity?.icon;
                 return (
                   <motion.article key={project.id} className={`project-card ${project.format} ${layout} ${project.cover ? '' : 'typographic'}`} layout={!reduce} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduce ? 1 : 0 }} transition={reduce ? { duration: 0 } : undefined}>
                     <button
@@ -73,8 +85,11 @@ export function Portfolio() {
                         {videoCount > 1 && <span className="project-count">{videoCount} vídeos</span>}
                       </div>}
                       <div className="project-caption">
+                        {!project.cover && ActivityIcon && (
+                          <span className="project-activity" aria-hidden="true"><ActivityIcon strokeWidth={1.15} /></span>
+                        )}
                         <div>
-                          <p>{project.sector || project.categories[0]}</p>
+                          <p>{activity?.label || project.sector || project.categories[0]}</p>
                           <h3 className={project.coverIncludesTitle ? 'sr-only' : undefined}>{project.title}</h3>
                           {project.coverIncludesTitle && <span className="project-caption-action">Ver proyecto</span>}
                         </div>

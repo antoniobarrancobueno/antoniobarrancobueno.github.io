@@ -4,11 +4,14 @@
     <path d="M37 121V37h84m718 0h84v84m0 298v84h-84m-718 0H37v-84" stroke-width="2"/>
     <path d="M77 398h806" opacity=".55"/>
   </g>
-  <circle cx="776" cy="254" r="115" fill="#d9bc63"/>
-  <g fill="none" stroke="#837229" opacity=".6">
-    <circle cx="776" cy="254" r="93"/>
-    <path d="M683 254h186M776 161v186m-66-159 132 132m0-132-132 132"/>
+  <circle cx="776" cy="254" r="107" fill="none" stroke="#837229" stroke-width="2"/>
+  <circle cx="776" cy="254" r="91" fill="none" stroke="#837229" opacity=".5"/>
+  <circle cx="776" cy="254" r="61" fill="#d9bc63"/>
+  <g fill="none" stroke="#837229">
+    <circle cx="776" cy="254" r="49"/>
+    <path d="M727 254h98m-49-49v98m-35-84 70 70m0-70-70 70"/>
+    <path d="M639 195v130m-10-130v29a10 10 0 0 0 20 0v-29m256 130V195c-17 11-21 48 0 55" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
   </g>
-  <text x="77" y="196" fill="#514832" font-family="system-ui,sans-serif" font-size="21" letter-spacing="5">CONTENIDO PARA REDES</text>
+  <text x="77" y="196" fill="#514832" font-family="system-ui,sans-serif" font-size="21" letter-spacing="5">RESTAURACIÓN</text>
   <text x="74" y="311" fill="#292d22" font-family="Georgia,serif" font-size="82" letter-spacing="-3">Limone e Sale</text>
 </svg>

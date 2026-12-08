@@ -40,7 +40,6 @@
   border: 1px solid color-mix(in srgb, var(--card-accent) 48%, transparent);
   color: var(--card-ink);
   background-color: var(--card-surface);
-  background-image: repeating-radial-gradient(circle at 100% 100%, transparent 0 22px, color-mix(in srgb, var(--card-accent) 16%, transparent) 23px 24px, transparent 25px 38px);
   transition: border-color 180ms ease;
 }
 .typographic:nth-child(3n + 1) .project-caption { --card-surface: #30291f; }
@@ -49,13 +48,28 @@
   --card-ink: var(--ink);
   --card-accent: #8a5a14;
 }
-.typographic .project-caption > div { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 22px; min-width: 0; }
+.typographic .project-caption > div { position: relative; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 34px; min-width: 0; }
 .typographic .project-caption p { padding-right: 22px; color: var(--card-accent); font-size: .66rem; }
 .typographic .project-caption h3 { font-size: clamp(1.65rem, 2.45vw, 2.4rem); overflow-wrap: anywhere; }
-.typographic .project-caption svg { position: absolute; top: 20px; right: 20px; width: 16px; height: 16px; color: var(--card-accent); transition: transform 180ms ease; }
+.typographic .project-caption > svg { position: absolute; top: 20px; right: 20px; width: 16px; height: 16px; color: var(--card-accent); transition: transform 180ms ease; }
+.project-activity {
+  position: absolute;
+  top: 35%;
+  right: 22px;
+  width: 76px;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  color: var(--card-accent);
+  opacity: .46;
+  pointer-events: none;
+}
+.project-activity svg { width: 55%; height: 55%; margin: 0; }
 .typographic .project-trigger:hover .project-caption,
 .typographic .project-trigger:focus-visible .project-caption { border-color: var(--card-accent); }
-.typographic .project-trigger:hover svg { transform: translate(2px, -2px); }
+.typographic .project-trigger:hover .project-caption > svg { transform: translate(2px, -2px); }
 
 @media (800px < width < 1100px) {
   .project-grid .typographic { grid-column: span 4; }
@@ -67,8 +81,9 @@
   .project-grid .typographic:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .project-grid .vertical .project-poster { flex: none; min-height: 0; aspect-ratio: 4 / 5; }
   .typographic .project-caption { gap: 6px; min-height: 120px; padding: 13px; }
-  .typographic .project-caption > div { gap: 16px; }
+  .typographic .project-caption > div { gap: 28px; }
   .typographic .project-caption p { letter-spacing: .06em; }
   .typographic .project-caption h3 { font-size: clamp(1.35rem, 5.2vw, 2.1rem); }
-  .typographic .project-caption svg { top: 13px; right: 13px; }
+  .typographic .project-caption > svg { top: 13px; right: 13px; }
+  .project-activity { top: 29%; right: 12px; width: 52px; }
 }

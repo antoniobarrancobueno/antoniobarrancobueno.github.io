@@ -160,6 +160,13 @@ const tamesisPaths = [
   'reel/DdGkIhVFI85/',
 ];
 
+const juliettaInstagram = 'https://www.instagram.com/cafegiulietta/';
+const juliettaPaths = [
+  'reel/DgkIPMTtgXq/',
+  'reel/Dgfayg5phBL/',
+  'reel/DeZpI9EsCTN/',
+];
+
 function instagramPublications(profile: string, account: string, paths: string[]): Publication[] {
   return paths.map((path, index) => ({
     platform: 'instagram',
@@ -198,6 +205,7 @@ export const projects: Project[] = [
     client: 'Real Jaén C.F.', clientUrl: 'https://www.instagram.com/realjaencf/',
     categories: ['Contenido para redes sociales'], format: 'horizontal',
     description: 'Club de fútbol de la ciudad de Jaén.',
+    publications: instagramPublications('https://www.instagram.com/mihuelladigital.es/', '@mihuelladigital.es', ['reel/DgpQhdAgahi/']),
   },
   {
     id: 'capilla-21', title: 'Capilla 21', sector: 'Hostelería', location: 'Jaén',
@@ -221,9 +229,10 @@ export const projects: Project[] = [
   },
   {
     id: 'julietta', title: 'Julietta', sector: 'Hostelería', location: 'Jaén',
-    client: 'Giulietta House Coffee',
+    client: 'Giulietta House Coffee', clientUrl: juliettaInstagram,
     categories: ['Contenido para redes sociales'], format: 'horizontal',
     description: 'Cafetería del centro comercial Jaén Plaza con cafés, tartas caseras, gofres, creps y muffins.',
+    publications: instagramPublications(juliettaInstagram, '@cafegiulietta', juliettaPaths),
   },
   {
     id: 'clinica-dental-gonzalez-orta', title: 'Clínica Dental González Orta', sector: 'Salud', location: 'Jaén',
