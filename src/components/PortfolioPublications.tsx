@@ -34,20 +34,33 @@ export function PortfolioPublications({ projectOpen }: { projectOpen: boolean })
   const [index, setIndex] = useState(0);
   const [rotation, setRotation] = useState<boolean>();
   const [hovered, setHovered] = useState(false);
+  const [mobile, setMobile] = useState(() => window.matchMedia('(max-width: 600px)').matches);
   const region = useRef<HTMLDivElement>(null);
   const inView = useInView(region, { amount: 0.2 });
   const reduce = useReducedMotion();
   const canRotate = posts.length > 1;
-  const rotating = rotation ?? !reduce;
+  const rotating = mobile ? !reduce : rotation ?? !reduce;
 
   useEffect(() => {
-    if (!canRotate || !rotating || !inView || hovered || projectOpen) return;
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % posts.length), 5000);
-    return () => window.clearInterval(timer);
-  }, [canRotate, rotating, inView, hovered, projectOpen, posts.length]);
+    const query = window.matchMedia('(max-width: 600px)');
+    const update = () => setMobile(query.matches);
+    query.addEventListener('change', update);
+    update();
+    return () => query.removeEventListener('change', update);
+  }, []);
+
+  useEffect(() => {
+    if (!canRotate || !rotating || !inView || (!mobile && hovered) || projectOpen) return;
+    const timer = window.setTimeout(() => setIndex((index + 1) % posts.length), 5000);
+    return () => window.clearTimeout(timer);
+  }, [canRotate, rotating, inView, mobile, hovered, projectOpen, index, posts.length]);
+
+  function pauseOnDesktop() {
+    if (!mobile) setRotation(false);
+  }
 
   function move(direction: number) {
-    setRotation(false);
+    pauseOnDesktop();
     setIndex((current) => (current + posts.length + direction) % posts.length);
   }
 
@@ -67,9 +80,9 @@ export function PortfolioPublications({ projectOpen }: { projectOpen: boolean })
             <div className="posts-controls">
               <span className="label" aria-live={rotating ? 'off' : 'polite'}>{index + 1} de {posts.length}</span>
               <button type="button" className="icon-button posts-prev" aria-label="Publicación anterior" aria-controls="carrusel-publicaciones" onClick={() => move(-1)}><ArrowLeft size={18} /></button>
-              <button type="button" className="icon-button posts-toggle" aria-label={rotating ? 'Pausar carrusel' : 'Reanudar carrusel'} aria-controls="carrusel-publicaciones" onClick={() => setRotation(!rotating)}>
+              {!mobile && <button type="button" className="icon-button" aria-label={rotating ? 'Pausar carrusel' : 'Reanudar carrusel'} aria-controls="carrusel-publicaciones" onClick={() => setRotation(!rotating)}>
                 {rotating ? <Pause size={17} /> : <Play size={17} />}
-              </button>
+              </button>}
               <button type="button" className="icon-button posts-next" aria-label="Publicación siguiente" aria-controls="carrusel-publicaciones" onClick={() => move(1)}><ArrowRight size={18} /></button>
             </div>
           )}
@@ -78,8 +91,8 @@ export function PortfolioPublications({ projectOpen }: { projectOpen: boolean })
             id="carrusel-publicaciones"
             onMouseEnter={() => setHovered(true)}
             onMouseLeave={() => setHovered(false)}
-            onFocusCapture={() => setRotation(false)}
-            onPointerDownCapture={() => setRotation(false)}
+            onFocusCapture={pauseOnDesktop}
+            onPointerDownCapture={pauseOnDesktop}
           >
             {visible.map(({ publication, client, profile }) => (
               <div className="post-slide" key={publication.url}>
