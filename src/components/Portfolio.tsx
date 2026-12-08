@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
-import { categories, projects, type Category, type Project } from '../content';
+import { projects, type Project } from '../content';
 import { asset } from '../media';
 import { Modal } from './Modal';
 import { PortfolioPublications } from './PortfolioPublications';
@@ -11,14 +11,12 @@ import { Video } from './Video';
 import './Portfolio.css';
 
 export function Portfolio() {
-  const [filter, setFilter] = useState<Category | 'Todos'>('Todos');
   const [preview, setPreview] = useState<string>();
   const [selected, setSelected] = useState<Project>();
   const [open, setOpen] = useState(false);
   const reduce = useReducedMotion();
-  const visible = filter === 'Todos' ? projects : projects.filter((project) => project.categories.includes(filter));
-  const index = visible.findIndex((project) => project.id === selected?.id);
-  const gridLayout = visible.length >= 4 ? 'mosaic' : visible.length === 1 ? 'single' : 'pairs';
+  const index = projects.findIndex((project) => project.id === selected?.id);
+  const gridLayout = projects.length >= 4 ? 'mosaic' : projects.length === 1 ? 'single' : 'pairs';
 
   return (
     <>
@@ -29,13 +27,9 @@ export function Portfolio() {
             <h2>Proyectos <em>seleccionados.</em></h2>
             <p>Explora cada pieza y su proceso. Las muestras gráficas están identificadas como ejemplos.</p>
           </div>
-          <div className="filters" role="group" aria-label="Filtrar proyectos">
-            {(['Todos', ...categories] as const).map((category) => <button key={category} type="button" className={`filter ${filter === category ? 'active' : ''}`} aria-pressed={filter === category} onClick={() => setFilter(category)}>{category}</button>)}
-          </div>
-          <p className="sr-only" aria-live="polite">{visible.length} {visible.length === 1 ? 'proyecto' : 'proyectos'}</p>
           <motion.div className={`project-grid ${gridLayout}`} layout={!reduce}>
             <AnimatePresence mode="popLayout" initial={false}>
-              {visible.map((project, position) => {
+              {projects.map((project, position) => {
                 const previewSource = project.video ?? project.clips?.[0]?.file;
                 const videoCount = (project.video ? 1 : 0) + (project.clips?.length ?? 0);
                 const layout = project.featured ? 'featured' : position === 0 && project.format === 'vertical' ? 'lead-vertical' : '';
@@ -72,7 +66,7 @@ export function Portfolio() {
               })}
             </AnimatePresence>
           </motion.div>
-          {visible.length === 0 && <p>No hay proyectos en esta categoría.</p>}
+          {projects.length === 0 && <p>Aún no hay proyectos publicados.</p>}
           <PortfolioPublications />
         </div>
       </section>
@@ -112,9 +106,9 @@ export function Portfolio() {
               </motion.div>
             </AnimatePresence>
             <nav className="project-navigation" aria-label="Navegar entre proyectos">
-              <button className="text-link" type="button" disabled={index <= 0} onClick={() => setSelected(visible[index - 1])}><ArrowLeft size={17} /> Anterior</button>
-              <span>{index + 1} / {visible.length}</span>
-              <button className="text-link" type="button" disabled={index >= visible.length - 1} onClick={() => setSelected(visible[index + 1])}>Siguiente <ArrowRight size={17} /></button>
+              <button className="text-link" type="button" disabled={index <= 0} onClick={() => setSelected(projects[index - 1])}><ArrowLeft size={17} /> Anterior</button>
+              <span>{index + 1} / {projects.length}</span>
+              <button className="text-link" type="button" disabled={index >= projects.length - 1} onClick={() => setSelected(projects[index + 1])}>Siguiente <ArrowRight size={17} /></button>
             </nav>
           </>
         )}
