@@ -42,7 +42,7 @@ export function PortfolioPublications({ projectOpen }: { projectOpen: boolean })
 
   useEffect(() => {
     if (!canRotate || !rotating || !inView || hovered || projectOpen) return;
-    const timer = window.setInterval(() => setIndex((current) => (current + 1) % posts.length), 9000);
+    const timer = window.setInterval(() => setIndex((current) => (current + 1) % posts.length), 5000);
     return () => window.clearInterval(timer);
   }, [canRotate, rotating, inView, hovered, projectOpen, posts.length]);
 
