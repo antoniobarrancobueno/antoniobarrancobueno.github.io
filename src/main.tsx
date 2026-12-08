@@ -144,7 +144,13 @@ function Footer() {
           <nav aria-label="Navegación de pie de página">{navigation.map(([label, id]) => <a href={`#${id}`} key={id}>{label}</a>)}</nav>
           <div className="footer-contact">{contact.email && <a href={`mailto:${contact.email}`}>{contact.email}</a>}{contact.profiles.map(({ url, label }) => secureUrl(url) && <a href={url} key={label} target="_blank" rel="noreferrer">{label}</a>)}<p>{identity.location}</p></div>
         </div>
-        <div className="footer-base label"><span>© {new Date().getFullYear()} {identity.name}</span><div>{secureUrl(contact.privacyUrl) && <a href={contact.privacyUrl}>Privacidad</a>}{secureUrl(contact.legalUrl) && <a href={contact.legalUrl}>Aviso legal</a>}<a href="#inicio">Volver arriba <ArrowUpRight size={14} /></a></div></div>
+        <div className="footer-base label">
+          <div className="footer-credit">
+            <span>© {new Date().getFullYear()} {identity.name}</span>
+            <span>Web realizada por <a href="https://rafaosunaa.github.io/">Rafael Osuna Ventura</a></span>
+          </div>
+          <div>{secureUrl(contact.privacyUrl) && <a href={contact.privacyUrl}>Privacidad</a>}{secureUrl(contact.legalUrl) && <a href={contact.legalUrl}>Aviso legal</a>}<a href="#inicio">Volver arriba <ArrowUpRight size={14} /></a></div>
+        </div>
       </div>
     </footer>
   );

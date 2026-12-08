@@ -179,6 +179,7 @@ h1 em, h2 em { font-weight: 520; color: var(--olive); }
 .footer-contact p { margin: 0; }
 .footer-base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-block: 16px; color: var(--muted); }
 .footer-base div { display: flex; flex-wrap: wrap; gap: 10px 20px; }
+.footer-credit a { text-decoration: underline; text-underline-offset: .2em; }
 
 .modal { border: 1px solid var(--line); padding: 0; width: min(calc(100% - 26px), 890px); max-width: none; max-height: 90dvh; overflow: auto; color: var(--ink); background: var(--paper); opacity: 0; transform: translateY(9px); transition: opacity 210ms ease, transform 210ms ease, display 210ms allow-discrete, overlay 210ms allow-discrete; }
 .modal[open] { opacity: 1; transform: none; }
