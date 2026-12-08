@@ -13,6 +13,7 @@ export function Hero() {
   const reduce = useReducedMotion();
   const screen = useRef<HTMLDivElement>(null);
   const background = useRef<HTMLVideoElement>(null);
+  const waitingForSound = useRef(false);
   const inView = useInView(screen, { amount: 0.15 });
 
   const [opening, setOpening] = useState<'intro' | 'closing' | 'ready'>(() => {
@@ -43,11 +44,26 @@ export function Hero() {
     void video.play().catch((error: unknown) => {
       if (!active || !(error instanceof DOMException) || error.name !== 'NotAllowedError' || video.muted) return;
       // Audible autoplay can require a visitor gesture. Start the loop silently in that case.
+      waitingForSound.current = true;
       video.muted = true;
       setMuted(true);
       void video.play().catch(() => {});
     });
-    return () => { active = false; };
+    function enableSound(event: Event) {
+      if (!waitingForSound.current || !event.isTrusted || navigator.userActivation?.isActive === false) return;
+      if (!video || video.paused || (event.target instanceof Element && event.target.closest('.tv-controls'))) return;
+      waitingForSound.current = false;
+      video.muted = false;
+      setMuted(false);
+    }
+
+    document.addEventListener('click', enableSound);
+    document.addEventListener('keydown', enableSound);
+    return () => {
+      active = false;
+      document.removeEventListener('click', enableSound);
+      document.removeEventListener('keydown', enableSound);
+    };
   }, [shouldPlay]);
 
   function toggleBackground() {
@@ -56,6 +72,11 @@ export function Hero() {
     const resume = video.paused;
     setPlayPreference(resume);
     if (resume) {
+      if (waitingForSound.current) {
+        waitingForSound.current = false;
+        video.muted = false;
+        setMuted(false);
+      }
       void video.play().catch(() => {});
     } else {
       video.pause();
@@ -108,6 +129,7 @@ export function Hero() {
                   <button type="button" className="tv-button" onClick={() => {
                     const video = background.current;
                     if (!video) return;
+                    waitingForSound.current = false;
                     video.muted = !video.muted;
                     setMuted(video.muted);
                   }} aria-label={muted ? 'Activar sonido' : 'Silenciar vídeo'}>
