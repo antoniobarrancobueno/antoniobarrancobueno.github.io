@@ -92,27 +92,34 @@ export function Portfolio() {
         {selected && (
           <>
             <div className="project-modal-scroll" ref={scroll}>
-              <div className="project-hero">
-                <p className="label">{selected.categories[0] || selected.sector}</p>
-                <h2 id={titleId}>{selected.title}</h2>
-                {selected.location && <p className="project-location">{selected.location}</p>}
-              </div>
-              <div className="detail-copy">
-                {selected.demo && <span className="tag">Proyecto de demostración</span>}
-                {selected.description && <p className="detail-description">{selected.description}</p>}
-                {selected.clientLogo && <img className="client-logo" src={asset(selected.clientLogo)} alt={selected.client || 'Logotipo del cliente'} />}
-                <dl className="project-facts">
-                  {selected.client && <div><dt>Cliente</dt><dd>{clientUrl ? <a href={clientUrl} target="_blank" rel="noreferrer">{selected.client} <ArrowUpRight size={13} aria-hidden="true" /></a> : selected.client}</dd></div>}
-                  {([
-                    ['Sector', selected.sector], ['Año', selected.date?.match(/\b\d{4}\b/)?.[0] ?? selected.date],
-                    ['Servicio', selected.services?.join(' · ')],
-                    ['Necesidad inicial', selected.need], ['Objetivos', selected.objectives], ['Propuesta creativa', selected.proposal],
-                    ['Proceso de trabajo', selected.workflow],
-                  ] as const).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
-                </dl>
+              <div className="project-modal-layout">
+                <div className="project-hero">
+                  <p className="label">
+                    {selected.categories[0] === 'Contenido para redes sociales' ? (
+                      <>Contenido para redes<span className="project-category-wide"> sociales</span></>
+                    ) : selected.categories[0] || selected.sector}
+                  </p>
+                  <h2 id={titleId}>{selected.title}</h2>
+                  {selected.location && <p className="project-location">{selected.location}</p>}
+                </div>
                 {open && <ProjectMediaCarousel key={selected.id} project={selected} />}
-                {selected.metrics?.length ? <section><h3>Resultados</h3><dl className="metrics">{selected.metrics.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section> : null}
-                {selected.testimonial && <figure className="testimonial"><blockquote>{selected.testimonial.quote}</blockquote><figcaption>{selected.testimonial.attribution}</figcaption></figure>}
+                <div className="detail-copy">
+                  {selected.demo && <span className="tag">Proyecto de demostración</span>}
+                  {selected.description && <p className="detail-description">{selected.description}</p>}
+                  {selected.clientLogo && <img className="client-logo" src={asset(selected.clientLogo)} alt={selected.client || 'Logotipo del cliente'} />}
+                  <dl className="project-facts">
+                    {selected.client && <div><dt>Cliente</dt><dd>{clientUrl ? <a href={clientUrl} target="_blank" rel="noreferrer">{selected.client} <ArrowUpRight size={13} aria-hidden="true" /></a> : selected.client}</dd></div>}
+                    {([
+                      ['Sector', selected.sector], ['Año', selected.date?.match(/\b\d{4}\b/)?.[0] ?? selected.date],
+                      ['Servicio', selected.services?.join(' · ')],
+                      ['Necesidad inicial', selected.need], ['Objetivos', selected.objectives], ['Propuesta creativa', selected.proposal],
+                      ['Proceso de trabajo', selected.workflow],
+                    ] as const).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
+                  </dl>
+                  {selected.metrics?.length ? <section><h3>Resultados</h3><dl className="metrics">{selected.metrics.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section> : null}
+                  {selected.testimonial && <figure className="testimonial"><blockquote>{selected.testimonial.quote}</blockquote><figcaption>{selected.testimonial.attribution}</figcaption></figure>}
+                </div>
+                {projects.length > 1 && <p className="label project-number">Proyecto {index + 1} de {projects.length}</p>}
               </div>
             </div>
             {projects.length > 1 && (

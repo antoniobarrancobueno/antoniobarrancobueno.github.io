@@ -138,7 +138,7 @@ function instagramPublications(profile: string, account: string, paths: string[]
 export const projects: Project[] = [
   {
     id: 'bar-recreo', title: 'Bar Recreo Córdoba', sector: 'Hostelería', location: 'Córdoba',
-    client: 'Bar Recreo Córdoba', clientUrl: recreoInstagram,
+    client: 'Bar Recreo', clientUrl: recreoInstagram,
     categories: ['Contenido para redes sociales', 'Gastronomía', 'Reels y TikTok'],
     cover: 'media/projects/bar-recreo.svg', coverIncludesTitle: true, alt: '', format: 'horizontal',
     description: 'Contenido realizado por Antonio para las redes sociales de Bar Recreo Córdoba, publicado en Instagram, Facebook y TikTok.',

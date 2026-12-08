@@ -52,12 +52,17 @@ export function ProjectMediaCarousel({ project }: { project: Project }) {
   const publication = active?.kind === 'publication' ? active.publication : undefined;
   const original = publication && (publication.platform === 'local' ? asset(publication.url) : secureUrl(publication.url));
 
-  const move = useCallback((direction: number) => {
-    setPosition(({ index, versions }) => ({
-      index: (index + direction + count) % count,
-      // Remount the outgoing embed if it becomes the next item, so it cannot keep playing offscreen.
-      versions: { ...versions, [index]: (versions[index] ?? 0) + 1 },
-    }));
+  const move = useCallback((offset: number, destination?: number) => {
+    setPosition((previous) => {
+      const { index, versions } = previous;
+      const target = destination ?? (index + offset + count) % count;
+      if (target === index) return previous;
+      return {
+        index: target,
+        // Remount the outgoing embed if it becomes the next item, so it cannot keep playing offscreen.
+        versions: { ...versions, [index]: (versions[index] ?? 0) + 1 },
+      };
+    });
   }, [count]);
 
   useEffect(() => {
@@ -103,7 +108,7 @@ export function ProjectMediaCarousel({ project }: { project: Project }) {
       onTouchEnd={swipeEnd}
       onTouchCancel={() => { touch.current = null; }}
     >
-      <h3 id={headingId}>Piezas del proyecto</h3>
+      <h3 id={headingId} className="sr-only">Piezas del proyecto</h3>
       <div className="project-media-layout" data-navigation={count > 1}>
         <div className="project-media-slide" id={slideId}>
           {(shouldPreload ? [index, next] : [index]).map((pieceIndex) => (
@@ -119,19 +124,25 @@ export function ProjectMediaCarousel({ project }: { project: Project }) {
         </div>
         {count > 1 && (
           <>
-            <div className="project-media-controls">
-              <button type="button" className="icon-button" aria-label="Pieza anterior" aria-controls={slideId} onClick={() => move(-1)}>
-                <ArrowLeft size={18} aria-hidden="true" />
-              </button>
+            <button type="button" className="icon-button project-piece-previous" aria-label="Pieza anterior" aria-controls={slideId} onClick={() => move(-1)}>
+              <ArrowLeft size={18} aria-hidden="true" />
+            </button>
+            <div className="project-media-count">
               <span className="label" role="status">{index + 1} / {count}</span>
-              <button type="button" className="icon-button" aria-label="Pieza siguiente" aria-controls={slideId} onClick={() => move(1)}>
-                <ArrowRight size={18} aria-hidden="true" />
-              </button>
+              <progress className="project-media-progress" value={index + 1} max={count} aria-label="Progreso de las piezas" />
             </div>
-            <progress className="project-media-progress" value={index + 1} max={count} aria-label="Progreso de las piezas" />
+            <button type="button" className="icon-button project-piece-next" aria-label="Pieza siguiente" aria-controls={slideId} onClick={() => move(1)}>
+              <ArrowRight size={18} aria-hidden="true" />
+            </button>
           </>
         )}
         {original && <a className="text-link project-media-original" href={original} target="_blank" rel="noreferrer">Abrir publicación original <ArrowUpRight size={15} aria-hidden="true" /></a>}
+        {count > 1 && (
+          <select className="project-media-jump" aria-label="Ir a la pieza" aria-controls={slideId} value="" onChange={(event) => move(0, Number(event.currentTarget.value))}>
+            <option value="" disabled>Ir a la pieza…</option>
+            {pieces.map((_, pieceIndex) => <option key={pieceIndex} value={pieceIndex}>Pieza {pieceIndex + 1}</option>)}
+          </select>
+        )}
       </div>
     </section>
   );
