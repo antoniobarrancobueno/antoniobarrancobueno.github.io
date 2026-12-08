@@ -245,10 +245,6 @@ h1 em, h2 em { font-weight: 520; color: var(--olive); }
 .project-facts > div, .metrics > div { border-top: 1px solid var(--line); padding: 8px 0 0; }
 .project-facts dt, .metrics dt { font-weight: 800; font-size: 0.77rem; }
 .project-facts dd, .metrics dd { margin: 4px 0 0; color: var(--muted); font-size: 0.84rem; }
-.project-photos, .project-clips, .social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
-.project-photos img { width: 100%; height: 100%; object-fit: cover; }
-.project-clips figure { min-width: 0; }
-.project-clips figcaption { padding-block: 6px; font-size: .87rem; font-weight: 750; }
 .social-post { border: 1px solid var(--line); padding: 12px; }
 .social-post > * + * { margin-top: 8px; }
 .social-post small { display: block; }

@@ -2,12 +2,11 @@ import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
 import { projects, type Project } from '../content';
+import { secureUrl } from '../links';
 import { asset } from '../media';
 import { Modal } from './Modal';
-import { PortfolioPublications } from './PortfolioPublications';
+import { ProjectMediaCarousel } from './ProjectMediaCarousel';
 import { SectionTop } from './SectionTop';
-import { SocialPost } from './SocialPost';
-import { Video } from './Video';
 import './Portfolio.css';
 
 export function Portfolio() {
@@ -17,6 +16,7 @@ export function Portfolio() {
   const reduce = useReducedMotion();
   const index = projects.findIndex((project) => project.id === selected?.id);
   const gridLayout = projects.length >= 4 ? 'mosaic' : projects.length === 1 ? 'single' : 'pairs';
+  const clientUrl = selected?.clientUrl && secureUrl(selected.clientUrl);
 
   return (
     <>
@@ -66,7 +66,6 @@ export function Portfolio() {
             </AnimatePresence>
           </motion.div>
           {projects.length === 0 && <p>Aún no hay proyectos publicados.</p>}
-          <PortfolioPublications projectOpen={open} />
         </div>
       </section>
 
@@ -75,30 +74,20 @@ export function Portfolio() {
           <>
             <AnimatePresence mode="wait" initial={false}>
               <motion.div key={selected.id} className="project-detail" initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduce ? 1 : 0 }} transition={{ duration: reduce ? 0 : 0.18 }}>
-                {open && selected.video ? <Video source={selected.video} poster={selected.cover} title={selected.title} vertical={selected.format === 'vertical'} /> : <img className="detail-cover" src={asset(selected.cover)} alt={selected.alt} />}
+                <img className="detail-cover" src={asset(selected.cover)} alt={selected.alt} />
                 <div className="detail-copy">
                   {selected.demo && <span className="tag">Proyecto de demostración</span>}
                   {selected.description && <p className="detail-description">{selected.description}</p>}
                   {selected.clientLogo && <img className="client-logo" src={asset(selected.clientLogo)} alt={selected.client || 'Logotipo del cliente'} />}
                   <dl className="project-facts">
+                    {selected.client && <div><dt>Cliente</dt><dd>{clientUrl ? <a href={clientUrl} target="_blank" rel="noreferrer">{selected.client} <ArrowUpRight size={13} aria-hidden="true" /></a> : selected.client}</dd></div>}
                     {([
-                      ['Cliente', selected.client], ['Sector', selected.sector], ['Fecha', selected.date],
+                      ['Sector', selected.sector], ['Fecha', selected.date],
                       ['Necesidad inicial', selected.need], ['Objetivos', selected.objectives], ['Propuesta creativa', selected.proposal],
                       ['Proceso de trabajo', selected.workflow], ['Servicios realizados', selected.services?.join(' · ')],
                     ] as const).filter(([, value]) => value).map(([label, value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}
                   </dl>
-                  {selected.photos?.length ? <div className="project-photos">{selected.photos.map(({ src, alt }) => <img key={src} src={asset(src)} alt={alt} loading="lazy" />)}</div> : null}
-                  {open && selected.clips?.length ? (
-                    <section>
-                      <h3>Vídeos del proyecto</h3>
-                      <div className="project-clips">
-                        {selected.clips.map(({ title, file, poster, format }) => (
-                          <figure key={file}><Video source={file} title={title} poster={poster} vertical={format === 'vertical'} /><figcaption>{title}</figcaption></figure>
-                        ))}
-                      </div>
-                    </section>
-                  ) : null}
-                  {open && selected.publications?.length ? <section><h3>Publicaciones originales</h3><div className="social-grid">{selected.publications.map((publication) => <SocialPost key={publication.url} publication={publication} />)}</div></section> : null}
+                  {open && <ProjectMediaCarousel project={selected} />}
                   {selected.metrics?.length ? <section><h3>Resultados</h3><dl className="metrics">{selected.metrics.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl></section> : null}
                   {selected.testimonial && <figure className="testimonial"><blockquote>{selected.testimonial.quote}</blockquote><figcaption>{selected.testimonial.attribution}</figcaption></figure>}
                 </div>

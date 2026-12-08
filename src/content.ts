@@ -105,7 +105,6 @@ export type Project = {
   format: 'horizontal' | 'vertical';
   featured?: boolean;
   demo?: boolean;
-  publicationExampleCover?: string;
   client?: string;
   clientUrl?: string;
   clientLogo?: string;
@@ -196,19 +195,16 @@ export const projects: Project[] = [
   {
     id: 'campana', title: 'Negocio 2', sector: 'Publicidad', categories: ['Publicidad', 'Gastronomía'],
     cover: 'media/projects/campana.svg', alt: 'Composición gráfica de campaña con círculos superpuestos', format: 'horizontal', demo: true,
-    publicationExampleCover: 'media/projects/campana-publicacion.svg',
     description: exampleDescription,
   },
   {
     id: 'marca', title: 'Negocio 3', sector: 'Contenido de marca', categories: ['Contenido de marca', 'Comercio y negocios locales'],
     cover: 'media/projects/marca.svg', alt: 'Título sobre una trama de bandas diagonales', format: 'horizontal', demo: true,
-    publicationExampleCover: 'media/projects/marca-publicacion.svg',
     description: exampleDescription,
   },
   {
     id: 'produccion', title: 'Negocio 4', sector: 'Producción audiovisual', categories: ['Producción audiovisual'],
     cover: 'media/projects/produccion.svg', alt: 'Encuadre gráfico con marcas de enfoque y una estrella central', format: 'horizontal', demo: true,
-    publicationExampleCover: 'media/projects/produccion-publicacion.svg',
     description: exampleDescription,
   },
 ];
