@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useRef, useState, type ReactNode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AnimatePresence, motion, MotionConfig, useReducedMotion } from 'framer-motion';
 import { Aperture, ArrowDown, ArrowDownRight, ArrowLeft, ArrowRight, ArrowUpRight, Clapperboard, Download, FileText, Menu, Play, Plus, ScanLine, X } from 'lucide-react';
@@ -13,6 +13,7 @@ import { DocumentViewer } from './components/DocumentViewer';
 import { Modal } from './components/Modal';
 import { Portfolio } from './components/Portfolio';
 import { EditComposition, StageDiagram } from './components/MotionGraphics';
+import { Opening } from './components/Opening';
 import { Video } from './components/Video';
 import './style.css';
 
@@ -43,21 +44,19 @@ function Header() {
 function Hero() {
   const reduce = useReducedMotion();
   const [intro, setIntro] = useState(() => {
-    try { return !sessionStorage.getItem('abb-intro'); } catch { return true; }
+    try { return !sessionStorage.getItem('abb-cinematic-intro'); } catch { return true; }
   });
   const [showreel, setShowreel] = useState(false);
-
-  useEffect(() => {
-    if (!intro || reduce) return;
-    try { sessionStorage.setItem('abb-intro', '1'); } catch { /* storage is optional */ }
-    const timer = window.setTimeout(() => setIntro(false), 610);
-    return () => window.clearTimeout(timer);
-  }, [intro, reduce]);
+  const showOpening = intro && !reduce;
+  const dismissIntro = useCallback(() => {
+    try { sessionStorage.setItem('abb-cinematic-intro', '1'); } catch { /* storage is optional */ }
+    setIntro(false);
+  }, []);
 
   return (
     <>
       <AnimatePresence>
-        {intro && !reduce && <motion.div className="opening" aria-hidden="true" exit={{ opacity: 0, clipPath: 'inset(0 0 100% 0)' }} transition={{ duration: 0.36 }}><motion.span initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>{identity.initials}<i>.</i></motion.span></motion.div>}
+        {showOpening && <Opening onDismiss={dismissIntro} />}
       </AnimatePresence>
       <section id="inicio" className="hero shell">
         <div className="hero-grid">
@@ -72,7 +71,7 @@ function Hero() {
             </div>
           </motion.div>
           <motion.div className="hero-media" initial={reduce ? false : { clipPath: 'inset(0 0 100% 0)' }} animate={{ clipPath: 'inset(0 0 0% 0)' }} transition={{ duration: 0.78, delay: reduce ? 0 : intro ? 0.24 : 0, ease: [0.2, 0.65, 0.3, 1] }}>
-            <EditComposition />
+            <EditComposition enabled={!showOpening && !showreel} />
             <button type="button" className="showreel-play" aria-label="Reproducir showreel de demostración" onClick={() => setShowreel(true)}><Play size={24} fill="currentColor" /></button>
             <div className="frame-caption label"><span><span className="frame-dot" /> Showreel</span><span>Secuencia de muestra</span></div>
           </motion.div>

@@ -1,28 +1,43 @@
+import { useRef, useState } from 'react';
+import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { Pause, Play } from 'lucide-react';
 import { identity } from '../content';
-import { motion, useReducedMotion } from 'framer-motion';
 
 const wave = [18, 30, 60, 42, 84, 55, 24, 39, 72, 94, 58, 36, 20, 50, 76, 43, 62, 27, 16, 37, 80, 53, 27, 16];
 
-export function EditComposition() {
+export function EditComposition({ enabled }: { enabled: boolean }) {
+  const composition = useRef<HTMLDivElement>(null);
+  const inView = useInView(composition, { amount: 0.15 });
   const reduce = useReducedMotion();
-  return <div className="edit-composition" aria-hidden="true">
-    <div className="edit-meta label"><span><i /> {identity.initials} / Motion study</span><span>16:9</span></div>
-    <div className="edit-screen">
+  const [paused, setPaused] = useState(false);
+  return <div className="edit-composition" ref={composition} data-playing={enabled && inView && !reduce && !paused}>
+    <div className="edit-meta label">
+      <span aria-hidden="true"><i /> {identity.initials} / Motion study</span>
+      <div className="edit-controls">
+        <span aria-hidden="true">16:9</span>
+        {!reduce && <button type="button" className="motion-toggle" onClick={() => setPaused(!paused)} aria-label={paused ? 'Reanudar animación de portada' : 'Pausar animación de portada'}>
+          {paused ? <Play size={14} /> : <Pause size={14} />}
+        </button>}
+      </div>
+    </div>
+    <div className="edit-screen" aria-hidden="true">
       <svg viewBox="0 0 640 345" preserveAspectRatio="xMidYMid slice">
         <defs><pattern id="edit-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" strokeOpacity=".17" /></pattern></defs>
         <rect width="640" height="345" fill="url(#edit-grid)" />
-        <circle cx="319" cy="170" r="127" fill="none" stroke="#bfc6ff" strokeOpacity=".66" />
-        <circle cx="319" cy="170" r="96" fill="none" stroke="#bfc6ff" strokeOpacity=".66" />
-        <path d="M60 172h520M320 25v296" stroke="#bfc6ff" strokeOpacity=".66" />
-        <motion.g initial={reduce ? false : { rotate: -26, scale: .8 }} animate={{ rotate: 0, scale: 1 }} transition={{ duration: reduce ? 0 : .95 }}>
-          <path d="M320 61c11 75 29 94 109 111-80 17-98 36-109 111-11-75-29-94-109-111 80-17 98-36 109-111Z" fill="#eaff65" />
-          <circle cx="320" cy="172" r="14" fill="#2823ae" />
-        </motion.g>
+        <g className="edit-focus-rings" fill="none" stroke="var(--sage)" strokeOpacity=".75">
+          <circle cx="320" cy="172" r="127" />
+          <circle cx="320" cy="172" r="96" />
+        </g>
+        <path d="M60 172h520M320 25v296" stroke="var(--sage)" strokeOpacity=".65" />
+        <g className="edit-aperture">
+          <path d="M320 61c11 75 29 94 109 111-80 17-98 36-109 111-11-75-29-94-109-111 80-17 98-36 109-111Z" fill="var(--sage)" />
+          <circle cx="320" cy="172" r="14" fill="var(--screen)" />
+        </g>
         <path d="M44 75V46h29m494 0h29v29M44 269v29h29m494 0h29v-29" fill="none" stroke="#fff" strokeWidth="2" />
       </svg>
       <span className="edit-title">Frame<br /><em>by frame.</em></span>
     </div>
-    <div className="edit-tracks">
+    <div className="edit-tracks" aria-hidden="true">
       <div className="track-label label">V1</div><div className="track-clips"><span>Idea</span><span>Guion</span><span>Acción</span><span>Edición</span></div>
       <div className="track-label label">A1</div><div className="waveform">{wave.map((height, index) => <i key={index} style={{ height: `${height}%`, animationDelay: `${-(index % 7) * .19}s` }} />)}</div>
       <div className="playhead" />
