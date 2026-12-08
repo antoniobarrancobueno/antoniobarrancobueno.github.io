@@ -2,6 +2,7 @@ import { useState, type FormEvent } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Copy, Camera, BriefcaseBusiness, Mail, MessageCircle } from 'lucide-react';
 import { contact } from '../content';
 import { messageLinks, secureUrl } from '../links';
+import { FocusHeading } from './FocusHeading';
 
 const links = [
   { label: 'Correo electrónico', href: contact.email ? `mailto:${contact.email}` : undefined, Icon: Mail },
@@ -39,7 +40,7 @@ export function Contact() {
     <section className="contact-section" id="contacto">
       <div className="shell contact-layout">
         <div>
-          <h2>¿Contamos la próxima <em>historia de tu negocio?</em></h2>
+          <FocusHeading as="h2">¿Contamos la próxima <em>historia de tu negocio?</em></FocusHeading>
           <p>Cuéntame qué quieres comunicar y qué necesita tu marca. A partir de ahí podemos definir el formato y el alcance del proyecto.</p>
           {links.length > 0 && <ul className="contact-links">
             {links.map(({ label, href, Icon }) => <li key={label}>

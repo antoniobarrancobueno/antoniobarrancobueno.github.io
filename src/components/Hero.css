@@ -18,56 +18,43 @@
   display: block;
   width: fit-content;
   max-width: 100%;
+  margin-top: 0.1em;
 }
-.hero-headline-frame::after {
-  content: '';
-  position: absolute;
-  inset: -0.07em -0.12em;
-  pointer-events: none;
-  color: var(--olive-light);
-  --corner-line: linear-gradient(currentColor, currentColor);
-  --corner-length: clamp(9px, 0.17em, 18px);
-  background:
-    var(--corner-line) top left / var(--corner-length) 1px,
-    var(--corner-line) top left / 1px var(--corner-length),
-    var(--corner-line) top right / var(--corner-length) 1px,
-    var(--corner-line) top right / 1px var(--corner-length),
-    var(--corner-line) bottom left / var(--corner-length) 1px,
-    var(--corner-line) bottom left / 1px var(--corner-length),
-    var(--corner-line) bottom right / var(--corner-length) 1px,
-    var(--corner-line) bottom right / 1px var(--corner-length);
-  background-repeat: no-repeat;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .hero-headline-first { --focus-start-opacity: .6; }
-  .hero-headline-frame em { --focus-start-opacity: 0; }
-  .hero-video[data-focus-ready="false"] :is(.hero-headline-first, em) {
-    filter: blur(0.13em);
-    opacity: var(--focus-start-opacity);
-  }
-  .hero-video[data-focus-ready="true"] :is(.hero-headline-first, em) {
-    animation: hero-sharpen 600ms ease-out both;
-  }
-  .hero-video[data-focus-ready="true"] em { animation-delay: 600ms; }
-
-  .hero-video[data-focus-ready="false"] .hero-headline-frame::after { opacity: 0; }
-  .hero-video[data-focus-ready="true"] .hero-headline-frame::after {
-    animation: hero-viewfinder 280ms ease-out 1200ms backwards;
+  .hero-headline-frame[data-viewfinder="true"]::after {
+    content: '';
+    position: absolute;
+    inset: -0.16em calc(-1 * clamp(7px, 0.2em, 16px));
+    pointer-events: none;
+    color: var(--title-accent);
+    --corner-line: linear-gradient(currentColor, currentColor);
+    --corner-length: clamp(9px, 0.17em, 18px);
+    background:
+      var(--corner-line) top left / var(--corner-length) 1px,
+      var(--corner-line) top left / 1px var(--corner-length),
+      var(--corner-line) top right / var(--corner-length) 1px,
+      var(--corner-line) top right / 1px var(--corner-length),
+      var(--corner-line) bottom left / var(--corner-length) 1px,
+      var(--corner-line) bottom left / 1px var(--corner-length),
+      var(--corner-line) bottom right / var(--corner-length) 1px,
+      var(--corner-line) bottom right / 1px var(--corner-length);
+    background-repeat: no-repeat;
+    animation: viewfinder-in 180ms ease-out both, viewfinder-out 220ms ease 1180ms forwards;
   }
 }
 
-@keyframes hero-sharpen {
-  from { filter: blur(0.13em); opacity: var(--focus-start-opacity); }
-  to { filter: none; opacity: 1; }
-}
-
-@keyframes hero-viewfinder {
-  from { opacity: 0; transform: scale(1.05, 1.12); }
+@keyframes viewfinder-in {
+  from { opacity: 0; transform: scale(1.02, 1.08); }
   to { opacity: 1; transform: none; }
 }
 
+@keyframes viewfinder-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
 .hero-description { max-width: 39ch; margin-bottom: 18px; color: var(--muted); font-size: 1.02rem; }
+.hero-actions .button-outline { border-color: #827d6e; }
 
 .hero-television { position: relative; min-width: 0; padding-bottom: 14px; }
 .hero-television::before, .hero-television::after {

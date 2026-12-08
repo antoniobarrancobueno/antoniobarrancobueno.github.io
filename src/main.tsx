@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { motion, MotionConfig, useInView, useReducedMotion } from 'framer-motion';
+import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
 import { Camera, Download, FileText, Menu, X } from 'lucide-react';
 import '@fontsource-variable/manrope/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght.css';
@@ -10,6 +10,7 @@ import { secureUrl } from './links';
 import { asset } from './media';
 import { Contact } from './components/Contact';
 import { DocumentViewer } from './components/DocumentViewer';
+import { FocusHeading } from './components/FocusHeading';
 import { Portfolio } from './components/Portfolio';
 import { Hero } from './components/Hero';
 import { Services } from './components/Services';
@@ -74,10 +75,6 @@ function Curriculum() {
 
 function About() {
   const reduce = useReducedMotion();
-  const heading = useRef<HTMLHeadingElement>(null);
-  const nameInView = useInView(heading, { amount: 0.45 });
-  const name = <>{identity.givenNames} <em>{identity.familyNames}.</em></>;
-
   return (
     <section className="section shell" id="sobre-mi">
       <p className="label section-label">Sobre mí</p>
@@ -95,10 +92,7 @@ function About() {
           </motion.div>
         </motion.figure>
         <div>
-          <h2 className="about-name" ref={heading} data-in-view={nameInView}>
-            <span className="about-name-base">{name}</span>
-            <span className="about-name-fill" aria-hidden="true">{name}</span>
-          </h2>
+          <FocusHeading as="h2">{identity.givenNames} <em>{identity.familyNames}.</em></FocusHeading>
           {identity.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </div>

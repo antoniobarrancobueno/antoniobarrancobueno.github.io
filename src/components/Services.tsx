@@ -1,5 +1,6 @@
 import { Aperture, Clapperboard, ScanLine } from 'lucide-react';
 import { serviceGroups } from '../content';
+import { FocusHeading } from './FocusHeading';
 
 const serviceIcons = { idea: Aperture, production: Clapperboard, social: ScanLine };
 
@@ -7,14 +8,14 @@ export function Services() {
   return (
     <section className="services-section" id="servicios">
       <div className="shell section">
-        <h2 className="section-heading">Servicios</h2>
+        <FocusHeading as="h2" className="section-heading">Servicios</FocusHeading>
         <div className="service-cards">
           {serviceGroups.map(({ id, title, description }) => {
             const Icon = serviceIcons[id];
             return (
               <article className="service-card" key={id}>
                 <Icon size={28} aria-hidden="true" />
-                <h3>{title}</h3>
+                <FocusHeading as="h3">{title}</FocusHeading>
                 <p>{description}</p>
               </article>
             );

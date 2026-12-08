@@ -38,9 +38,9 @@ export const navigation = [
 ] as const;
 
 export const serviceGroups = [
-  { id: 'idea', title: 'Dirección creativa', description: 'Doy forma a tus ideas y las convierto en un concepto y un guion que suenen a tu marca. A partir de tus objetivos, propongo qué contar, a quién y en qué formato.' },
-  { id: 'production', title: 'Rodaje y edición', description: 'Planifico y grabo piezas para presentar tu negocio, mostrar un producto o explicar un servicio. En el montaje cuido el ritmo, el color y el sonido, y preparo las versiones para cada formato.' },
-  { id: 'social', title: 'Redes sociales', description: 'Creo reels y vídeos promocionales pensados para cómo se descubre el contenido en cada red. También puedo organizar el calendario y gestionar las publicaciones con una línea coherente con tu marca.' },
+  { id: 'idea', title: 'Dirección creativa', description: 'Convierto tus ideas en un concepto y un guion que suenan a tu marca.' },
+  { id: 'production', title: 'Rodaje y edición', description: 'Grabo y monto tus vídeos cuidando ritmo, color y sonido.' },
+  { id: 'social', title: 'Redes sociales', description: 'Reels y vídeos promocionales, con calendario y publicación.' },
 ] as const;
 
 export const categories = ['Producción audiovisual', 'Contenido para redes sociales', 'Publicidad', 'Gastronomía', 'Comercio y negocios locales', 'Contenido de marca', 'Reels y TikTok'] as const;

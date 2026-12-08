@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { projects, type Project } from '../content';
 import { secureUrl } from '../links';
 import { asset } from '../media';
+import { FocusHeading } from './FocusHeading';
 import { Modal } from './Modal';
 import { ProjectMediaCarousel } from './ProjectMediaCarousel';
 import './Portfolio.css';
@@ -21,7 +22,7 @@ export function Portfolio() {
     <>
       <section className="work" id="proyectos">
         <div className="section shell">
-          <h2 className="section-heading">Proyectos <em>seleccionados.</em></h2>
+          <FocusHeading as="h2" className="section-heading">Proyectos <em>seleccionados.</em></FocusHeading>
           <motion.div className={`project-grid ${gridLayout}`} layout={!reduce}>
             <AnimatePresence mode="popLayout" initial={false}>
               {projects.map((project, position) => {

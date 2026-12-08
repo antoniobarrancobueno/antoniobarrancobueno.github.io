@@ -3,6 +3,7 @@ import { AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { identity, showreel } from '../content';
 import { asset } from '../media';
+import { FocusHeading } from './FocusHeading';
 import { Opening } from './Opening';
 import './Hero.css';
 
@@ -14,7 +15,7 @@ export function Hero() {
   const background = useRef<HTMLVideoElement>(null);
   const inView = useInView(screen, { amount: 0.15 });
 
-  const [opening, setOpening] = useState<'intro' | 'closing' | 'ready'>(() => {
+  const [opening, setOpening] = useState<'intro' | 'closing' | 'revealed' | 'ready'>(() => {
     if (reduce) return 'ready';
     try { return sessionStorage.getItem(openingSessionKey) ? 'ready' : 'intro'; } catch { return 'intro'; }
   });
@@ -22,7 +23,7 @@ export function Hero() {
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [backgroundUnavailable, setBackgroundUnavailable] = useState(false);
-  const ready = opening === 'ready' || reduce;
+  const ready = opening === 'ready' || opening === 'revealed' || reduce;
   const shouldPlay = inView && ready && (playPreference ?? !reduce);
 
   const dismissIntro = useCallback(() => {
@@ -63,17 +64,25 @@ export function Hero() {
 
   return (
     <>
-      <AnimatePresence onExitComplete={() => setOpening('ready')}>
+      <AnimatePresence onExitComplete={() => setOpening('revealed')}>
         {!reduce && opening === 'intro' && <Opening onDismiss={dismissIntro} />}
       </AnimatePresence>
-      <section id="inicio" className="hero-video" data-focus-ready={Boolean(ready)}>
+      <section id="inicio" className="hero-video">
         <div className="shell hero-grid">
           <div className="hero-copy">
             <p className="label hero-role">{identity.role}</p>
-            <h1>
+            <FocusHeading as="h1">
               <span className="hero-headline-first">{identity.headline}</span>{' '}
-              <span className="hero-headline-frame"><em>{identity.headlineEmphasis}</em></span>
-            </h1>
+              <span
+                className="hero-headline-frame"
+                data-viewfinder={opening === 'revealed'}
+                onAnimationEnd={(event) => {
+                  if (event.animationName === 'viewfinder-out') setOpening('ready');
+                }}
+              >
+                <em>{identity.headlineEmphasis}</em>
+              </span>
+            </FocusHeading>
             <p className="hero-description">{identity.tagline} {identity.introduction}</p>
             <div className="button-row hero-actions">
               <a className="button button-dark" href="#proyectos">Ver proyectos</a>
