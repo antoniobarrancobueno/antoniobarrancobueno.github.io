@@ -171,11 +171,13 @@ function instagramPublications(profile: string, account: string, paths: string[]
   }));
 }
 
+const exampleDescription = 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.';
+
 export const projects: Project[] = [
   {
-    id: 'reel', title: 'Formato vertical', sector: 'Reel para redes', categories: ['Contenido para redes sociales', 'Reels y TikTok'],
+    id: 'reel', title: 'Negocio 1', sector: 'Reel para redes', categories: ['Contenido para redes sociales', 'Reels y TikTok'],
     cover: 'media/projects/reel.svg', alt: 'Mockup de teléfono con una composición de círculos y tipografía', format: 'vertical', demo: true,
-    description: 'Estudio de ritmo y jerarquía tipográfica para una pieza vertical.',
+    description: exampleDescription,
   },
   {
     id: 'bar-recreo', title: 'Bar Recreo Córdoba', sector: 'Hostelería',
@@ -194,22 +196,22 @@ export const projects: Project[] = [
     publications: instagramPublications(limoneInstagram, '@limoneesaleesp', limonePaths),
   },
   {
-    id: 'campana', title: 'Sistema visual', sector: 'Publicidad', categories: ['Publicidad', 'Gastronomía'],
+    id: 'campana', title: 'Negocio 2', sector: 'Publicidad', categories: ['Publicidad', 'Gastronomía'],
     cover: 'media/projects/campana.svg', alt: 'Composición gráfica de campaña con círculos superpuestos', format: 'horizontal', demo: true,
     publicationExampleCover: 'media/projects/campana-publicacion.svg',
-    description: 'Estudio de títulos y transiciones para adaptar un concepto de campaña a varias piezas.',
+    description: exampleDescription,
   },
   {
-    id: 'marca', title: 'Títulos en movimiento', sector: 'Contenido de marca', categories: ['Contenido de marca', 'Comercio y negocios locales'],
+    id: 'marca', title: 'Negocio 3', sector: 'Contenido de marca', categories: ['Contenido de marca', 'Comercio y negocios locales'],
     cover: 'media/projects/marca.svg', alt: 'Título sobre una trama de bandas diagonales', format: 'horizontal', demo: true,
     publicationExampleCover: 'media/projects/marca-publicacion.svg',
-    description: 'Exploración de contraste, repetición y color para una secuencia de marca.',
+    description: exampleDescription,
   },
   {
-    id: 'produccion', title: 'Encuadre', sector: 'Producción audiovisual', categories: ['Producción audiovisual'],
+    id: 'produccion', title: 'Negocio 4', sector: 'Producción audiovisual', categories: ['Producción audiovisual'],
     cover: 'media/projects/produccion.svg', alt: 'Encuadre gráfico con marcas de enfoque y una estrella central', format: 'horizontal', demo: true,
     publicationExampleCover: 'media/projects/produccion-publicacion.svg',
-    description: 'Composición experimental sobre encuadre y cambios de escala.',
+    description: exampleDescription,
   },
 ];
 
