@@ -4,10 +4,12 @@
     <path d="M37 121V37h84m718 0h84v84m0 298v84h-84m-718 0H37v-84" stroke-width="2"/>
     <circle cx="805" cy="226" r="118" opacity=".65"/>
     <circle cx="805" cy="226" r="95" opacity=".4"/>
-    <path d="M759 198h79v67a15 15 0 0 1-15 15h-49a15 15 0 0 1-15-15zM838 210h16a13 13 0 0 1 13 13v13a13 13 0 0 1-13 13h-16M782 219v38m24-38v38M759 198c-7-13 5-27 21-24 6-14 25-16 34-4 18-3 31 11 24 28" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="805" cy="226" r="44" stroke-width="3"/>
+    <circle cx="805" cy="226" r="32" opacity=".6"/>
+    <path d="M737 187v80m-8-80v19a8 8 0 0 0 16 0v-19m-8 0v17M873 267v-80c-12 9-16 34 0 42" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
     <path d="M77 398h806" opacity=".55"/>
   </g>
-  <text x="77" y="196" fill="#d0bb89" font-family="system-ui,sans-serif" font-size="21" letter-spacing="5">BAR Y RESTAURACIÓN</text>
+  <text x="77" y="196" fill="#d0bb89" font-family="system-ui,sans-serif" font-size="21" letter-spacing="5">RESTAURANTE</text>
   <text x="72" y="312" fill="#f6f3eb" font-family="Georgia,serif" font-size="91" letter-spacing="-3">Bar Recreo</text>
   <text x="77" y="452" fill="#f6f3eb" font-family="system-ui,sans-serif" font-size="24" letter-spacing="6">CÓRDOBA</text>
 </svg>

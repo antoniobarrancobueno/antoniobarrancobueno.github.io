@@ -182,7 +182,7 @@ export const projects: Project[] = [
     client: 'Bar Recreo', clientUrl: recreoInstagram,
     categories: ['Contenido para redes sociales', 'Gastronomía', 'Reels y TikTok'],
     cover: 'media/projects/bar-recreo.svg', coverIncludesTitle: true, alt: '', format: 'horizontal',
-    description: 'Contenido realizado por Antonio para las redes sociales de Bar Recreo Córdoba, publicado en Instagram, Facebook y TikTok.',
+    description: 'Contenido realizado por Antonio para las redes sociales del restaurante Bar Recreo Córdoba, publicado en Instagram, Facebook y TikTok.',
     publications: instagramPublications(recreoInstagram, '@bar_recreo_cordoba', recreoPaths),
   },
   {
