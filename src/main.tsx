@@ -146,7 +146,6 @@ function Footer() {
         </div>
         <div className="footer-base label">
           <div className="footer-credit">
-            <span>© {new Date().getFullYear()} {identity.name}</span>
             <span>Web realizada por <a href="https://rafaosunaa.github.io/">Rafael Osuna Ventura</a></span>
           </div>
           <div>{secureUrl(contact.privacyUrl) && <a href={contact.privacyUrl}>Privacidad</a>}{secureUrl(contact.legalUrl) && <a href={contact.legalUrl}>Aviso legal</a>}<a href="#inicio">Volver arriba <ArrowUpRight size={14} /></a></div>
