@@ -69,7 +69,7 @@ function About() {
         </figure>
         <div>
           <h2>{identity.givenNames} <em>{identity.familyNames}.</em></h2>
-          <p className="label about-role">{identity.role} · {identity.location}</p>
+          <p className="label about-role">{identity.role}</p>
           {identity.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
           <a className="text-link" href="#contacto">Hablemos de tu proyecto <ArrowUpRight size={17} /></a>
         </div>

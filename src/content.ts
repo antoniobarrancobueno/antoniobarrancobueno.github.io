@@ -9,7 +9,7 @@ export const identity = {
   headlineEmphasis: 'una historia.',
   tagline: 'Hagamos que la gente la vea.',
   bio: [
-    'Con raíces en Jaén, trabajo con negocios y marcas para transformar sus ideas en historias que se entiendan y se recuerden. Desarrollo el concepto, escribo el guion y acompaño cada pieza hasta el rodaje, la edición y la publicación.',
+    'Trabajo con negocios y marcas para transformar sus ideas en historias que se entiendan y se recuerden. Desarrollo el concepto, escribo el guion y acompaño cada pieza hasta el rodaje, la edición y la publicación.',
     'Me interesa lo que hace reconocible a cada negocio. Escuchar antes de grabar me ayuda a encontrar los detalles que mejor cuentan quién está detrás de una marca.',
   ],
   introduction: 'Vídeo y contenido para marcas, de la primera idea a la publicación.',
