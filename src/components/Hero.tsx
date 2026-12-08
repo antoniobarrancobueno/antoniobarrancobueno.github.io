@@ -1,12 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
+import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { identity, showreel } from '../content';
 import { asset } from '../media';
-import { Opening } from './Opening';
 import './Hero.css';
-
-const openingSessionKey = 'abb-opening-v4';
 
 export function Hero() {
   const reduce = useReducedMotion();
@@ -14,21 +11,11 @@ export function Hero() {
   const background = useRef<HTMLVideoElement>(null);
   const inView = useInView(screen, { amount: 0.15 });
 
-  const [intro, setIntro] = useState(() => {
-    try { return !sessionStorage.getItem(openingSessionKey); } catch { return true; }
-  });
-  const [headlineReady, setHeadlineReady] = useState(!intro);
   const [playPreference, setPlayPreference] = useState<boolean>();
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(false);
   const [backgroundUnavailable, setBackgroundUnavailable] = useState(false);
-  const showOpening = intro && !reduce;
-  const shouldPlay = inView && !showOpening && (playPreference ?? !reduce);
-
-  const dismissIntro = useCallback(() => {
-    try { sessionStorage.setItem(openingSessionKey, '1'); } catch { /* storage is optional */ }
-    setIntro(false);
-  }, []);
+  const shouldPlay = inView && (playPreference ?? !reduce);
 
   useEffect(() => {
     const video = background.current;
@@ -62,67 +49,57 @@ export function Hero() {
   }
 
   return (
-    <>
-      <AnimatePresence onExitComplete={() => setHeadlineReady(true)}>
-        {showOpening && <Opening onDismiss={dismissIntro} />}
-      </AnimatePresence>
-      <section id="inicio" className="hero-video">
-        <div className="shell hero-grid">
-          <motion.div
-            className="hero-copy"
-            initial={reduce || showOpening ? false : { opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: reduce ? 0 : 0.45 }}
-          >
-            <p className="label hero-role"><span />{identity.role}</p>
-            <h1 data-focus-ready={headlineReady}>
-              <span className="hero-headline-first">{identity.headline}</span>{' '}
-              <span className="hero-headline-frame"><em>{identity.headlineEmphasis}</em></span>
-            </h1>
-            <p className="hero-description">{identity.tagline} {identity.introduction}</p>
-            <div className="button-row hero-actions">
-              <a className="button button-dark" href="#proyectos">Ver proyectos <ArrowDownRight size={17} /></a>
-              <a className="button button-outline" href="#contacto">Hablemos <ArrowUpRight size={17} /></a>
-            </div>
-          </motion.div>
-          <div className="hero-television">
-            <div className="tv-cabinet">
-              <div className="tv-screen" ref={screen}>
-                {backgroundUnavailable ? (
-                  <img className="tv-picture" src={asset(showreel.poster)} alt="Fotograma del showreel" />
-                ) : (
-                  <video
-                    ref={background}
-                    className="tv-picture"
-                    src={asset(showreel.full)}
-                    poster={asset(showreel.poster)}
-                    preload="metadata"
-                    muted={muted} loop playsInline aria-label="Showreel en la portada"
-                    onPlay={() => setPlaying(true)}
-                    onPause={() => setPlaying(false)}
-                    onError={() => setBackgroundUnavailable(true)}
-                  />
-                )}
-              </div>
-              {!backgroundUnavailable && (
-                <div className="tv-controls">
-                  <button type="button" className="tv-button" onClick={toggleBackground} aria-label={playing ? 'Pausar vídeo' : 'Reproducir vídeo'}>
-                    {playing ? <Pause size={17} /> : <Play size={17} />}
-                  </button>
-                  <button type="button" className="tv-button" onClick={() => {
-                    const video = background.current;
-                    if (!video) return;
-                    video.muted = !video.muted;
-                    setMuted(video.muted);
-                  }} aria-label={muted ? 'Activar sonido' : 'Silenciar vídeo'}>
-                    {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
-                  </button>
-                </div>
-              )}
-            </div>
+    <section id="inicio" className="hero-video">
+      <div className="shell hero-grid">
+        <div className="hero-copy">
+          <p className="label hero-role">{identity.role}</p>
+          <h1>
+            <span className="hero-headline-first">{identity.headline}</span>{' '}
+            <span className="hero-headline-frame"><em>{identity.headlineEmphasis}</em></span>
+          </h1>
+          <p className="hero-description">{identity.tagline}</p>
+          <div className="button-row hero-actions">
+            <a className="button button-dark" href="#proyectos">Ver proyectos</a>
+            <a className="button button-outline" href="#contacto">Hablemos</a>
           </div>
         </div>
-      </section>
-    </>
+        <div className="hero-television">
+          <div className="tv-cabinet">
+            <div className="tv-screen" ref={screen}>
+              {backgroundUnavailable ? (
+                <img className="tv-picture" src={asset(showreel.poster)} alt="Fotograma del showreel" />
+              ) : (
+                <video
+                  ref={background}
+                  className="tv-picture"
+                  src={asset(showreel.full)}
+                  poster={asset(showreel.poster)}
+                  preload="metadata"
+                  muted={muted} loop playsInline aria-label="Showreel en la portada"
+                  onPlay={() => setPlaying(true)}
+                  onPause={() => setPlaying(false)}
+                  onError={() => setBackgroundUnavailable(true)}
+                />
+              )}
+            </div>
+            {!backgroundUnavailable && (
+              <div className="tv-controls">
+                <button type="button" className="tv-button" onClick={toggleBackground} aria-label={playing ? 'Pausar vídeo' : 'Reproducir vídeo'}>
+                  {playing ? <Pause size={17} /> : <Play size={17} />}
+                </button>
+                <button type="button" className="tv-button" onClick={() => {
+                  const video = background.current;
+                  if (!video) return;
+                  video.muted = !video.muted;
+                  setMuted(video.muted);
+                }} aria-label={muted ? 'Activar sonido' : 'Silenciar vídeo'}>
+                  {muted ? <VolumeX size={18} /> : <Volume2 size={18} />}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

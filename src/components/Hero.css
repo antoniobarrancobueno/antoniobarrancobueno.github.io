@@ -1,18 +1,11 @@
-.hero-video { padding-block: clamp(42px, 6vw, 88px); }
+.hero-video { padding-block: clamp(30px, 5vw, 74px); }
 .hero-grid {
   display: grid;
   grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
   align-items: center;
   gap: clamp(30px, 5vw, 76px);
 }
-.hero-role {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  margin-bottom: clamp(14px, 2vw, 24px);
-  color: var(--olive);
-}
-.hero-role > span { flex: 0 0 20px; height: 1px; background: currentColor; }
+.hero-role { margin-bottom: clamp(12px, 2vw, 20px); color: var(--olive); }
 .hero-video h1 {
   margin-bottom: 22px;
   font: 580 clamp(3.2rem, 6.2vw, 6.55rem)/0.88 var(--serif);
@@ -49,18 +42,13 @@
 @media (prefers-reduced-motion: no-preference) {
   .hero-headline-first { --focus-start-opacity: .6; }
   .hero-headline-frame em { --focus-start-opacity: 0; }
-  .hero-video h1[data-focus-ready="false"] :is(.hero-headline-first, em) {
-    filter: blur(0.13em);
-    opacity: var(--focus-start-opacity);
+  .hero-video h1 :is(.hero-headline-first, em) {
+    animation: hero-sharpen 600ms ease-out both;
   }
-  .hero-video h1[data-focus-ready="true"] :is(.hero-headline-first, em) {
-    animation: hero-sharpen 800ms ease-out both;
-  }
-  .hero-video h1[data-focus-ready="true"] em { animation-delay: 800ms; }
+  .hero-video h1 em { animation-delay: 600ms; }
 
-  .hero-video h1[data-focus-ready="false"] .hero-headline-frame::after { opacity: 0; }
-  .hero-video h1[data-focus-ready="true"] .hero-headline-frame::after {
-    animation: hero-viewfinder 350ms ease-out 900ms backwards;
+  .hero-video h1 .hero-headline-frame::after {
+    animation: hero-viewfinder 280ms ease-out 1200ms backwards;
   }
 }
 
@@ -74,7 +62,7 @@
   to { opacity: 1; transform: none; }
 }
 
-.hero-description { max-width: 39ch; margin-bottom: 24px; color: var(--muted); font-size: 1.02rem; }
+.hero-description { max-width: 39ch; margin-bottom: 18px; color: var(--muted); font-size: 1.02rem; }
 
 .hero-television { position: relative; min-width: 0; padding-bottom: 14px; }
 .hero-television::before, .hero-television::after {

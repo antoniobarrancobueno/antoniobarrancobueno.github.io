@@ -1,12 +1,11 @@
 import { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { projects, type Project } from '../content';
 import { secureUrl } from '../links';
 import { asset } from '../media';
 import { Modal } from './Modal';
 import { ProjectMediaCarousel } from './ProjectMediaCarousel';
-import { SectionTop } from './SectionTop';
 import './Portfolio.css';
 
 export function Portfolio() {
@@ -22,10 +21,7 @@ export function Portfolio() {
     <>
       <section className="work" id="proyectos">
         <div className="section shell">
-          <SectionTop index="01" title="Portfolio audiovisual" />
-          <div className="section-heading">
-            <h2>Proyectos <em>seleccionados.</em></h2>
-          </div>
+          <h2 className="section-heading">Proyectos <em>seleccionados.</em></h2>
           <motion.div className={`project-grid ${gridLayout}`} layout={!reduce}>
             <AnimatePresence mode="popLayout" initial={false}>
               {projects.map((project, position) => {
@@ -56,9 +52,15 @@ export function Portfolio() {
                         )}
                         {project.demo && <span className="project-tag">Ejemplo</span>}
                         {videoCount > 1 && <span className="project-count">{videoCount} vídeos</span>}
-                        <span className="project-play" aria-hidden="true">{previewSource ? <Play size={18} /> : <ArrowUpRight size={18} />}</span>
                       </div>
-                      <div className="project-caption"><div><p>{project.sector || project.categories[0]}</p><h3>{project.title}</h3></div><ArrowUpRight size={19} aria-hidden="true" /></div>
+                      <div className="project-caption">
+                        <div>
+                          <p>{project.sector || project.categories[0]}</p>
+                          <h3 className={project.coverIncludesTitle ? 'sr-only' : undefined}>{project.title}</h3>
+                          {project.coverIncludesTitle && <span className="project-caption-action">Ver proyecto</span>}
+                        </div>
+                        <ArrowUpRight size={19} aria-hidden="true" />
+                      </div>
                     </button>
                   </motion.article>
                 );

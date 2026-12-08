@@ -7,7 +7,7 @@ const links = [
   { label: 'Correo electrónico', href: contact.email ? `mailto:${contact.email}` : undefined, Icon: Mail },
   { label: 'WhatsApp', href: messageLinks('', contact.whatsapp, '', contact.whatsappMessage).whatsapp, Icon: MessageCircle },
   ...contact.profiles.map(({ label, url }) => ({ label, href: secureUrl(url), Icon: label === 'Instagram' ? Camera : label === 'LinkedIn' ? BriefcaseBusiness : ArrowUpRight })),
-];
+].flatMap(({ href, ...link }) => href ? [{ ...link, href }] : []);
 
 export function Contact() {
   const [draft, setDraft] = useState('');
@@ -39,17 +39,15 @@ export function Contact() {
     <section className="contact-section" id="contacto">
       <div className="shell contact-layout">
         <div>
-          <div className="section-top"><span className="label"><span className="index">06 /</span> Contacto</span><ArrowUpRight size={19} /></div>
-          <h2>¿Contamos la próxima <em>historia de tu negocio?</em></h2>
-          <p>Cuéntame qué quieres comunicar y qué necesita tu marca. A partir de ahí podemos definir el formato y el alcance del proyecto.</p>
-          <ul className="contact-links">
+          <h2>Contacto</h2>
+          <p>Cuéntame qué tienes en mente para tu próximo proyecto.</p>
+          {links.length > 0 && <ul className="contact-links">
             {links.map(({ label, href, Icon }) => <li key={label}>
-              {href ? <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer"><Icon size={18} /> {label} <ArrowUpRight size={15} /></a> : <span><Icon size={18} /> {label} <small>Pendiente de configurar</small></span>}
+              <a href={href} target={href.startsWith('https:') ? '_blank' : undefined} rel="noreferrer"><Icon size={18} aria-hidden="true" /> {label}</a>
             </li>)}
-          </ul>
+          </ul>}
         </div>
-        <form className="contact-form" onSubmit={prepare}>
-          <h3>Consulta tu proyecto</h3>
+        <form className="contact-form" aria-label="Consulta de proyecto" onSubmit={prepare}>
           <div className="form-grid">
             <label>Nombre <input name="name" autoComplete="name" required maxLength={100} /></label>
             <label>Correo electrónico <input name="email" type="email" autoComplete="email" required maxLength={160} /></label>
