@@ -128,6 +128,15 @@ const limonePaths = [
   'reel/DgsWAtOIIEf/',
 ];
 
+const tejaRojaInstagram = 'https://www.instagram.com/tejaroja.jaen/';
+const tejaRojaPaths = [
+  'reel/DgSGi1XvOHT/',
+  'reel/Df9eUXkFAGJ/',
+  'reel/DfcB6xwiTDW/',
+  'reel/DfHe9Lwgdtr/',
+  'reel/DdJvXfqDTKd/',
+];
+
 function instagramPublications(profile: string, account: string, paths: string[]): Publication[] {
   return paths.map((path, index) => ({
     platform: 'instagram',
@@ -156,9 +165,10 @@ export const projects: Project[] = [
   },
   {
     id: 'teja-roja', title: 'Teja Roja', sector: 'Hostelería', location: 'Jaén',
-    client: 'Teja Roja', clientUrl: 'https://www.instagram.com/tejaroja.jaen/',
+    client: 'Teja Roja', clientUrl: tejaRojaInstagram,
     categories: ['Contenido para redes sociales'], format: 'horizontal',
     description: 'Restaurante del Bulevar de Jaén, en el Paseo de España.',
+    publications: instagramPublications(tejaRojaInstagram, '@tejaroja.jaen', tejaRojaPaths),
   },
   {
     id: 'real-jaen', title: 'Real Jaén', sector: 'Deporte', location: 'Jaén',
