@@ -70,8 +70,44 @@
 .typographic .project-trigger:hover .project-caption,
 .typographic .project-trigger:focus-visible .project-caption { border-color: var(--card-accent); }
 
+:where(.project-poster, .typographic .project-caption)::after {
+  --mark: linear-gradient(var(--card-accent, #c29145), var(--card-accent, #c29145));
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 6px;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    var(--mark) top left / var(--mark-width, 12px) 2px,
+    var(--mark) top left / 2px var(--mark-height, 12px),
+    var(--mark) top right / var(--mark-width, 12px) 2px,
+    var(--mark) top right / 2px var(--mark-height, 12px),
+    var(--mark) bottom left / var(--mark-width, 12px) 2px,
+    var(--mark) bottom left / 2px var(--mark-height, 12px),
+    var(--mark) bottom right / var(--mark-width, 12px) 2px,
+    var(--mark) bottom right / 2px var(--mark-height, 12px);
+  background-repeat: no-repeat;
+}
+.project-poster::after {
+  --mark-width: 9.48%;
+  --mark-height: 18.03%;
+  inset: 6.85% 3.85%;
+}
+.project-trigger:focus-visible :is(.project-poster, .typographic .project-caption)::after { opacity: 1; }
+
+@media (hover: hover) {
+  .project-trigger:hover :is(.project-poster, .typographic .project-caption)::after { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(.project-poster, .typographic .project-caption)::after { transition: opacity 200ms ease-out; }
+}
+
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project-trigger:hover img { transform: scale(1.035); }
+  .project-poster::after { transition: opacity 200ms ease-out, transform 350ms ease; }
+  .project-trigger:hover .project-poster img,
+  .project-trigger:hover .project-poster::after { transform: scale(1.035); }
   .project-caption > svg { transition: transform 180ms ease-out; }
   .project-trigger:is(:hover, :focus-visible) .project-caption > svg { transform: translate(2px, -2px); }
 }
