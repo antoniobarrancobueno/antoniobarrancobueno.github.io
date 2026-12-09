@@ -45,7 +45,7 @@ export function Portfolio() {
     <>
       <section className="work" id="proyectos">
         <div className="section shell">
-          <FocusHeading as="h2" className="section-heading">Proyectos <em>seleccionados.</em></FocusHeading>
+          <FocusHeading as="h2" effect="wipe" className="section-heading">Proyectos <em>seleccionados.</em></FocusHeading>
           <motion.div className={`project-grid ${gridLayout}`} layout={!reduce}>
             <AnimatePresence mode="popLayout" initial={false}>
               {projects.map((project, position) => {

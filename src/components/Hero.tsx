@@ -126,7 +126,7 @@ export function Hero({ skipOpening }: { skipOpening: boolean }) {
         <div className="shell hero-grid">
           <div className="hero-copy" data-opening={showOpening ? opening : undefined}>
             <p className="label hero-role">{identity.role}</p>
-            <FocusHeading as="h1" enabled={Boolean(ready)}>
+            <FocusHeading as="h1" effect="focus" enabled={Boolean(ready)}>
               <span className="hero-headline-first">{identity.headline}</span>{' '}
               <span className="hero-headline-emphasis"><em>{identity.headlineEmphasis}</em></span>
             </FocusHeading>

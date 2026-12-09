@@ -21,7 +21,7 @@ export function Contact() {
   return (
     <section className="contact-section" id="contacto">
       <div className="shell contact-layout">
-        <FocusHeading as="h2">¿Contamos la próxima <em>historia de tu negocio?</em></FocusHeading>
+        <FocusHeading as="h2" effect="settle">¿Contamos la próxima <em>historia de tu negocio?</em></FocusHeading>
         <ul className="contact-links" aria-label="Vías de contacto">
           {contactRows.map(({ label, value, href, Icon }) => {
             const details = <><Icon size={18} aria-hidden="true" /><span>{label}</span>{value && <small>{value}</small>}</>;

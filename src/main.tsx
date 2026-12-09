@@ -96,7 +96,7 @@ function About() {
           </motion.div>
         </motion.figure>
         <div>
-          <FocusHeading as="h2">{identity.givenNames} <em>{identity.familyNames}.</em></FocusHeading>
+          <FocusHeading as="h2" effect="name">{identity.givenNames} <em>{identity.familyNames}.</em></FocusHeading>
           {identity.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
       </div>
