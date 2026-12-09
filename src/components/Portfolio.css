@@ -6,6 +6,25 @@
 .single .horizontal { grid-column: 3 / span 8; }
 .single .vertical { grid-column: 5 / span 4; }
 .project-trigger { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-card[data-card-visible="false"] > .project-trigger,
+  body:has(.opening[open]) .project-card > .project-trigger { opacity: 0; }
+
+  body:not(:has(.opening[open])) .project-card[data-card-visible="true"] > .project-trigger {
+    animation: project-card-reveal 520ms cubic-bezier(.2,.7,.2,1) min(calc(var(--project-position) * 55ms), 350ms) backwards;
+  }
+  body:not(:has(.opening[open])) .project-card > .project-trigger:focus-visible {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+@keyframes project-card-reveal {
+  from { opacity: 0; translate: 0 16px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
 .project-poster { overflow: hidden; position: relative; width: 100%; aspect-ratio: 16 / 9; background: #282b20; }
 .vertical .project-poster { aspect-ratio: 9 / 16; }
 .mosaic .lead-vertical .project-poster { flex: 1; min-height: 420px; aspect-ratio: auto; }

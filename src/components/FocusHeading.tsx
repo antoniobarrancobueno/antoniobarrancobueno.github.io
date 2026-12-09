@@ -7,7 +7,7 @@ export function FocusHeading({ as: Heading, className, children, effect, enabled
   as: 'h1' | 'h2' | 'h3'; className?: string; children: ReactNode; effect: HeadingEffect; enabled?: boolean;
 }) {
   const heading = useRef<HTMLHeadingElement>(null);
-  const inView = useInView(heading, { once: true });
+  const inView = useInView(heading, { margin: '-62px 0px 0px' });
 
   return (
     <Heading ref={heading} className={className} data-focus-heading={effect} data-reveal={enabled && inView ? 'active' : 'waiting'}>

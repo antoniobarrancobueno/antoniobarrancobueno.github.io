@@ -1,5 +1,5 @@
-import { useId, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useInView, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CakeSlice, Coffee, CookingPot, Martini, SmilePlus, Trophy, Utensils, type LucideIcon } from 'lucide-react';
 import { projects, type Project } from '../content';
 import { secureUrl } from '../links';
@@ -19,6 +19,22 @@ const projectActivities: Partial<Record<string, { label: string; icon: LucideIco
   julietta: { label: 'Café y repostería', icon: CakeSlice },
   'clinica-dental-gonzalez-orta': { label: 'Clínica dental', icon: SmilePlus },
 };
+
+function ProjectCard({ className, position, children }: { className: string; position: number; children: ReactNode }) {
+  const card = useRef<HTMLElement>(null);
+  const inView = useInView(card, { margin: '-62px 0px 0px' });
+
+  return (
+    <article
+      ref={card}
+      className={className}
+      data-card-visible={inView}
+      style={{ '--project-position': position } as CSSProperties}
+    >
+      {children}
+    </article>
+  );
+}
 
 export function Portfolio() {
   const [preview, setPreview] = useState<string>();
@@ -46,61 +62,59 @@ export function Portfolio() {
       <section className="work" id="proyectos">
         <div className="section shell">
           <FocusHeading as="h2" effect="wipe" className="section-heading">Proyectos <em>seleccionados.</em></FocusHeading>
-          <motion.div className={`project-grid ${gridLayout}`} layout={!reduce}>
-            <AnimatePresence mode="popLayout" initial={false}>
-              {projects.map((project, position) => {
-                const previewSource = project.video ?? project.clips?.[0]?.file;
-                const videoCount = (project.video ? 1 : 0) + (project.clips?.length ?? 0);
-                const layout = project.featured ? 'featured' : position === 0 && project.format === 'vertical' ? 'lead-vertical' : '';
-                const activity = projectActivities[project.id];
-                const ActivityIcon = activity?.icon;
-                return (
-                  <motion.article key={project.id} className={`project-card ${project.format} ${layout} ${project.cover ? '' : 'typographic'}`} layout={!reduce} initial={reduce ? false : { opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: reduce ? 1 : 0 }} transition={reduce ? { duration: 0 } : undefined}>
-                    <button
-                      type="button"
-                      className="project-trigger"
-                      onPointerEnter={(event) => {
-                        if (!reduce && event.pointerType === 'mouse' && previewSource) setPreview(project.id);
-                      }}
-                      onPointerLeave={() => setPreview(undefined)}
-                      onClick={(event) => {
-                        opener.current = event.currentTarget;
-                        setPreview(undefined);
-                        changeProject(project);
-                        setOpen(true);
-                      }}
-                    >
-                      {project.cover && <div className="project-poster">
-                        <img src={asset(project.cover)} alt={project.alt ?? ''} loading="lazy" decoding="async" />
-                        {preview === project.id && previewSource && (
-                          <video
-                            className="project-preview"
-                            src={asset(previewSource)}
-                            aria-hidden="true"
-                            muted autoPlay loop playsInline
-                            onPlaying={(event) => event.currentTarget.classList.add('is-playing')}
-                          />
-                        )}
-                        {project.demo && <span className="project-tag">Ejemplo</span>}
-                        {videoCount > 1 && <span className="project-count">{videoCount} vídeos</span>}
-                      </div>}
-                      <div className="project-caption">
-                        {!project.cover && ActivityIcon && (
-                          <span className="project-activity" aria-hidden="true"><ActivityIcon strokeWidth={1.15} /></span>
-                        )}
-                        <div>
-                          <p>{activity?.label || project.sector || project.categories[0]}</p>
-                          <h3 className={project.coverIncludesTitle ? 'sr-only' : undefined}>{project.title}</h3>
-                          {project.coverIncludesTitle && <span className="project-caption-action">Ver proyecto</span>}
-                        </div>
-                        <ArrowUpRight size={19} aria-hidden="true" />
+          <div className={`project-grid ${gridLayout}`}>
+            {projects.map((project, position) => {
+              const previewSource = project.video ?? project.clips?.[0]?.file;
+              const videoCount = (project.video ? 1 : 0) + (project.clips?.length ?? 0);
+              const layout = project.featured ? 'featured' : position === 0 && project.format === 'vertical' ? 'lead-vertical' : '';
+              const activity = projectActivities[project.id];
+              const ActivityIcon = activity?.icon;
+              return (
+                <ProjectCard key={project.id} position={position} className={`project-card ${project.format} ${layout} ${project.cover ? '' : 'typographic'}`}>
+                  <button
+                    type="button"
+                    className="project-trigger"
+                    onPointerEnter={(event) => {
+                      if (!reduce && event.pointerType === 'mouse' && previewSource) setPreview(project.id);
+                    }}
+                    onPointerLeave={() => setPreview(undefined)}
+                    onClick={(event) => {
+                      opener.current = event.currentTarget;
+                      setPreview(undefined);
+                      changeProject(project);
+                      setOpen(true);
+                    }}
+                  >
+                    {project.cover && <div className="project-poster">
+                      <img src={asset(project.cover)} alt={project.alt ?? ''} loading="lazy" decoding="async" />
+                      {preview === project.id && previewSource && (
+                        <video
+                          className="project-preview"
+                          src={asset(previewSource)}
+                          aria-hidden="true"
+                          muted autoPlay loop playsInline
+                          onPlaying={(event) => event.currentTarget.classList.add('is-playing')}
+                        />
+                      )}
+                      {project.demo && <span className="project-tag">Ejemplo</span>}
+                      {videoCount > 1 && <span className="project-count">{videoCount} vídeos</span>}
+                    </div>}
+                    <div className="project-caption">
+                      {!project.cover && ActivityIcon && (
+                        <span className="project-activity" aria-hidden="true"><ActivityIcon strokeWidth={1.15} /></span>
+                      )}
+                      <div>
+                        <p>{activity?.label || project.sector || project.categories[0]}</p>
+                        <h3 className={project.coverIncludesTitle ? 'sr-only' : undefined}>{project.title}</h3>
+                        {project.coverIncludesTitle && <span className="project-caption-action">Ver proyecto</span>}
                       </div>
-                    </button>
-                  </motion.article>
-                );
-              })}
-            </AnimatePresence>
-          </motion.div>
+                      <ArrowUpRight size={19} aria-hidden="true" />
+                    </div>
+                  </button>
+                </ProjectCard>
+              );
+            })}
+          </div>
           {projects.length === 0 && <p>Aún no hay proyectos publicados.</p>}
         </div>
       </section>

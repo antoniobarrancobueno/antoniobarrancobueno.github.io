@@ -79,7 +79,7 @@ function About() {
     <section className="section shell" id="sobre-mi">
       <p className="label section-label">Sobre mí</p>
       <div className="about-layout">
-        <motion.figure initial={reduce ? false : 'hidden'} whileInView="visible" viewport={{ once: true, amount: 0.2 }}>
+        <motion.figure initial={reduce ? false : 'hidden'} whileInView="visible" viewport={{ amount: 0.2 }}>
           <motion.div
             className="about-image"
             variants={{ hidden: { clipPath: 'inset(0 0 100% 0)' }, visible: { clipPath: 'inset(0 0 0% 0)' } }}
