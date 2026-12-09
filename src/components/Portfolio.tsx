@@ -1,5 +1,5 @@
-import { useId, useRef, useState, type CSSProperties, type ReactNode } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useId, useRef, useState } from 'react';
+import { useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CakeSlice, Coffee, CookingPot, Martini, SmilePlus, Trophy, Utensils, type LucideIcon } from 'lucide-react';
 import { projects, type Project } from '../content';
 import { secureUrl } from '../links';
@@ -19,22 +19,6 @@ const projectActivities: Partial<Record<string, { label: string; icon: LucideIco
   julietta: { label: 'Café y repostería', icon: CakeSlice },
   'clinica-dental-gonzalez-orta': { label: 'Clínica dental', icon: SmilePlus },
 };
-
-function ProjectCard({ className, position, children }: { className: string; position: number; children: ReactNode }) {
-  const card = useRef<HTMLElement>(null);
-  const inView = useInView(card, { margin: '-62px 0px 0px' });
-
-  return (
-    <article
-      ref={card}
-      className={className}
-      data-card-visible={inView}
-      style={{ '--project-position': position } as CSSProperties}
-    >
-      {children}
-    </article>
-  );
-}
 
 export function Portfolio() {
   const [preview, setPreview] = useState<string>();
@@ -70,7 +54,7 @@ export function Portfolio() {
               const activity = projectActivities[project.id];
               const ActivityIcon = activity?.icon;
               return (
-                <ProjectCard key={project.id} position={position} className={`project-card ${project.format} ${layout} ${project.cover ? '' : 'typographic'}`}>
+                <article key={project.id} className={`project-card ${project.format} ${layout} ${project.cover ? '' : 'typographic'}`}>
                   <button
                     type="button"
                     className="project-trigger"
@@ -111,7 +95,7 @@ export function Portfolio() {
                       <ArrowUpRight size={19} aria-hidden="true" />
                     </div>
                   </button>
-                </ProjectCard>
+                </article>
               );
             })}
           </div>
