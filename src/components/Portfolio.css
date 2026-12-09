@@ -15,25 +15,7 @@
 .pairs .project-card { grid-column: span 6; }
 .single .horizontal { grid-column: 3 / span 8; }
 .single .vertical { grid-column: 5 / span 4; }
-.project-trigger { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; }
-
-@media (prefers-reduced-motion: no-preference) {
-  .project-trigger[data-touch-flash]::before {
-    --tap-origin: var(--project-tap-x) var(--project-tap-y);
-    content: '';
-    position: absolute;
-    z-index: 2;
-    inset: 0;
-    pointer-events: none;
-    background: radial-gradient(circle at var(--tap-origin), rgb(240 180 92 / 52%), rgb(240 180 92 / 20%) 42%, transparent 76%);
-    animation: project-tap-flash 180ms ease-out both;
-  }
-}
-
-@keyframes project-tap-flash {
-  from { opacity: 1; clip-path: circle(0 at var(--tap-origin)); }
-  to { opacity: 0; clip-path: circle(145% at var(--tap-origin)); }
-}
+.project-trigger { display: flex; flex-direction: column; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; text-align: left; }
 
 .project-poster { overflow: hidden; position: relative; width: 100%; aspect-ratio: 16 / 9; background: #282b20; }
 .vertical .project-poster { aspect-ratio: 9 / 16; }

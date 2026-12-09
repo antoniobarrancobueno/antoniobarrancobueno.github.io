@@ -231,15 +231,38 @@ h1 em, h2 em { font-weight: 520; color: var(--title-accent); }
 .about-layout p:last-child { margin-bottom: 0; }
 
 .curriculum {
+  --cv-frame: color-mix(in srgb, var(--title-accent) 48%, var(--line));
+  --cv-tick: color-mix(in srgb, var(--title-accent) 33%, transparent);
+  --cv-tick-x: repeating-linear-gradient(90deg, var(--cv-tick) 0 1px, transparent 1px 8px);
+  --cv-tick-y: repeating-linear-gradient(0deg, var(--cv-tick) 0 1px, transparent 1px 8px);
+  --cv-mark-x: repeating-linear-gradient(90deg, var(--cv-frame) 0 1px, transparent 1px 40px);
+  --cv-mark-y: repeating-linear-gradient(0deg, var(--cv-frame) 0 1px, transparent 1px 40px);
+  position: relative;
   margin-top: clamp(24px, 4vw, 42px);
-  padding: clamp(16px, 2.5vw, 28px);
+  padding: clamp(22px, 3vw, 36px);
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px 24px;
-  border: 1px solid var(--line);
-  background: var(--paper);
+  border: 1px solid var(--cv-frame);
+  background: #fffdf7;
+}
+.curriculum::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    var(--cv-mark-x) center top / calc(100% - 20px) 9px,
+    var(--cv-mark-x) center bottom / calc(100% - 20px) 9px,
+    var(--cv-mark-y) left center / 9px calc(100% - 20px),
+    var(--cv-mark-y) right center / 9px calc(100% - 20px),
+    var(--cv-tick-x) center top / calc(100% - 20px) 4px,
+    var(--cv-tick-x) center bottom / calc(100% - 20px) 4px,
+    var(--cv-tick-y) left center / 4px calc(100% - 20px),
+    var(--cv-tick-y) right center / 4px calc(100% - 20px);
+  background-repeat: no-repeat;
 }
 .curriculum h3 { font: 650 2rem/1 var(--serif); }
 .curriculum p { margin: 6px 0 0; color: var(--muted); font-size: .88rem; }
