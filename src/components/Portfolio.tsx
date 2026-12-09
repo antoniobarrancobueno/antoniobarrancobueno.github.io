@@ -84,6 +84,18 @@ export function Portfolio() {
                       if (!reduce && previewSource) setPreview(project.id);
                     }}
                     onPointerLeave={() => setPreview(undefined)}
+                    onPointerDown={(event) => {
+                      if (reduce || event.pointerType !== 'touch' || !event.isPrimary) return;
+                      const button = event.currentTarget;
+                      const bounds = button.getBoundingClientRect();
+                      button.style.setProperty('--project-tap-x', `${event.clientX - bounds.left}px`);
+                      button.style.setProperty('--project-tap-y', `${event.clientY - bounds.top}px`);
+                      button.setAttribute('data-touch-flash', '');
+                    }}
+                    onPointerCancel={(event) => event.currentTarget.removeAttribute('data-touch-flash')}
+                    onAnimationEnd={(event) => {
+                      if (event.animationName === 'project-tap-flash') event.currentTarget.removeAttribute('data-touch-flash');
+                    }}
                     onFocus={(event) => {
                       if (!event.currentTarget.matches(':focus-visible')) return;
                       setHoveredProject(undefined);
