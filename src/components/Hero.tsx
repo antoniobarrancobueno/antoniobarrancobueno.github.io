@@ -24,10 +24,11 @@ export function Hero({ skipOpening }: { skipOpening: boolean }) {
   const progress = useRef<HTMLSpanElement>(null);
   const inView = useInView(screen, { amount: 0.15 });
 
-  const [opening, setOpening] = useState<'intro' | 'closing' | 'ready'>(() => {
-    if (skipOpening || reduce) return 'ready';
-    try { return sessionStorage.getItem(openingSessionKey) ? 'ready' : 'intro'; } catch { return 'intro'; }
+  const [showOpening] = useState(() => {
+    if (skipOpening || reduce) return false;
+    try { return !sessionStorage.getItem(openingSessionKey); } catch { return true; }
   });
+  const [opening, setOpening] = useState<'intro' | 'closing' | 'ready'>(showOpening ? 'intro' : 'ready');
   const [playPreference, setPlayPreference] = useState<boolean>();
   const [playing, setPlaying] = useState(false);
   const [muted, setMuted] = useState(true);
@@ -123,16 +124,18 @@ export function Hero({ skipOpening }: { skipOpening: boolean }) {
       </AnimatePresence>
       <section id="inicio" className="hero-video">
         <div className="shell hero-grid">
-          <div className="hero-copy">
+          <div className="hero-copy" data-opening={showOpening ? opening : undefined}>
             <p className="label hero-role">{identity.role}</p>
             <FocusHeading as="h1" enabled={Boolean(ready)}>
               <span className="hero-headline-first">{identity.headline}</span>{' '}
               <span className="hero-headline-emphasis"><em>{identity.headlineEmphasis}</em></span>
             </FocusHeading>
-            <p className="hero-description">{identity.tagline} {identity.introduction}</p>
-            <div className="button-row hero-actions">
-              <a className="button button-dark" href="#proyectos">Ver proyectos</a>
-              <a className="button button-outline" href="#contacto">Hablemos</a>
+            <div className="hero-details">
+              <p className="hero-description">{identity.tagline} {identity.introduction}</p>
+              <div className="button-row hero-actions">
+                <a className="button button-dark" href="#proyectos">Ver proyectos</a>
+                <a className="button button-outline" href="#contacto">Hablemos</a>
+              </div>
             </div>
           </div>
           <div

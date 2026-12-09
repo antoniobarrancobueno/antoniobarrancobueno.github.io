@@ -22,6 +22,17 @@
 .hero-description { max-width: 39ch; margin-bottom: 18px; color: var(--muted); font-size: 1.02rem; }
 .hero-actions .button-outline { border-color: #827d6e; }
 
+@media (prefers-reduced-motion: no-preference) {
+  .hero-copy:is([data-opening="intro"], [data-opening="closing"]) .hero-details { opacity: 0; }
+  .hero-copy[data-opening="ready"] .hero-details { animation: hero-details-in 240ms ease-out 160ms backwards; }
+  .hero-copy[data-opening="ready"] .hero-details:focus-within { animation: none; }
+}
+
+@keyframes hero-details-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 @font-face {
   font-family: 'IBM Plex Mono';
   src: url('/media/fonts/ibm-plex-mono-medium.woff2') format('woff2');

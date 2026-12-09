@@ -129,6 +129,18 @@
   pointer-events: none;
   contain: strict;
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .project-media-layout[data-navigation="true"] .project-media-card:not(.project-media-preload) > * {
+    animation: project-piece-in 160ms ease-out;
+  }
+}
+
+@keyframes project-piece-in {
+  from { opacity: .35; }
+  to { opacity: 1; }
+}
+
 .project-media-card .social-post { overflow-wrap: anywhere; }
 .project-media-card .social-post header, .project-media-message { padding: 10px 14px; }
 .project-media-card .social-post h4 { display: flex; align-items: center; gap: 10px; font-size: .82rem; }

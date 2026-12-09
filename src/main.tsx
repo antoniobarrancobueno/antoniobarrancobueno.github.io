@@ -120,7 +120,36 @@ function Footer() {
   );
 }
 
+function useTouchPress() {
+  useEffect(() => {
+    let pressed: HTMLElement | null = null;
+
+    function release() {
+      pressed?.removeAttribute('data-touch-pressed');
+      pressed = null;
+    }
+
+    function press(event: PointerEvent) {
+      if (event.pointerType !== 'touch' || !event.isPrimary || !(event.target instanceof Element)) return;
+      release();
+      pressed = event.target.closest<HTMLElement>(':is(.button, .text-link, .icon-button, .cine__button, .project-trigger):not(:disabled)');
+      pressed?.setAttribute('data-touch-pressed', '');
+    }
+
+    document.addEventListener('pointerdown', press);
+    document.addEventListener('pointerup', release);
+    document.addEventListener('pointercancel', release);
+    return () => {
+      document.removeEventListener('pointerdown', press);
+      document.removeEventListener('pointerup', release);
+      document.removeEventListener('pointercancel', release);
+      release();
+    };
+  }, []);
+}
+
 function App() {
+  useTouchPress();
   const [initialSection] = useState(() => {
     const fragment = window.location.hash.slice(1);
     return fragment === 'contenido' || navigation.some(([, id]) => id === fragment) ? fragment : undefined;

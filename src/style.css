@@ -43,8 +43,6 @@ svg { flex-shrink: 0; vertical-align: middle; }
   padding: 0.85rem 1.2rem; min-height: 47px; font-size: 0.81rem; font-weight: 760;
   border: 1px solid transparent; background: transparent; transition: background 180ms ease, color 180ms ease, border-color 180ms ease;
 }
-.button svg, .text-link svg { transition: transform 180ms ease; }
-.button:hover svg, .text-link:hover svg { transform: translateX(3px); }
 .button-dark { background: var(--olive); border-color: var(--olive); color: var(--paper); }
 .button-dark:hover { background: #303829; border-color: #303829; }
 .button-outline { border-color: #a7a48f; }
@@ -52,6 +50,22 @@ svg { flex-shrink: 0; vertical-align: middle; }
 .text-link { background: transparent; border: 0; border-bottom: 1px solid var(--olive-light); padding: 7px 0; min-height: 34px; font-size: 0.82rem; font-weight: 800; text-align: left; }
 .icon-button { border: 1px solid var(--line); background: transparent; width: 42px; height: 42px; flex: 0 0 auto; padding: 0; }
 .icon-button:hover:not(:disabled) { background: var(--sand); }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  :is(.button, .text-link) svg { transition: transform 180ms ease; }
+  :is(.button, .text-link):hover svg { transform: translateX(3px); }
+}
+
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  :is(.button, .text-link, .icon-button, .cine__button, .project-trigger) {
+    transition: scale 140ms ease-out, background-color 140ms ease-out, color 140ms ease-out, border-color 140ms ease-out;
+  }
+  :is(.button, .text-link, .icon-button, .cine__button, .project-trigger):is([data-touch-pressed], :active):not(:disabled) {
+    scale: .98;
+    transition-duration: 80ms;
+  }
+}
+
 .tag { display: inline-block; font-size: 0.68rem; font-weight: 800; background: var(--sand); color: var(--olive); padding: 5px 8px; }
 
 .site-header { border-bottom: 1px solid var(--line); position: sticky; z-index: 5; top: 0; background: var(--paper); }
