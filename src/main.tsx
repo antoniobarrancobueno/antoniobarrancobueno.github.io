@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
 import { Download, FileText, Menu, X } from 'lucide-react';
@@ -121,12 +121,32 @@ function Footer() {
 }
 
 function App() {
+  const [initialSection] = useState(() => {
+    const fragment = window.location.hash.slice(1);
+    return fragment === 'contenido' || navigation.some(([, id]) => id === fragment) ? fragment : undefined;
+  });
+
+  useLayoutEffect(() => {
+    const target = initialSection && document.getElementById(initialSection);
+    if (!target) return;
+
+    const fragment = window.location.hash;
+    target.scrollIntoView({ behavior: 'instant' });
+    const initialScroll = window.scrollY;
+    // Font swaps can move a section after the first scroll.
+    void document.fonts.ready.then(() => {
+      if (target.isConnected && window.location.hash === fragment && window.scrollY === initialScroll) {
+        target.scrollIntoView({ behavior: 'instant' });
+      }
+    });
+  }, [initialSection]);
+
   return (
     <MotionConfig reducedMotion="user">
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <Header />
       <main id="contenido">
-        <Hero />
+        <Hero skipOpening={Boolean(initialSection)} />
         <Portfolio />
         <About />
         <Services />

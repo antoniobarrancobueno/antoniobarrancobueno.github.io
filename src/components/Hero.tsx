@@ -15,7 +15,7 @@ function formatTimecode(time: number) {
     .map((part) => String(part).padStart(2, '0')).join(':');
 }
 
-export function Hero() {
+export function Hero({ skipOpening }: { skipOpening: boolean }) {
   const reduce = useReducedMotion();
   const screen = useRef<HTMLDivElement>(null);
   const background = useRef<HTMLVideoElement>(null);
@@ -25,7 +25,7 @@ export function Hero() {
   const inView = useInView(screen, { amount: 0.15 });
 
   const [opening, setOpening] = useState<'intro' | 'closing' | 'ready'>(() => {
-    if (reduce) return 'ready';
+    if (skipOpening || reduce) return 'ready';
     try { return sessionStorage.getItem(openingSessionKey) ? 'ready' : 'intro'; } catch { return 'intro'; }
   });
   const [playPreference, setPlayPreference] = useState<boolean>();
