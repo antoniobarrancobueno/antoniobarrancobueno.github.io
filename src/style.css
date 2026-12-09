@@ -86,26 +86,32 @@ h1 em, h2 em { font-weight: 520; color: var(--title-accent); }
 
 .title-source { display: block; }
 
+@media (width > 800px) and (hover: hover) {
+  :root { --heading-time-scale: 1.8; }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   [data-reveal="waiting"] > .title-source,
   body:has(.opening[open]) [data-focus-heading] > .title-source { opacity: 0; }
 
-  [data-focus-heading="focus"] { --heading-entry: heading-focus 460ms; }
-  [data-focus-heading="wipe"] { --heading-entry: heading-wipe 520ms; }
-  [data-focus-heading="name"] { --heading-entry: heading-fade 340ms; }
-  [data-focus-heading="rise"] { --heading-entry: heading-rise 400ms; }
-  [data-focus-heading="settle"] { --heading-entry: heading-settle 440ms; }
-  [data-focus-heading="enter-left"] { --heading-entry: heading-slide 280ms; --heading-offset: -8px; }
-  [data-focus-heading="enter-right"] { --heading-entry: heading-slide 280ms; --heading-offset: 8px; }
-  [data-focus-heading="fade"] { --heading-entry: heading-fade 280ms; }
+  [data-focus-heading="focus"] { --heading-entry: heading-focus; --heading-duration: 460ms; }
+  [data-focus-heading="wipe"] { --heading-entry: heading-wipe; --heading-duration: 520ms; }
+  [data-focus-heading="name"] { --heading-entry: heading-fade; --heading-duration: 340ms; }
+  [data-focus-heading="rise"] { --heading-entry: heading-rise; --heading-duration: 400ms; }
+  [data-focus-heading="settle"] { --heading-entry: heading-settle; --heading-duration: 440ms; }
+  [data-focus-heading="enter-left"] { --heading-entry: heading-slide; --heading-duration: 280ms; --heading-offset: -8px; }
+  [data-focus-heading="enter-right"] { --heading-entry: heading-slide; --heading-duration: 280ms; --heading-offset: 8px; }
+  [data-focus-heading="fade"] { --heading-entry: heading-fade; --heading-duration: 280ms; }
 
   body:not(:has(.opening[open])) [data-reveal="active"] > .title-source {
-    animation: var(--heading-entry) cubic-bezier(.2,.7,.2,1) backwards;
+    animation: var(--heading-entry) calc(var(--heading-duration) * var(--heading-time-scale, 1)) cubic-bezier(.2,.7,.2,1) backwards;
     transform-origin: left center;
   }
 
   body:not(:has(.opening[open])) [data-focus-heading="name"][data-reveal="active"] em {
-    animation: heading-slide 380ms ease-out 150ms backwards, heading-name-glint 590ms ease-out 240ms;
+    animation:
+      heading-slide calc(380ms * var(--heading-time-scale, 1)) ease-out calc(150ms * var(--heading-time-scale, 1)) backwards,
+      heading-name-glint calc(590ms * var(--heading-time-scale, 1)) ease-out calc(240ms * var(--heading-time-scale, 1));
     --heading-offset: 10px;
   }
 
@@ -127,20 +133,20 @@ h1 em, h2 em { font-weight: 520; color: var(--title-accent); }
     width: 2px;
     margin-left: -2px;
     background: var(--title-accent);
-    animation: heading-scan-edge 520ms cubic-bezier(.2,.7,.2,1);
+    animation: heading-scan-edge calc(520ms * var(--heading-time-scale, 1)) cubic-bezier(.2,.7,.2,1);
   }
   [data-focus-heading="rise"] > .title-source::before {
     inset: 50% auto auto calc(100% + .26em);
     width: 26px;
     height: 6px;
     background: radial-gradient(circle closest-side, var(--title-accent) 75%, transparent) left center / 9px 6px repeat-x;
-    animation: heading-indicators 560ms ease-out 170ms;
+    animation: heading-indicators calc(560ms * var(--heading-time-scale, 1)) ease-out calc(170ms * var(--heading-time-scale, 1));
   }
   [data-focus-heading="settle"] > .title-source::before {
     inset: 10% 18% -18% -5%;
     z-index: -1;
     background: radial-gradient(ellipse at 42% 60%, var(--title-accent), transparent 70%);
-    animation: heading-iris-glow 650ms ease-out 170ms;
+    animation: heading-iris-glow calc(650ms * var(--heading-time-scale, 1)) ease-out calc(170ms * var(--heading-time-scale, 1));
   }
 }
 

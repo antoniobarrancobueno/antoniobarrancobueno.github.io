@@ -46,7 +46,7 @@
       var(--corner) bottom right / 1px var(--corner-length);
     background-repeat: no-repeat;
     opacity: 0;
-    animation: hero-viewfinder 720ms ease-out 260ms;
+    animation: hero-viewfinder calc(720ms * var(--heading-time-scale, 1)) ease-out calc(260ms * var(--heading-time-scale, 1));
   }
 }
 
