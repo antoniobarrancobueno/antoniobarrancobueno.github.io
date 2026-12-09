@@ -1,5 +1,15 @@
-.project-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; position: relative; }
-.project-card { min-width: 0; grid-column: span 4; }
+.project-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 22px; position: relative; isolation: isolate; }
+.project-card { position: relative; min-width: 0; grid-column: span 4; }
+.project-highlight {
+  position: absolute;
+  z-index: -1;
+  inset: -6px;
+  pointer-events: none;
+  border: 1px solid rgb(240 180 92 / 32%);
+  border-radius: 6px;
+  background: rgb(240 180 92 / 9%);
+  box-shadow: 0 0 22px rgb(240 180 92 / 13%);
+}
 .mosaic .lead-vertical { grid-column: 1 / span 4; grid-row: span 2; }
 .mosaic .featured { grid-column: span 8; }
 .pairs .project-card { grid-column: span 6; }
@@ -94,10 +104,10 @@
   --mark-height: 18.03%;
   inset: 6.85% 3.85%;
 }
-.project-trigger:focus-visible :is(.project-poster, .typographic .project-caption)::after { opacity: 1; }
+.project-trigger:focus-visible :is(.project-poster, .typographic .project-caption)::after { opacity: .58; }
 
 @media (hover: hover) {
-  .project-trigger:hover :is(.project-poster, .typographic .project-caption)::after { opacity: 1; }
+  .project-trigger:hover :is(.project-poster, .typographic .project-caption)::after { opacity: .58; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

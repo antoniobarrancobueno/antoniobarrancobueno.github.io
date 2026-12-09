@@ -1,5 +1,5 @@
 import { useId, useRef, useState } from 'react';
-import { useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CakeSlice, Coffee, CookingPot, Martini, SmilePlus, Trophy, Utensils, type LucideIcon } from 'lucide-react';
 import { projects, type Project } from '../content';
 import { secureUrl } from '../links';
@@ -22,12 +22,15 @@ const projectActivities: Partial<Record<string, { label: string; icon: LucideIco
 
 export function Portfolio() {
   const [preview, setPreview] = useState<string>();
+  const [hoveredProject, setHoveredProject] = useState<string>();
+  const [focusedProject, setFocusedProject] = useState<string>();
   const [selected, setSelected] = useState<Project>();
   const [open, setOpen] = useState(false);
   const titleId = useId();
   const opener = useRef<HTMLButtonElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
+  const highlightedProject = open ? undefined : hoveredProject ?? focusedProject;
   const index = projects.findIndex((project) => project.id === selected?.id);
   const coverCount = projects.filter((project) => project.cover).length;
   const gridLayout = coverCount >= 4 ? 'mosaic' : coverCount === 1 ? 'single' : 'pairs';
@@ -46,7 +49,7 @@ export function Portfolio() {
       <section className="work" id="proyectos">
         <div className="section shell">
           <FocusHeading as="h2" effect="wipe" className="section-heading">Proyectos <em>seleccionados.</em></FocusHeading>
-          <div className={`project-grid ${gridLayout}`}>
+          <div className={`project-grid ${gridLayout}`} onPointerLeave={() => setHoveredProject(undefined)}>
             {projects.map((project, position) => {
               const previewSource = project.video ?? project.clips?.[0]?.file;
               const videoCount = (project.video ? 1 : 0) + (project.clips?.length ?? 0);
@@ -55,16 +58,42 @@ export function Portfolio() {
               const ActivityIcon = activity?.icon;
               return (
                 <article key={project.id} className={`project-card ${project.format} ${layout} ${project.cover ? '' : 'typographic'}`}>
+                  <AnimatePresence>
+                    {highlightedProject === project.id && (
+                      <motion.span
+                        key="highlight"
+                        aria-hidden="true"
+                        className="project-highlight"
+                        layoutId={reduce ? undefined : `${titleId}-highlight`}
+                        initial={reduce ? false : { opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={{ opacity: 0 }}
+                        transition={reduce ? { duration: 0 } : {
+                          opacity: { duration: 0.14 },
+                          layout: { duration: 0.24, ease: [0.2, 0.7, 0.2, 1] },
+                        }}
+                      />
+                    )}
+                  </AnimatePresence>
                   <button
                     type="button"
                     className="project-trigger"
                     onPointerEnter={(event) => {
-                      if (!reduce && event.pointerType === 'mouse' && previewSource) setPreview(project.id);
+                      if (event.pointerType !== 'mouse') return;
+                      setHoveredProject(project.id);
+                      if (!reduce && previewSource) setPreview(project.id);
                     }}
                     onPointerLeave={() => setPreview(undefined)}
+                    onFocus={(event) => {
+                      if (!event.currentTarget.matches(':focus-visible')) return;
+                      setHoveredProject(undefined);
+                      setFocusedProject(project.id);
+                    }}
+                    onBlur={() => setFocusedProject(undefined)}
                     onClick={(event) => {
                       opener.current = event.currentTarget;
                       setPreview(undefined);
+                      setHoveredProject(undefined);
                       changeProject(project);
                       setOpen(true);
                     }}
