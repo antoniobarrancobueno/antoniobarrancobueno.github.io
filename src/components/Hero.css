@@ -27,6 +27,8 @@
   .hero-copy[data-opening="ready"] .hero-details { animation: hero-details-in 240ms ease-out 160ms backwards; }
   .hero-copy[data-opening="ready"] .hero-details:focus-within { animation: none; }
 
+  [data-reveal="active"] .hero-headline-first { animation: heading-roll 850ms cubic-bezier(.2,.7,.2,1) backwards; }
+  [data-reveal="active"] .hero-headline-emphasis { animation: hero-lens 1s ease-out 320ms backwards; }
   .hero-headline-emphasis { position: relative; }
   body:not(:has(.opening[open])) [data-reveal="active"] .hero-headline-emphasis::after {
     --corner: linear-gradient(var(--title-accent), var(--title-accent));
@@ -46,10 +48,14 @@
       var(--corner) bottom right / 1px var(--corner-length);
     background-repeat: no-repeat;
     opacity: 0;
-    animation: hero-viewfinder calc(720ms * var(--heading-time-scale, 1)) ease-out calc(260ms * var(--heading-time-scale, 1));
+    animation: hero-viewfinder calc(720ms * var(--heading-time-scale, 1)) ease-out 580ms;
   }
 }
 
+@keyframes hero-lens {
+  from { opacity: 0; filter: blur(8px); transform: scale(1.035); }
+  to { opacity: 1; filter: blur(0); transform: none; }
+}
 @keyframes hero-details-in {
   from { opacity: 0; }
   to { opacity: 1; }
@@ -258,4 +264,9 @@
   }
   .cine__button:hover { background: var(--sand); }
   .cine__button:focus-visible { outline-color: var(--ink); }
+}
+
+@media (max-width: 380px) {
+  .hero-actions { gap: 8px; }
+  .hero-actions .button { padding-inline: 12px; gap: 6px; }
 }

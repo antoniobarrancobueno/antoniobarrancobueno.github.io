@@ -1,7 +1,7 @@
 import { useRef, type ReactNode } from 'react';
 import { useInView } from 'framer-motion';
 
-type HeadingEffect = 'focus' | 'wipe' | 'name' | 'rise' | 'settle' | 'enter-left' | 'enter-right' | 'fade';
+type HeadingEffect = 'focus' | 'wipe' | 'name' | 'rise' | 'roll';
 
 export function FocusHeading({ as: Heading, className, children, effect, enabled = true }: {
   as: 'h1' | 'h2' | 'h3'; className?: string; children: ReactNode; effect: HeadingEffect; enabled?: boolean;

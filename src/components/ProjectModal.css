@@ -65,6 +65,9 @@
   line-height: 1.35;
 }
 .project-hero h2 { font: 650 clamp(35px, 10.25vw, 40px)/.95 var(--serif); letter-spacing: -.025em; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-modal[open] .project-hero h2 { animation: heading-roll 580ms cubic-bezier(.2,.7,.2,1) backwards; }
+}
 .project-hero::before {
   content: '';
   position: absolute;

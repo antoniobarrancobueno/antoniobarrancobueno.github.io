@@ -143,7 +143,7 @@ export function Portfolio() {
                       <>Contenido para redes<span className="project-category-wide"> sociales</span></>
                     ) : selected.categories[0] || selected.sector}
                   </p>
-                  <h2 id={titleId}>{selected.title}</h2>
+                  <h2 key={selected.id} id={titleId}>{selected.title}</h2>
                   {selected.location && <p className="project-location">{selected.location}</p>}
                 </div>
                 {open && hasMedia && <ProjectMediaCarousel key={selected.id} project={selected} />}

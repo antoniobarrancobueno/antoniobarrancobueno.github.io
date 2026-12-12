@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
 import { AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
-import { Pause, Play, Volume2, VolumeX } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { identity, showreel } from '../content';
 import { asset } from '../media';
 import { FocusHeading } from './FocusHeading';
@@ -133,8 +133,8 @@ export function Hero({ skipOpening }: { skipOpening: boolean }) {
             <div className="hero-details">
               <p className="hero-description">{identity.tagline} {identity.introduction}</p>
               <div className="button-row hero-actions">
-                <a className="button button-dark" href="#proyectos">Ver proyectos</a>
-                <a className="button button-outline" href="#contacto">Hablemos</a>
+                <a className="button button-dark" href="#proyectos">Ver proyectos <ArrowDown size={16} aria-hidden="true" /></a>
+                <a className="button button-outline" href="#contacto">Hablemos <ArrowUpRight size={16} aria-hidden="true" /></a>
               </div>
             </div>
           </div>
