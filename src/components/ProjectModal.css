@@ -64,7 +64,7 @@
   font-size: 11px;
   line-height: 1.35;
 }
-.project-hero h2 { font: 650 clamp(35px, 10.25vw, 40px)/.95 var(--serif); letter-spacing: -.025em; }
+.project-hero h2 { font: 510 clamp(33px, 9.9vw, 40px)/1.05 var(--serif); letter-spacing: -.025em; }
 @media (prefers-reduced-motion: no-preference) {
   .project-modal[open] .project-hero h2 { animation: heading-roll 580ms cubic-bezier(.2,.7,.2,1) backwards; }
 }
@@ -82,7 +82,7 @@
 .project-location, .project-category-wide, .project-number { display: none; }
 
 .project-modal .detail-copy { padding: 16px 24px 32px; }
-.project-modal .detail-copy h3 { font: 650 2rem/1 var(--serif); margin: 16px 0; }
+.project-modal .detail-copy h3 { font: 510 2rem/1.05 var(--serif); margin: 16px 0; }
 .project-modal .detail-description { max-width: 65ch; margin: 0; font-size: 15px; line-height: 1.6; }
 .project-modal .client-logo { max-width: 140px; max-height: 75px; object-fit: contain; }
 .project-facts {
@@ -167,7 +167,7 @@
   justify-content: center; gap: 12px; color: var(--paper); background: #2b3123;
 }
 .piece-cover .project-art { position: static; transform: none; width: auto; height: 45%; }
-.piece-cover span { font: 560 1.65rem/1 var(--serif); }
+.piece-cover span { font: 480 1.65rem/1.08 var(--serif); }
 .piece-cover button, .piece-back {
   font-size: .78rem; font-weight: 720; border: 1px solid var(--project-edge); border-radius: 22px;
   padding: 10px 24px; background: var(--project-green); color: var(--paper);

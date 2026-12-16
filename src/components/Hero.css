@@ -14,15 +14,15 @@
 }
 .hero-video .hero-role { color: #76501a; font-size: clamp(.6rem,.8vw,.6875rem); letter-spacing: .18em; margin-bottom: 27px; }
 .hero-video h1 {
-  font: 560 clamp(3rem,7.7vw,7.1rem)/.86 var(--serif);
-  letter-spacing: -.057em;
+  font: 480 clamp(3rem,7.4vw,6.85rem)/.98 var(--serif);
+  letter-spacing: -.027em;
   margin-left: -.035em;
   color: #20251c;
   perspective: 900px;
 }
-.hero-video .title-source { max-width: 4.65em; }
+.hero-video .title-source { max-width: 4.86em; }
 .hero-headline-emphasis { color: #915f1e; }
-.hero-description { font-size: clamp(.94rem,1.22vw,1.0625rem); margin: 29px 0 26px; line-height: 1.55; max-width: min(37ch,90%); color: var(--muted); }
+.hero-description { text-wrap: balance; font-size: clamp(.94rem,1.22vw,1.0625rem); margin: 29px 0 26px; line-height: 1.55; max-width: min(37ch,90%); color: var(--muted); }
 .button-row.hero-actions { gap: clamp(14px,2vw,27px); }
 .hero-actions .button-dark {
   border-radius: 28px; padding: 6px 6px 6px 23px; gap: 24px;
@@ -64,7 +64,7 @@
   display: flex; align-items: center; gap: clamp(10px,1.5vw,20px); margin-top: clamp(12px,1.7vw,26px);
   font: 500 .75rem 'IBM Plex Mono', monospace; color: #4b503d;
 }
-.cine__bar strong { font: 750 .6875rem 'Manrope Variable', sans-serif; letter-spacing: .18em; text-transform: uppercase; }
+.cine__bar strong { font: 700 .6875rem var(--sans); letter-spacing: .18em; text-transform: uppercase; }
 .cine__bar input {
   flex: 1; min-width: 0; margin: 0; height: 40px; appearance: none; cursor: pointer;
   background: linear-gradient(#885918,#885918) left center no-repeat;
@@ -84,7 +84,7 @@
 @media (max-width: 800px) {
   .hero-grid { display: block; min-height: 0; padding-block: 38px 24px; }
   .hero-video .hero-role { font-size: .6rem; letter-spacing: .16em; margin-bottom: 17px; }
-  .hero-video h1 { font-size: clamp(3.2rem,18vw,5.6rem); line-height: .87; }
+  .hero-video h1 { font-size: clamp(3.2rem,17.2vw,5.5rem); }
   .hero-description { font-size: .94rem; margin: 17px 0 18px; max-width: 36ch; }
   .hero-actions .button-dark { min-height: 44px; padding: 4px 4px 4px 17px; gap: 12px; }
   .hero-actions .button { font-size: .75rem; }

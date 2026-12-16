@@ -42,8 +42,8 @@
 }
 .project-count { grid-column: 1/-1; margin-top: 12px; letter-spacing: .04em; font-weight: 650; text-transform: none; font-size: .82rem; }
 .project-caption h3 {
-  grid-column: 1/-1; max-width: 54%; font: 580 clamp(2rem,2.9vw,3rem)/.97 var(--serif);
-  letter-spacing: -.038em; text-wrap: balance; overflow-wrap: anywhere;
+  grid-column: 1/-1; max-width: 54%; font: 490 clamp(2rem,2.9vw,3rem)/1.04 var(--serif);
+  letter-spacing: -.023em; text-wrap: balance; overflow-wrap: anywhere;
 }
 .featured .project-caption h3 { font-size: clamp(2.6rem,4vw,4.3rem); }
 .vertical h3 { max-width: 100%; }
@@ -61,7 +61,7 @@
 }
 .collaborations h3 { color: var(--title-accent); font-size: .66rem; }
 .collaborations ul { display: flex; gap: 12px 40px; flex-wrap: wrap; list-style: none; padding: 0; margin: 0; }
-.collaborations li { font: 530 clamp(1.38rem,2vw,2rem)/1.15 var(--serif); color: #dedacc; }
+.collaborations li { font: 440 clamp(1.38rem,2vw,2rem)/1.15 var(--serif); color: #dedacc; }
 
 @media (prefers-reduced-motion: no-preference) {
   .project-art, .project-preview { transition: opacity 300ms; }
@@ -83,7 +83,7 @@
   .collaborations { align-items: start; flex-direction: column; gap: 16px; }
 }
 @media (max-width: 680px) {
-  .work .section-heading { font-size: clamp(2.25rem,10.8vw,3.4rem); }
+  .work .section-heading { font-size: clamp(2rem,9.3vw,3.4rem); }
   .project-card.featured { grid-column: 1/-1; min-height: clamp(185px,52vw,250px); }
   .project-card.featured h3 { font-size: clamp(2rem,9.3vw,3rem); }
   .project-card:not(.featured) { min-height: clamp(184px,50vw,250px); }
