@@ -67,7 +67,7 @@ npm run preview
 
 - La precarga del objetivo dura tres segundos y se muestra una vez por sesión de pestaña. Después, la entrada 3D de ABB se reproduce en la portada y da paso al showreel. Los enlaces directos a secciones omiten ambas animaciones. Con movimiento reducido también se omiten la reproducción automática y el resplandor dinámico.
 - Cada ficha reúne sus piezas y puede mostrar resultados y testimonios. Los clientes sin piezas se muestran automáticamente como colaboraciones.
-- El showreel se reproduce en bucle y arranca silenciado. El visitante puede activar o silenciar el audio con el botón de sonido bajo la pantalla. Los fragmentos de Servicios proceden del showreel y son independientes del reproductor principal.
+- El showreel se reproduce en bucle y arranca silenciado. El visitante puede activar o silenciar el audio con el botón de sonido bajo la pantalla. En escritorio, dos fotogramas estáticos del vídeo forman la tira de película a los lados del reproductor. En móvil se ocultan para dejar el ancho disponible al vídeo.
 
 ### Portadas y avances locales
 
@@ -81,6 +81,9 @@ En `public/videos/`, guarda el MP4 original en `showreel.mp4`. El reproductor de
 
 ```bash
 ffmpeg -ss 1 -i public/videos/showreel.mp4 -frames:v 1 -vf 'scale=-2:900' -c:v libwebp -quality 87 public/videos/showreel-poster.webp
+for segundo in 13 17; do
+  ffmpeg -ss "$segundo" -i public/videos/showreel.mp4 -frames:v 1 -vf scale=960:-2 -c:v libwebp -quality 88 "public/videos/fotograma-$segundo.webp"
+done
 ```
 
 Con la preferencia de movimiento reducido, la pantalla empieza detenida y se puede activar manualmente.

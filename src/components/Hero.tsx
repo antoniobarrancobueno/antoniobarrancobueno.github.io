@@ -7,7 +7,7 @@ import { FocusHeading } from './FocusHeading';
 import { Opening } from './Opening';
 import './Hero.css';
 
-const openingSessionKey = 'abb-opening-v6';
+const openingSessionKey = 'abb-opening-v7';
 
 function clock(seconds: number) {
   return [Math.floor(seconds / 60), Math.floor(seconds % 60)]
@@ -98,7 +98,11 @@ function Showreel({ skipOpening, ready }: { skipOpening: boolean; ready: boolean
   }
 
   return (
-    <div className="cine">
+    <div className="cine" data-intro={opening}>
+      <div className="cine__strip" aria-hidden="true">
+        <div className="cine__still" />
+        <div className="cine__still" />
+      </div>
       <div className="cine__screen" ref={screen} data-intro={opening}
         onPointerMove={tilt}
         onPointerLeave={({ currentTarget }) => {
@@ -175,20 +179,22 @@ export function Hero({ skipOpening }: { skipOpening: boolean }) {
       <AnimatePresence onExitComplete={() => setStage('ready')}>
         {!reduce && stage === 'loading' && <Opening onDismiss={dismiss} />}
       </AnimatePresence>
-      <div className="shell hero-grid">
+      <div className="shell hero-stage">
         <div className="hero-copy">
           <p className="label hero-role">{identity.role}</p>
           <FocusHeading as="h1" effect="focus" enabled={ready}>
             <span className="hero-headline-first">{identity.headline}</span>{' '}
             <em className="hero-headline-emphasis">{identity.headlineEmphasis}</em>
           </FocusHeading>
+        </div>
+        <Showreel skipOpening={skipOpening} ready={ready} />
+        <div className="hero-caption">
           <p className="hero-description">{identity.introduction}</p>
           <div className="button-row hero-actions">
             <a className="button button-dark" href="#proyectos">Ver proyectos <ArrowDown size={16} aria-hidden="true" /></a>
             <a className="button button-outline" href="#contacto">Hablemos <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
-        <Showreel skipOpening={skipOpening} ready={ready} />
       </div>
     </section>
   );

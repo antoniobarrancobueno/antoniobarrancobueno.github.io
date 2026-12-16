@@ -1,89 +1,83 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useLayoutEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { identity } from '../content';
 import './Opening.css';
 
-const countdownDuration = 1850;
-const exitDuration = 0.35;
-const openingDuration = 3000 - exitDuration * 1000;
-const ticks = Array.from({ length: 100 }, (_, index) => ({
-  angle: index * 3.6,
-  color: `hsl(${30 + index * 0.53} 86% 66%)`,
-}));
-const blades = Array.from({ length: 8 }, (_, index) => index * 45);
-const glassShape = '200,102 269,131 298,200 269,269 200,298 131,269 102,200 131,131';
+const duration = 3000;
+const exitDuration = 350;
+const focusDuration = 2200;
 
-function Lens({ progress }: { progress: number }) {
-  const aperture = 0.05 + progress * 0.0095;
-
+function Lens() {
   return (
-    <svg className="opening-lens" viewBox="0 0 400 400">
+    <svg className="opening-lens" viewBox="-200 -200 400 400" fill="none">
       <defs>
-        <linearGradient id="opening-metal" x2="1" y2="1" gradientUnits="objectBoundingBox">
-          <stop stopColor="#879076" />
-          <stop offset=".46" stopColor="#272e23" />
-          <stop offset=".8" stopColor="#616c57" />
-          <stop offset="1" stopColor="#171c14" />
+        <linearGradient id="rim" x2="1" y2="1">
+          <stop stopColor="#f3d9a0" />
+          <stop offset=".35" stopColor="#5e573e" />
+          <stop offset=".65" stopColor="#afa080" />
+          <stop offset="1" stopColor="#353325" />
         </linearGradient>
-        <linearGradient id="opening-glass" x2="1" y2="1" gradientUnits="objectBoundingBox">
-          <stop stopColor="#ffd99e" />
-          <stop offset=".47" stopColor="#e67f5d" />
-          <stop offset="1" stopColor="#53635c" />
+        <radialGradient id="optic" cx=".28" cy=".2" r=".9">
+          <stop stopColor="#4a5142" />
+          <stop offset=".28" stopColor="#242e21" />
+          <stop offset=".75" stopColor="#10130f" />
+          <stop offset="1" stopColor="#353928" />
+        </radialGradient>
+        <linearGradient id="blade" x2="1" y2=".5">
+          <stop stopColor="#171c14" />
+          <stop offset="1" stopColor="#444936" />
         </linearGradient>
-        <clipPath id="opening-iris"><circle cx="200" cy="200" r="115" /></clipPath>
-        <clipPath id="opening-octagon"><polygon points={glassShape} /></clipPath>
+        <clipPath id="iris"><circle r="111" /></clipPath>
+        <path id="name-arc" d="M-132 0a132 132 0 0 1 264 0" />
+        <path id="role-arc" d="M-140 0a140 140 0 0 0 280 0" />
       </defs>
-      {ticks.map(({ angle, color }, index) => (
-        <line key={angle} x1="200" x2="200" y1="8" y2="27"
-          transform={`rotate(${angle} 200 200)`} stroke={index < progress ? color : '#303729'} strokeWidth="2.8" />
-      ))}
-      <circle cx="200" cy="200" r="151" fill="#141911" stroke="url(#opening-metal)" strokeWidth="12" />
-      <circle cx="200" cy="200" r="139" fill="none" stroke="#828977" strokeWidth="8" strokeDasharray="1.5 10.63" opacity=".66" />
-      <circle cx="200" cy="200" r="116" fill="#1c251a" />
-      <g clipPath="url(#opening-iris)">
-        <g transform={`rotate(${progress * 0.46 - 34} 200 200)`}>
-          {blades.map((angle, index) => (
-            <path key={angle} d="M200 84 A116 116 0 0 1 282 118 L200 200 Z"
-              transform={`rotate(${angle} 200 200)`} fill={index % 2 ? '#20291c' : '#1a2217'}
-              stroke="#54604e" strokeWidth="1.15" />
+      <circle r="183" stroke="#dacaa6" opacity=".22" />
+      <circle r="183" pathLength="100" stroke="#efbc72" strokeWidth="1.5" strokeDasharray="100" transform="rotate(-90)" className="opening-arc" />
+      <circle r="161" fill="#171a13" stroke="url(#rim)" />
+      <circle r="156" stroke="#070906" strokeWidth="6" />
+      <g className="opening-scale" stroke="#cec4a6">
+        {Array.from({ length: 120 }, (_, i) => (
+          <path key={i} d={i % 5 ? 'M0 -175v4' : 'M0 -175v10'} opacity={i % 5 ? .45 : .95} transform={`rotate(${i * 3})`} />
+        ))}
+      </g>
+      <path d="M-4 -194H4L0 -187Z" fill="#efbc72" />
+      <g className="opening-engraving">
+        <text><textPath href="#name-arc" startOffset="50%">{identity.name}</textPath></text>
+        <text><textPath href="#role-arc" startOffset="50%">{identity.role}</textPath></text>
+        <circle cx="-135" r="2" /><circle cx="135" r="2" />
+      </g>
+      <circle r="119" stroke="#625e46" />
+      <circle r="115" stroke="url(#rim)" strokeWidth="2" />
+      <circle r="111" fill="url(#optic)" />
+      <g clipPath="url(#iris)">
+        <g className="opening-blades" stroke="#b4ae8c" strokeOpacity=".36" strokeWidth=".65" fill="url(#blade)">
+          {Array.from({ length: 9 }, (_, i) => (
+            <path key={i} transform={`rotate(${40*i})`} d="M-29 -77 Q57 -94 137 8 L155 -137 L-142 -147 Q-66 -123 -29 -77Z" />
           ))}
         </g>
-        <g transform={`translate(200 200) scale(${aperture}) translate(-200 -200)`} clipPath="url(#opening-octagon)">
-          <polygon points={glassShape} fill="url(#opening-glass)" />
-          <g fill="#ffe2b7" opacity=".39">
-            <circle cx="173" cy="145" r="18" /><circle cx="246" cy="165" r="13" />
-            <circle cx="174" cy="215" r="19" /><circle cx="205" cy="188" r="8" />
-            <circle cx="239" cy="247" r="13" /><circle cx="180" cy="247" r="8" />
-          </g>
-          <polygon className="opening-iris-flash" points={glassShape} fill="var(--paper)" />
-        </g>
-        <ellipse cx="153" cy="148" rx="53" ry="19" transform="rotate(-35 153 148)" fill="#d2dec2" opacity=".12" />
+        <ellipse cx="-28" cy="-66" rx="60" ry="17" transform="rotate(-21)" fill="#f3ecd0" opacity=".06" />
+        <circle cx="51" cy="48" r="11" fill="#ffb965" opacity=".12" />
       </g>
-      <circle cx="200" cy="200" r="117" fill="none" stroke="#d8ae6d" strokeWidth="1.9" />
     </svg>
   );
 }
 
 export function Opening({ onDismiss }: { onDismiss: () => void }) {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [progress, setProgress] = useState(0);
+  const readout = useRef<HTMLSpanElement>(null);
 
   useLayoutEffect(() => {
     const element = dialog.current;
     if (!element) return;
     element.showModal();
-
     const start = performance.now();
     let frame = window.requestAnimationFrame(update);
-
     function update(now: number) {
-      const elapsed = Math.min(1, (now - start) / countdownDuration);
-      const eased = elapsed * elapsed * (3 - 2 * elapsed);
-      setProgress(elapsed === 1 ? 100 : Math.min(99, Math.round(eased * 100)));
+      const elapsed = Math.max(0, Math.min(1, (now - start) / focusDuration));
+      if (readout.current) readout.current.textContent = Math.round(elapsed * 100) + '%';
       if (elapsed < 1) frame = window.requestAnimationFrame(update);
     }
-
-    const timer = window.setTimeout(onDismiss, openingDuration);
+    const timer = window.setTimeout(onDismiss, duration - exitDuration);
     return () => {
       window.cancelAnimationFrame(frame);
       window.clearTimeout(timer);
@@ -93,23 +87,14 @@ export function Opening({ onDismiss }: { onDismiss: () => void }) {
 
   return (
     <motion.dialog
-      ref={dialog}
-      className="opening"
-      data-reveal={progress === 100}
-      aria-label="Presentación audiovisual"
-      onCancel={(event) => {
-        event.preventDefault();
-        onDismiss();
-      }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: exitDuration }}
+      ref={dialog} className="opening" aria-label="Presentación audiovisual"
+      onCancel={event => { event.preventDefault(); onDismiss(); }}
+      exit={{ opacity: 0 }} transition={{ duration: exitDuration / 1000 }}
     >
       <div className="opening-stage" aria-hidden="true">
-        <Lens progress={progress} />
-        <p className="opening-readout"><strong>{progress}%</strong><span>Cargando…</span></p>
-      </div>
-      <div className="opening-brand" aria-hidden="true">
-        <span>{identity.initials}<i>.</i></span>
+        <Lens />
+        <div className="opening-brand">{identity.initials}<i>.</i></div>
+        <span className="opening-readout" ref={readout}>0%</span>
       </div>
     </motion.dialog>
   );

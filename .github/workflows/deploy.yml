@@ -84,10 +84,10 @@ jobs:
             esac
           }
           check_asset videos/showreel.mp4 video/mp4
-          for clip in abb-entrada guion edicion redes; do
-            check_asset "videos/$clip.mp4" video/mp4
-            check_asset "videos/$clip.webp" image/webp
-          done
+          check_asset videos/abb-entrada.mp4 video/mp4
+          check_asset videos/abb-entrada.webp image/webp
+          check_asset videos/fotograma-13.webp image/webp
+          check_asset videos/fotograma-17.webp image/webp
           check_asset videos/showreel-poster.webp image/webp
           check_asset media/identity/abb.svg image/svg+xml
           check_asset media/projects/reel.svg image/svg+xml
