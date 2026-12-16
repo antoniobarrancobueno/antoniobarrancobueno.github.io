@@ -1,27 +1,26 @@
 import { useId, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import { ArrowLeft, ArrowRight, ArrowUpRight, CakeSlice, Coffee, CookingPot, Martini, SmilePlus, Trophy, Utensils, type LucideIcon } from 'lucide-react';
-import { projects, type Project } from '../content';
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { projects as clients, type Project } from '../content';
 import { secureUrl } from '../links';
 import { asset } from '../media';
+import { pieceCount, projectMedia } from '../projectMedia';
+import { ProjectArt } from './ProjectArt';
+import { InstagramPreview } from './SocialPost';
 import { FocusHeading } from './FocusHeading';
 import { Modal } from './Modal';
 import { ProjectMediaCarousel } from './ProjectMediaCarousel';
 import './Portfolio.css';
 import './ProjectModal.css';
 
-const projectActivities: Partial<Record<string, { label: string; icon: LucideIcon }>> = {
-  'teja-roja': { label: 'Restaurante', icon: CookingPot },
-  'real-jaen': { label: 'Club de fútbol', icon: Trophy },
-  'capilla-21': { label: 'Gastroclub', icon: Martini },
-  tamesis: { label: 'Cocina de autor', icon: Utensils },
-  'la-cafetera': { label: 'Café y desayunos', icon: Coffee },
-  julietta: { label: 'Café y repostería', icon: CakeSlice },
-  'clinica-dental-gonzalez-orta': { label: 'Clínica dental', icon: SmilePlus },
+const projects = clients.filter(project => pieceCount(project) > 0);
+const collaborations = clients.filter(project => !pieceCount(project));
+const activities: Record<string, string> = {
+  'bar-recreo': 'Restaurante', 'limone-e-sale': 'Pizzería', 'teja-roja': 'Restaurante',
+  'real-jaen': 'Club de fútbol', 'capilla-21': 'Gastroclub', tamesis: 'Cocina de autor', julietta: 'Café y repostería',
 };
 
 export function Portfolio() {
-  const [preview, setPreview] = useState<string>();
   const [hoveredProject, setHoveredProject] = useState<string>();
   const [focusedProject, setFocusedProject] = useState<string>();
   const [selected, setSelected] = useState<Project>();
@@ -32,12 +31,8 @@ export function Portfolio() {
   const reduce = useReducedMotion();
   const highlightedProject = open ? undefined : hoveredProject ?? focusedProject;
   const index = projects.findIndex((project) => project.id === selected?.id);
-  const coverCount = projects.filter((project) => project.cover).length;
-  const gridLayout = coverCount >= 4 ? 'mosaic' : coverCount === 1 ? 'single' : 'pairs';
   const clientUrl = selected?.clientUrl && secureUrl(selected.clientUrl);
   const nextProject = projects[index + 1];
-  const hasMedia = Boolean(selected && (selected.video || selected.clips?.length || selected.photos?.length || selected.publications?.length));
-
   function changeProject(project: Project) {
     setSelected(project);
     scroll.current?.scrollTo({ top: 0, behavior: 'instant' });
@@ -49,15 +44,15 @@ export function Portfolio() {
       <section className="work" id="proyectos">
         <div className="section shell">
           <FocusHeading as="h2" effect="wipe" className="section-heading">Proyectos <em>seleccionados.</em></FocusHeading>
-          <div className={`project-grid ${gridLayout}`} onPointerLeave={() => setHoveredProject(undefined)}>
+          <div className="project-grid" onPointerLeave={() => setHoveredProject(undefined)}>
             {projects.map((project, position) => {
-              const previewSource = project.video ?? project.clips?.[0]?.file;
-              const videoCount = (project.video ? 1 : 0) + (project.clips?.length ?? 0);
-              const layout = project.featured ? 'featured' : position === 0 && project.format === 'vertical' ? 'lead-vertical' : '';
-              const activity = projectActivities[project.id];
-              const ActivityIcon = activity?.icon;
+              const { cover, preview } = projectMedia(project);
+              const count = pieceCount(project);
+              const active = !reduce && !open && hoveredProject === project.id;
+              const reel = project.publications?.find(post => post.url.includes('/reel/'));
               return (
-                <article key={project.id} className={`project-card ${project.format} ${layout} ${project.cover ? '' : 'typographic'}`}>
+                <article key={project.id} data-project={project.id}
+                  className={`project-card ${position < 2 ? 'featured' : ''} ${project.format}`}>
                   <AnimatePresence>
                     {highlightedProject === project.id && (
                       <motion.span
@@ -81,9 +76,8 @@ export function Portfolio() {
                     onPointerEnter={(event) => {
                       if (event.pointerType !== 'mouse') return;
                       setHoveredProject(project.id);
-                      if (!reduce && previewSource) setPreview(project.id);
                     }}
-                    onPointerLeave={() => setPreview(undefined)}
+                    onPointerLeave={() => setHoveredProject(undefined)}
                     onFocus={(event) => {
                       if (!event.currentTarget.matches(':focus-visible')) return;
                       setHoveredProject(undefined);
@@ -92,47 +86,39 @@ export function Portfolio() {
                     onBlur={() => setFocusedProject(undefined)}
                     onClick={(event) => {
                       opener.current = event.currentTarget;
-                      setPreview(undefined);
                       setHoveredProject(undefined);
                       changeProject(project);
                       setOpen(true);
                     }}
                   >
-                    {project.cover && <div className="project-poster">
-                      <img src={asset(project.cover)} alt={project.alt ?? ''} loading="lazy" decoding="async" />
-                      {preview === project.id && previewSource && (
-                        <video
-                          className="project-preview"
-                          src={asset(previewSource)}
-                          aria-hidden="true"
-                          muted autoPlay loop playsInline
-                          onPlaying={(event) => event.currentTarget.classList.add('is-playing')}
-                        />
-                      )}
-                      {project.demo && <span className="project-tag">Ejemplo</span>}
-                      {videoCount > 1 && <span className="project-count">{videoCount} vídeos</span>}
-                    </div>}
+                    {cover ? <img className="project-cover" src={cover} alt={project.alt ?? ''} loading="lazy" />
+                      : <ProjectArt id={project.id} />}
+                    {active && preview && (
+                      <video className="project-preview" src={preview} aria-hidden="true" muted autoPlay loop playsInline
+                        onPlaying={event => event.currentTarget.classList.add('is-playing')} />
+                    )}
                     <div className="project-caption">
-                      {!project.cover && ActivityIcon && (
-                        <span className="project-activity" aria-hidden="true"><ActivityIcon strokeWidth={1.15} /></span>
-                      )}
-                      <div>
-                        <p>{activity?.label || project.sector || project.categories[0]}</p>
-                        <h3 className={project.coverIncludesTitle ? 'sr-only' : undefined}>{project.title}</h3>
-                        {project.coverIncludesTitle && <span className="project-caption-action">Ver proyecto</span>}
-                      </div>
-                      <ArrowUpRight size={19} aria-hidden="true" />
+                      <span className="project-category">{activities[project.id] ?? project.sector}</span>
+                      <ArrowUpRight size={20} aria-hidden="true" />
+                      <h3>{project.title}</h3>
+                      <span className="project-count">{count} {count === 1 ? 'pieza' : 'piezas'}</span>
                     </div>
                   </button>
+                  {active && !preview && reel && <InstagramPreview post={reel} />}
                 </article>
               );
             })}
           </div>
-          {projects.length === 0 && <p>Aún no hay proyectos publicados.</p>}
+          {collaborations.length > 0 && (
+            <div className="collaborations">
+              <h3 className="label">Otras colaboraciones</h3>
+              <ul>{collaborations.map(project => <li key={project.id}>{project.title}</li>)}</ul>
+            </div>
+          )}
         </div>
       </section>
 
-      <Modal open={open} onClose={() => setOpen(false)} title={selected?.title || 'Proyecto'} titleId={titleId} returnFocus={opener} className={`project-modal${hasMedia ? '' : ' project-modal--summary'}`}>
+      <Modal open={open} onClose={() => setOpen(false)} title={selected?.title || 'Proyecto'} titleId={titleId} returnFocus={opener} className="project-modal">
         {selected && (
           <>
             <div className="project-modal-scroll" ref={scroll}>
@@ -146,7 +132,7 @@ export function Portfolio() {
                   <h2 key={selected.id} id={titleId}>{selected.title}</h2>
                   {selected.location && <p className="project-location">{selected.location}</p>}
                 </div>
-                {open && hasMedia && <ProjectMediaCarousel key={selected.id} project={selected} />}
+                {open && <ProjectMediaCarousel key={selected.id} project={selected} />}
                 <div className="detail-copy">
                   {selected.demo && <span className="tag">Proyecto de demostración</span>}
                   {selected.description && <p className="detail-description">{selected.description}</p>}

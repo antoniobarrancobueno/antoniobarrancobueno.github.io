@@ -3,15 +3,14 @@ export const identity = {
   name: 'Antonio David Barranco Bueno',
   givenNames: 'Antonio David',
   familyNames: 'Barranco Bueno',
-  role: 'Filmmaker & Creative Content Producer',
+  role: 'Dirección y producción audiovisual',
   headline: 'Tu negocio tiene',
   headlineEmphasis: 'una historia.',
-  tagline: 'Hagamos que la gente la vea.',
   introduction: 'Vídeo y contenido para marcas, de la primera idea a la publicación.',
   bio: [
-    'Trabajo con negocios y marcas para transformar sus ideas en historias que se entiendan y se recuerden. Desarrollo el concepto, escribo el guion y acompaño cada pieza hasta el rodaje, la edición y la publicación.',
-    'Me interesa lo que hace reconocible a cada negocio. Escuchar antes de grabar me ayuda a encontrar los detalles que mejor cuentan quién está detrás de una marca.',
-    'Me desplazo para rodajes según las necesidades del proyecto.',
+    'Antes de grabar, me gusta escuchar.',
+    'En una pizzería me interesa el gesto de quien estira la masa. En un campo de fútbol, lo que pasa justo antes del pitido. Busco esos detalles para contar quién hay detrás de cada proyecto.',
+    'Escribo el guion, grabo y edito. Me desplazo para los rodajes.',
   ],
 };
 
@@ -47,6 +46,7 @@ export const categories = ['Producción audiovisual', 'Contenido para redes soci
 export type Category = typeof categories[number];
 
 export type Publication = {
+  thumbnail?: string;
   platform: 'instagram' | 'tiktok' | 'youtube' | 'vimeo' | 'local';
   url: string;
   officialEmbedUrl?: string;
@@ -181,7 +181,7 @@ export const projects: Project[] = [
     id: 'bar-recreo', title: 'Bar Recreo Córdoba', sector: 'Hostelería', location: 'Córdoba',
     client: 'Bar Recreo', clientUrl: recreoInstagram,
     categories: ['Contenido para redes sociales', 'Gastronomía', 'Reels y TikTok'],
-    cover: 'media/projects/bar-recreo.svg', coverIncludesTitle: true, alt: '', format: 'horizontal',
+    alt: '', format: 'horizontal',
     description: 'Contenido realizado por Antonio para las redes sociales del restaurante Bar Recreo Córdoba, publicado en Instagram, Facebook y TikTok.',
     publications: instagramPublications(recreoInstagram, '@bar_recreo_cordoba', recreoPaths),
   },
@@ -189,9 +189,16 @@ export const projects: Project[] = [
     id: 'limone-e-sale', title: 'Limone e Sale', sector: 'Hostelería',
     client: 'Limone e Sale', clientUrl: limoneInstagram,
     categories: ['Contenido para redes sociales', 'Reels y TikTok'],
-    cover: 'media/projects/limone-e-sale.svg', coverIncludesTitle: true, alt: '', format: 'horizontal',
+    alt: '', format: 'horizontal',
     description: 'Publicaciones y vídeos realizados por Antonio para la pizzería Limone e Sale y difundidos en Instagram, Facebook y TikTok.',
     publications: instagramPublications(limoneInstagram, '@limoneesaleesp', limonePaths),
+  },
+  {
+    id: 'real-jaen', title: 'Real Jaén', sector: 'Deporte', location: 'Jaén',
+    client: 'Real Jaén C.F.', clientUrl: 'https://www.instagram.com/realjaencf/',
+    categories: ['Contenido para redes sociales'], format: 'vertical',
+    description: 'Club de fútbol de la ciudad de Jaén.',
+    publications: instagramPublications('https://www.instagram.com/mihuelladigital.es/', '@mihuelladigital.es', ['reel/DgpQhdAgahi/']),
   },
   {
     id: 'teja-roja', title: 'Teja Roja', sector: 'Hostelería', location: 'Jaén',
@@ -199,13 +206,6 @@ export const projects: Project[] = [
     categories: ['Contenido para redes sociales'], format: 'horizontal',
     description: 'Restaurante del Bulevar de Jaén, en el Paseo de España.',
     publications: instagramPublications(tejaRojaInstagram, '@tejaroja.jaen', tejaRojaPaths),
-  },
-  {
-    id: 'real-jaen', title: 'Real Jaén', sector: 'Deporte', location: 'Jaén',
-    client: 'Real Jaén C.F.', clientUrl: 'https://www.instagram.com/realjaencf/',
-    categories: ['Contenido para redes sociales'], format: 'horizontal',
-    description: 'Club de fútbol de la ciudad de Jaén.',
-    publications: instagramPublications('https://www.instagram.com/mihuelladigital.es/', '@mihuelladigital.es', ['reel/DgpQhdAgahi/']),
   },
   {
     id: 'capilla-21', title: 'Capilla 21', sector: 'Hostelería', location: 'Jaén',

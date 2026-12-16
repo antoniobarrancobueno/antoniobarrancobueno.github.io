@@ -1,20 +1,44 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { Publication } from '../content';
 import { embedUrl } from '../links';
 import { asset } from '../media';
+import { publicationMedia } from '../projectMedia';
+import { ProjectArt } from './ProjectArt';
 import { Video } from './Video';
 
 const platformNames = { instagram: 'Instagram', tiktok: 'TikTok', youtube: 'YouTube', vimeo: 'Vimeo', local: 'Vídeo local' };
 const instagramWidth = 400;
 const instagramHeight = 700;
 
-function InstagramEmbed({ src, title, onError }: { src: string; title: string; onError: () => void }) {
+// A blocked cross-origin frame can fire "load" just like a working frame.
+// Wait for a message from this specific Instagram player before covering the local artwork.
+function InstagramFrame({ src, title, preview = false, art, label }: {
+  src: string; title: string; preview?: boolean; art?: string; label?: string;
+}) {
   const frame = useRef<HTMLDivElement>(null);
-  const [scale, setScale] = useState(0.35);
+  const player = useRef<HTMLIFrameElement>(null);
+  const [scale, setScale] = useState(.35);
   const [loaded, setLoaded] = useState(false);
+  const [manual, setManual] = useState(false);
+  const visible = loaded || manual;
+
+  useLayoutEffect(() => {
+    function receive(event: MessageEvent) {
+      if (event.origin === 'https://www.instagram.com' && event.source === player.current?.contentWindow) setLoaded(true);
+    }
+    window.addEventListener('message', receive);
+    return () => window.removeEventListener('message', receive);
+  }, []);
 
   useLayoutEffect(() => {
     const wrapper = frame.current;
+    if (preview && wrapper) {
+      const resize = () => setScale(wrapper.clientWidth / instagramWidth);
+      const observer = new ResizeObserver(resize);
+      observer.observe(wrapper);
+      resize();
+      return () => observer.disconnect();
+    }
     const layout = wrapper?.closest<HTMLElement>('.project-media-layout');
     const gallery = wrapper?.closest<HTMLElement>('.project-media');
     const scroll = wrapper?.closest<HTMLElement>('.project-modal-scroll');
@@ -39,30 +63,41 @@ function InstagramEmbed({ src, title, onError }: { src: string; title: string; o
     for (const element of [wrapper, layout, scroll, hero]) observer.observe(element);
     measure();
     return () => observer.disconnect();
-  }, []);
+  }, [preview]);
 
   return (
-    <div className="project-instagram" ref={frame} style={{ height: instagramHeight * scale }} aria-busy={!loaded}>
-      {!loaded && <span className="project-embed-loading">Cargando…</span>}
-      <iframe
-        src={src}
-        title={title}
-        width={instagramWidth}
-        height={instagramHeight}
-        style={{ transform: `translateX(-50%) scale(${scale})` }}
-        loading="lazy"
-        scrolling="no"
-        allow="fullscreen; encrypted-media; picture-in-picture"
-        allowFullScreen
-        referrerPolicy="strict-origin-when-cross-origin"
-        onLoad={() => setLoaded(true)}
-        onError={onError}
-      />
+    <div ref={frame} className={preview ? 'project-sample' : 'project-instagram'}
+      style={preview ? undefined : { height: instagramHeight * scale }}
+      data-visible={visible} aria-hidden={preview || undefined}>
+      {!preview && !visible && (
+        <div className="piece-cover">
+          {art && <ProjectArt id={art} />}
+          <span>{label}</span>
+          <button type="button" onClick={() => setManual(true)}>Ver aquí</button>
+        </div>
+      )}
+      <iframe ref={player} src={src} title={title} width={instagramWidth} height={instagramHeight}
+        style={{ transform: `${preview ? '' : 'translateX(-50%) '}scale(${scale})` }}
+        tabIndex={preview || !visible ? -1 : 0} aria-hidden={!visible || preview}
+        scrolling="no" allow="fullscreen; encrypted-media; picture-in-picture"
+        referrerPolicy="strict-origin-when-cross-origin" />
+      {manual && !loaded && <button className="piece-back" type="button" onClick={() => setManual(false)}>Volver a portada</button>}
     </div>
   );
 }
 
-export function SocialPost({ publication }: { publication: Publication }) {
+export function InstagramPreview({ post }: { post: Publication }) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const delay = window.setTimeout(() => setReady(true), 450);
+    return () => window.clearTimeout(delay);
+  }, []);
+  const src = embedUrl(post);
+  return ready && src ? <InstagramFrame src={src} title="Vista previa del reel" preview /> : null;
+}
+
+export function SocialPost({ publication, projectId }: { publication: Publication; projectId: string }) {
+  const { thumbnail, video } = publicationMedia(publication);
   const [failed, setFailed] = useState(false);
   const platform = platformNames[publication.platform];
   const local = publication.platform === 'local';
@@ -79,10 +114,12 @@ export function SocialPost({ publication }: { publication: Publication }) {
         {publication.date && <p className="label">{publication.date}</p>}
         {publication.description && <p>{publication.description}</p>}
       </header>
-      {local && !publication.unavailable ? <Video source={publication.url} poster={publication.cover} title={title} vertical={Boolean(vertical)} /> : (
+      {video ? <video className="local-reel" controls playsInline preload="metadata" poster={thumbnail} src={video} aria-label={embedTitle} />
+        : thumbnail ? <img src={thumbnail} alt={embedTitle} />
+        : local && !publication.unavailable ? <Video source={publication.url} poster={publication.cover} title={title} vertical={Boolean(vertical)} /> : (
         <>
           {embed && !failed ? (
-            instagram ? <InstagramEmbed src={embed} title={embedTitle} onError={() => setFailed(true)} /> : (
+            instagram ? <InstagramFrame src={embed} title={embedTitle} art={projectId} label={title} /> : (
               <iframe
                 className={vertical ? 'embed embed-vertical' : 'embed'}
                 src={embed}

@@ -25,8 +25,8 @@ function projectPieces(project: Project): Piece[] {
   return pieces;
 }
 
-function MediaPiece({ piece }: { piece: Piece }) {
-  if (piece.kind === 'publication') return <SocialPost publication={piece.publication} />;
+function MediaPiece({ piece, projectId }: { piece: Piece; projectId: string }) {
+  if (piece.kind === 'publication') return <SocialPost projectId={projectId} publication={piece.publication} />;
   if (piece.kind === 'photo') return <img className="project-media-photo" src={asset(piece.src)} alt={piece.alt} />;
   const { file, title, poster, format } = piece.clip;
   return (
@@ -118,7 +118,7 @@ export function ProjectMediaCarousel({ project }: { project: Project }) {
               inert={pieceIndex !== index}
               aria-hidden={pieceIndex !== index || undefined}
             >
-              <MediaPiece piece={pieces[pieceIndex]} />
+              <MediaPiece projectId={project.id} piece={pieces[pieceIndex]} />
             </div>
           ))}
         </div>
@@ -136,7 +136,7 @@ export function ProjectMediaCarousel({ project }: { project: Project }) {
             </button>
           </>
         )}
-        {original && <a className="text-link project-media-original" href={original} target="_blank" rel="noreferrer">Abrir publicación original <ArrowUpRight size={15} aria-hidden="true" /></a>}
+        {original && <a className="text-link project-media-original" href={original} target="_blank" rel="noreferrer">{publication?.platform === 'instagram' ? 'Ver en Instagram' : 'Abrir publicación original'} <ArrowUpRight size={15} aria-hidden="true" /></a>}
       </div>
     </section>
   );

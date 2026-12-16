@@ -11,7 +11,18 @@ export function Modal({ open, onClose, title, titleId, returnFocus, className = 
     const element = dialog.current;
     if (!element || !open) return;
     const trigger = returnFocus?.current ?? document.activeElement;
+    const origin = returnFocus?.current?.getBoundingClientRect();
     element.showModal();
+    if (origin && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      const bounds = element.getBoundingClientRect();
+      const dx = origin.left + origin.width / 2 - (bounds.left + bounds.width / 2);
+      const dy = origin.top + origin.height / 2 - (bounds.top + bounds.height / 2);
+      const from = Math.min(1, origin.width / bounds.width, origin.height / bounds.height);
+      element.animate([
+        { translate: `${dx}px ${dy}px`, scale: from },
+        { translate: '0px 0px', scale: 1 },
+      ], { duration: 460, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    }
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {

@@ -65,9 +65,15 @@ npm run preview
 
 ## Estructura del portfolio
 
-- Una presentación inicial de tres segundos precede a la portada en la primera visita de la sesión cuando están permitidas las animaciones. Le siguen los proyectos publicados, «Sobre mí» con el CV, las tres tarjetas de servicios y el contacto.
-- Cada ficha reúne sus piezas y puede mostrar resultados y testimonios. Si la portada ya incluye el nombre del cliente, `coverIncludesTitle: true` evita repetirlo debajo de la imagen.
-- El showreel se reproduce en bucle y arranca silenciado. El visitante puede activar o silenciar el audio con el botón de sonido dentro de la pantalla.
+- Una entrada de tres segundos presenta el monograma ABB en el espacio del reproductor. La navegación está disponible desde el inicio. Con movimiento reducido se omiten la entrada y la reproducción automática.
+- Cada ficha reúne sus piezas y puede mostrar resultados y testimonios. Los clientes sin piezas se muestran automáticamente como colaboraciones.
+- El showreel se reproduce en bucle y arranca silenciado. El visitante puede activar o silenciar el audio con el botón de sonido bajo la pantalla. Los fragmentos de Servicios proceden del showreel y son independientes del reproductor principal.
+
+### Portadas y avances locales
+
+Guarda fotogramas y clips originales en `src/pieces/` con el código de Instagram como nombre. Para el reel `DgsXZwPIS7G`, por ejemplo, se admiten `DgsXZwPIS7G.webp` o `DgsXZwPIS7G.jpg` y `DgsXZwPIS7G.mp4`. Vite los incorpora al compilar. También puedes definir `thumbnail` en la publicación con una ruta dentro de `public/`. La primera imagen y el primer clip disponibles se usan en la tarjeta. El enlace original se conserva.
+
+Sin archivos propios se muestran ilustraciones locales y se intenta cargar el reproductor oficial de Instagram. La vista previa al pasar el ratón solo se abre cuando el proveedor responde. El carrusel conserva el acceso directo al original incluso si el reproductor está bloqueado.
 
 ### Sustituir el showreel
 

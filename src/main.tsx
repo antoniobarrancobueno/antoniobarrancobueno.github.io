@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { motion, MotionConfig, useReducedMotion } from 'framer-motion';
-import { Download, FileText, Menu, X } from 'lucide-react';
+import { motion, MotionConfig, useReducedMotion, useScroll, useTransform } from 'framer-motion';
+import { Aperture, Download, FileText, Menu, X } from 'lucide-react';
 import '@fontsource-variable/manrope/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght.css';
 import '@fontsource-variable/cormorant-garamond/wght-italic.css';
@@ -17,17 +17,29 @@ import { Services } from './components/Services';
 import './style.css';
 
 function Logo() {
-  return <a className="logo" href="#inicio" aria-label={`${identity.initials}. ${identity.name}, inicio`}><span>{identity.initials}<i>.</i></span><small>{identity.givenNames}<br />{identity.familyNames}</small></a>;
+  return <a className="logo" href="#inicio" aria-label={`${identity.initials}. ${identity.name}, inicio`}><span>{identity.initials}<Aperture className="logo-iris" aria-hidden="true" size={11} /></span><small>{identity.givenNames}<br />{identity.familyNames}</small></a>;
 }
 
 function Header() {
+  const [hidden, setHidden] = useState(false);
   const [menu, setMenu] = useState(false);
   const button = useRef<HTMLButtonElement>(null);
   const [current, setCurrent] = useState<string>();
 
   useEffect(() => {
     const sections = navigation.map(([, id]) => document.getElementById(id)).reverse();
+    let lastY = window.scrollY;
+    const header = button.current?.closest('header');
     const update = () => {
+      const y = Math.max(0, window.scrollY);
+      const atAnchor = sections.some(section => section && Math.abs(section.getBoundingClientRect().top - (header?.offsetHeight ?? 0)) < 2);
+      if (atAnchor) {
+        setHidden(false);
+        lastY = y;
+      } else if (Math.abs(y - lastY) > 10 || y === 0) {
+        setHidden(y > 115 && y > lastY);
+        lastY = y;
+      }
       const atBottom = window.scrollY > 0 && window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
       setCurrent(atBottom ? sections[0]?.id : sections.find((section) => section && section.getBoundingClientRect().top < 140)?.id);
     };
@@ -40,7 +52,7 @@ function Header() {
     };
   }, []);
   return (
-    <header className="site-header" onKeyDown={(event) => {
+    <header className="site-header" data-hidden={hidden && !menu} onFocus={() => setHidden(false)} onKeyDown={(event) => {
       if (event.key === 'Escape' && menu) { setMenu(false); button.current?.focus(); }
     }}>
       <div className="shell header-layout">
@@ -60,14 +72,12 @@ function Curriculum() {
 
   return (
     <section className="curriculum" id="curriculum" aria-labelledby="curriculum-title">
-      <div>
-        <h3 id="curriculum-title">Currículum</h3>
-        {document.demo && <p>Documento provisional. Los datos definitivos se incorporarán más adelante.</p>}
-      </div>
+      <h3 id="curriculum-title" className="sr-only">Currículum</h3>
       <div className="button-row">
         <button type="button" className="button button-dark" onClick={() => setOpen(true)}><FileText size={17} aria-hidden="true" /> Ver CV</button>
         <a className="button button-outline" href={asset(document.file)} download><Download size={17} aria-hidden="true" /> Descargar CV</a>
       </div>
+      {document.demo && <p>Documento provisional</p>}
       <DocumentViewer document={document} open={open} onClose={() => setOpen(false)} />
     </section>
   );
@@ -75,32 +85,27 @@ function Curriculum() {
 
 function About() {
   const reduce = useReducedMotion();
+  const figure = useRef<HTMLElement>(null);
+  const { scrollYProgress } = useScroll({ target: figure, offset: ['start end', 'end start'] });
+  const y = useTransform(scrollYProgress, [0, 1], ['-3%', '3%']);
   return (
     <section className="section shell" id="sobre-mi">
-      <p className="label section-label">Sobre mí</p>
       <div className="about-layout">
-        <motion.figure initial={reduce ? false : 'hidden'} whileInView="visible" viewport={{ amount: 0.2 }}>
-          <motion.div
-            className="about-image"
-            variants={{ hidden: { clipPath: 'inset(0 0 100% 0)' }, visible: { clipPath: 'inset(0 0 0% 0)' } }}
-            transition={{ duration: reduce ? 0 : 0.65 }}
-          >
-            <img
-              src={asset('media/identity/antonio-con-camara.webp')}
-              alt="Antonio David Barranco Bueno de perfil, con la cámara en la mano"
-              width={1122}
-              height={1402}
-              loading="lazy"
-              decoding="async"
-            />
-          </motion.div>
-        </motion.figure>
+        <figure ref={figure} className="about-image">
+          <motion.img
+            style={reduce ? undefined : { y, scale: 1.07 }}
+            src={asset('media/identity/antonio-con-camara.webp')}
+            alt="Antonio David Barranco Bueno de perfil, con la cámara en la mano"
+            width={1122} height={1402} loading="lazy" decoding="async"
+          />
+        </figure>
         <div>
+          <p className="label section-label">Sobre mí</p>
           <FocusHeading as="h2" effect="name">{identity.givenNames} <em>{identity.familyNames}.</em></FocusHeading>
           {identity.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <Curriculum />
         </div>
       </div>
-      <Curriculum />
     </section>
   );
 }
@@ -109,6 +114,7 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="shell">
+        <div className="footer-monogram" aria-hidden="true">{identity.initials}<i>.</i></div>
         <div className="footer-base label">
           <div className="footer-credit">
             <span>Web realizada por <a href="https://rafaosunaa.github.io/">Rafael Osuna Ventura</a></span>
@@ -148,8 +154,37 @@ function useTouchPress() {
   }, []);
 }
 
+function useMagneticButtons() {
+  useEffect(() => {
+    const media = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+    const buttons = document.querySelectorAll<HTMLElement>('.hero-actions a, .nav-contact, .curriculum .button, .contact-primary');
+    const reset = () => buttons.forEach(button => button.style.removeProperty('translate'));
+    function move(event: PointerEvent) {
+      if (!media.matches || event.pointerType !== 'mouse') return;
+      const button = event.currentTarget as HTMLElement;
+      const bounds = button.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - .5;
+      const y = (event.clientY - bounds.top) / bounds.height - .5;
+      button.style.translate = `${x * 10}px ${y * 8}px`;
+    }
+    media.addEventListener('change', reset);
+    buttons.forEach(button => {
+      button.addEventListener('pointermove', move);
+      button.addEventListener('pointerleave', reset);
+    });
+    return () => {
+      media.removeEventListener('change', reset);
+      buttons.forEach(button => {
+        button.removeEventListener('pointermove', move);
+        button.removeEventListener('pointerleave', reset);
+      });
+    };
+  }, []);
+}
+
 function App() {
   useTouchPress();
+  useMagneticButtons();
   const [initialSection] = useState(() => {
     const fragment = window.location.hash.slice(1);
     return fragment === 'contenido' || navigation.some(([, id]) => id === fragment) ? fragment : undefined;
