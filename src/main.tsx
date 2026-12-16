@@ -84,26 +84,57 @@ function Curriculum() {
   );
 }
 
+function ProfileSeal() {
+  return (
+    <svg className="profile-seal" viewBox="-70 -70 140 140" aria-hidden="true">
+      <defs>
+        <path id="profile-arc" d="M-50 0a50 50 0 0 1 100 0" />
+        <path id="profile-base" d="M-58 0a58 58 0 0 0 116 0" />
+      </defs>
+      <circle r="69" fill="#252e20" />
+      <circle r="64" stroke="currentColor" strokeWidth=".8" fill="none" />
+      <circle r="42" stroke="currentColor" strokeDasharray="1 3" fill="none" />
+      <g fill="currentColor">
+        <text><textPath href="#profile-arc" startOffset="50%">Dirección y producción</textPath></text>
+        <text><textPath href="#profile-base" startOffset="50%">Audiovisual</textPath></text>
+        <circle cx="-54" cy="8" r="2" /><circle cx="54" cy="8" r="2" />
+        <g className="profile-iris" stroke="#252e20" strokeWidth="2" strokeLinejoin="round">
+          {Array.from({ length: 6 }, (_, i) => (
+            <path key={i} transform={`rotate(${i * 60})`} d="M-29.66 -12A32 32 0 0 1 -4.44 -31.69L6.93 -12Z" />
+          ))}
+        </g>
+      </g>
+    </svg>
+  );
+}
+
 function About() {
   const reduce = useReducedMotion();
   const figure = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: figure, offset: ['start end', 'end start'] });
   const y = useTransform(scrollYProgress, [0, 1], ['-3%', '3%']);
+  const [lead, ...paragraphs] = identity.bio;
   return (
     <section className="section shell" id="sobre-mi">
       <div className="about-layout">
-        <figure ref={figure} className="about-image">
-          <motion.img
-            style={reduce ? undefined : { y, scale: 1.07 }}
-            src={asset('media/identity/antonio-con-camara.webp')}
-            alt="Antonio David Barranco Bueno de perfil, con la cámara en la mano"
-            width={1122} height={1402} loading="lazy" decoding="async"
-          />
-        </figure>
-        <div>
+        <div className="about-heading">
           <p className="label section-label">Sobre mí</p>
           <FocusHeading as="h2" effect="name">{identity.givenNames} <em>{identity.familyNames}.</em></FocusHeading>
-          {identity.bio.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+        </div>
+        <figure ref={figure} className="about-photo">
+          <div className="about-image">
+            <motion.img
+              style={reduce ? undefined : { y, scale: 1.07 }}
+              src={asset('media/identity/antonio-con-camara.webp')}
+              alt="Antonio David Barranco Bueno de perfil, con la cámara en la mano"
+              width={1122} height={1402} loading="lazy" decoding="async"
+            />
+          </div>
+          <ProfileSeal />
+        </figure>
+        <div className="about-story">
+          <p className="about-lead"><q>{lead.replace(/\.$/, '')}</q>.</p>
+          {paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
           <Curriculum />
         </div>
       </div>
