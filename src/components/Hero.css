@@ -49,9 +49,50 @@
   to { opacity: 1; text-shadow: 0 0 0 transparent; color: #915f1e; }
 }
 
-.cine { margin-left: 12px; min-width: 0; }
-.cine__screen { position: relative; aspect-ratio: 16/9; }
-.cine__picture { width: 100%; height: 100%; object-fit: contain; }
+.cine { margin-left: clamp(24px, 3.2vw, 52px); min-width: 0; }
+.cine__screen {
+  --bezel: clamp(5px, .65vw, 10px);
+  position: relative; aspect-ratio: 16/9; isolation: isolate; perspective: 1400px;
+}
+.cine__screen::before {
+  content: ''; position: absolute; inset: auto 9% -12px; height: 20px;
+  border-radius: 50%; background: rgb(25 30 20 / 26%); filter: blur(16px); pointer-events: none;
+}
+.cine__glow {
+  position: absolute; inset: 6% 4%; width: 92%; height: 88%; pointer-events: none;
+  filter: blur(60px) saturate(1.6); opacity: .55;
+}
+.cine__frame {
+  position: absolute; inset: calc(-1 * var(--bezel)); padding: var(--bezel);
+  border-radius: calc(2.2 * var(--bezel));
+  background: linear-gradient(145deg, #4a5043, #232720 45%, #181b15);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 30px 60px -20px rgb(25 30 20 / 50%);
+}
+.cine__frame::after {
+  content: ''; position: absolute; inset: var(--bezel); pointer-events: none;
+  border-radius: calc(1.2 * var(--bezel));
+  background: linear-gradient(115deg, rgb(255 255 255 / 10%), transparent 40%);
+}
+.cine__picture {
+  width: 100%; height: 100%; object-fit: contain; background: #161812;
+  border-radius: calc(1.2 * var(--bezel));
+}
+/* Keep the 3D lettering on the paper until the film unfolds. */
+.cine__screen[data-intro="true"]::before,
+.cine__screen[data-intro="true"] .cine__frame { visibility: hidden; }
+@media (hover: hover) and (width > 800px) and (prefers-reduced-motion: no-preference) {
+  .cine__frame {
+    transform: rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+    transition: transform .25s ease-out;
+  }
+}
+@media (width <= 800px), (prefers-reduced-motion: reduce) {
+  .cine__glow { display: none; }
+}
+@media (width <= 800px) {
+  .cine__frame { box-shadow: inset 0 1px 0 rgb(255 255 255 / 18%), 0 12px 24px -10px rgb(25 30 20 / 42%); }
+  .cine__screen::before, .cine__frame::after { display: none; }
+}
 .cine__intro {
   /* The 16:9 frame occupies the central 822 units of the 900 × 552 composition. */
   position: absolute; width: 109.49%; max-width: none; left: 50%; top: 50%;
@@ -90,7 +131,7 @@
   .hero-actions .button { font-size: .75rem; }
   .button-row.hero-actions { gap: 21px; }
   .cine { margin: clamp(26px,7vw,45px) 0 0; }
-  .cine__bar { font-size: .625rem; gap: 10px; }
+  .cine__bar { margin-top: 18px; font-size: .625rem; gap: 10px; }
   .cine__bar strong { font-size: .5625rem; }
   .cine__button { width: 44px; height: 44px; }
 }

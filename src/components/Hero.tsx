@@ -1,18 +1,30 @@
-import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useCallback, useEffect, useRef, useState, type PointerEvent } from 'react';
+import { AnimatePresence, useInView, useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowUpRight, Pause, Play, Volume2, VolumeX } from 'lucide-react';
 import { identity, showreel } from '../content';
 import { asset } from '../media';
 import { FocusHeading } from './FocusHeading';
+import { Opening } from './Opening';
 import './Hero.css';
+
+const openingSessionKey = 'abb-opening-v6';
 
 function clock(seconds: number) {
   return [Math.floor(seconds / 60), Math.floor(seconds % 60)]
     .map(value => String(value).padStart(2, '0')).join(':');
 }
 
-function Showreel({ skipOpening }: { skipOpening: boolean }) {
+function tilt(event: PointerEvent<HTMLDivElement>) {
+  if (event.pointerType !== 'mouse' || !matchMedia('(hover: hover) and (width > 800px) and (prefers-reduced-motion: no-preference)').matches) return;
+  const frame = event.currentTarget;
+  const { left, top, width, height } = frame.getBoundingClientRect();
+  frame.style.setProperty('--tilt-x', `${(0.5 - (event.clientY - top) / height) * 10}deg`);
+  frame.style.setProperty('--tilt-y', `${((event.clientX - left) / width - 0.5) * 12}deg`);
+}
+
+function Showreel({ skipOpening, ready }: { skipOpening: boolean; ready: boolean }) {
   const reduce = useReducedMotion();
+  const glow = useRef<HTMLCanvasElement>(null);
   const screen = useRef<HTMLDivElement>(null);
   const reel = useRef<HTMLVideoElement>(null);
   const intro = useRef<HTMLVideoElement>(null);
@@ -24,7 +36,7 @@ function Showreel({ skipOpening }: { skipOpening: boolean }) {
   const [position, setPosition] = useState(0);
   const [duration, setDuration] = useState(31);
   const [failed, setFailed] = useState(false);
-  const shouldPlay = inView && (preference ?? !reduce);
+  const shouldPlay = ready && inView && (preference ?? !reduce);
 
   useEffect(() => {
     if (reduce) setOpening(false);
@@ -48,6 +60,35 @@ function Showreel({ skipOpening }: { skipOpening: boolean }) {
     };
   }, [opening, shouldPlay]);
 
+  useEffect(() => {
+    const video = reel.current;
+    const canvas = glow.current;
+    if (opening || reduce || !playing || !shouldPlay || failed || !video || !canvas) return;
+    const context = canvas.getContext('2d');
+    if (!context) return;
+    const desktop = matchMedia('(width > 800px)');
+    let timer: number | undefined;
+    const paint = () => {
+      if (!video.paused && video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA) {
+        context.drawImage(video, 0, 0, canvas.width, canvas.height);
+      }
+    };
+    const sync = () => {
+      window.clearInterval(timer);
+      if (!desktop.matches || document.hidden) return;
+      paint();
+      timer = window.setInterval(paint, 100);
+    };
+    sync();
+    desktop.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+    return () => {
+      window.clearInterval(timer);
+      desktop.removeEventListener('change', sync);
+      document.removeEventListener('visibilitychange', sync);
+    };
+  }, [opening, playing, shouldPlay, failed, reduce]);
+
   function toggle() {
     const video = opening ? intro.current : reel.current;
     if (!video) return;
@@ -58,14 +99,22 @@ function Showreel({ skipOpening }: { skipOpening: boolean }) {
 
   return (
     <div className="cine">
-      <div className="cine__screen" ref={screen}>
-        <video ref={reel} className="cine__picture" src={asset(showreel.full)}
-          poster={asset(showreel.poster)} preload="metadata" muted={muted} loop playsInline
-          aria-label="Showreel de Antonio David Barranco Bueno"
-          onLoadedMetadata={event => setDuration(event.currentTarget.duration)}
-          onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
-          onTimeUpdate={event => setPosition(event.currentTarget.currentTime)}
-          onError={() => setFailed(true)} />
+      <div className="cine__screen" ref={screen} data-intro={opening}
+        onPointerMove={tilt}
+        onPointerLeave={({ currentTarget }) => {
+          currentTarget.style.removeProperty('--tilt-x');
+          currentTarget.style.removeProperty('--tilt-y');
+        }}>
+        <canvas className="cine__glow" ref={glow} width={64} height={36} aria-hidden="true" />
+        <div className="cine__frame">
+          <video ref={reel} className="cine__picture" src={asset(showreel.full)}
+            poster={asset(showreel.poster)} preload="metadata" muted={muted} loop playsInline
+            aria-label="Showreel de Antonio David Barranco Bueno"
+            onLoadedMetadata={event => setDuration(event.currentTarget.duration)}
+            onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}
+            onTimeUpdate={event => setPosition(event.currentTarget.currentTime)}
+            onError={() => setFailed(true)} />
+        </div>
         {opening && <video ref={intro} className="cine__intro" aria-hidden="true"
           src={asset('videos/abb-entrada.mp4')} poster={asset('videos/abb-entrada.webp')}
           preload="auto" muted playsInline onEnded={() => setOpening(false)}
@@ -109,12 +158,27 @@ function Showreel({ skipOpening }: { skipOpening: boolean }) {
 }
 
 export function Hero({ skipOpening }: { skipOpening: boolean }) {
+  const reduce = useReducedMotion();
+  const [stage, setStage] = useState<'loading' | 'closing' | 'ready'>(() => {
+    if (skipOpening || reduce) return 'ready';
+    try { if (sessionStorage.getItem(openingSessionKey)) return 'ready'; } catch { /* Storage is optional. */ }
+    return 'loading';
+  });
+  const dismiss = useCallback(() => {
+    try { sessionStorage.setItem(openingSessionKey, '1'); } catch { /* Storage is optional. */ }
+    setStage('closing');
+  }, []);
+  const ready = stage === 'ready' || Boolean(reduce);
+
   return (
     <section id="inicio" className="hero-video">
+      <AnimatePresence onExitComplete={() => setStage('ready')}>
+        {!reduce && stage === 'loading' && <Opening onDismiss={dismiss} />}
+      </AnimatePresence>
       <div className="shell hero-grid">
         <div className="hero-copy">
           <p className="label hero-role">{identity.role}</p>
-          <FocusHeading as="h1" effect="focus">
+          <FocusHeading as="h1" effect="focus" enabled={ready}>
             <span className="hero-headline-first">{identity.headline}</span>{' '}
             <em className="hero-headline-emphasis">{identity.headlineEmphasis}</em>
           </FocusHeading>
@@ -124,7 +188,7 @@ export function Hero({ skipOpening }: { skipOpening: boolean }) {
             <a className="button button-outline" href="#contacto">Hablemos <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
         </div>
-        <Showreel skipOpening={skipOpening} />
+        <Showreel skipOpening={skipOpening} ready={ready} />
       </div>
     </section>
   );

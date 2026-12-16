@@ -65,7 +65,7 @@ npm run preview
 
 ## Estructura del portfolio
 
-- Una entrada de tres segundos presenta el monograma ABB en el espacio del reproductor. La navegación está disponible desde el inicio. Con movimiento reducido se omiten la entrada y la reproducción automática.
+- La precarga del objetivo dura tres segundos y se muestra una vez por sesión de pestaña. Después, la entrada 3D de ABB se reproduce en la portada y da paso al showreel. Los enlaces directos a secciones omiten ambas animaciones. Con movimiento reducido también se omiten la reproducción automática y el resplandor dinámico.
 - Cada ficha reúne sus piezas y puede mostrar resultados y testimonios. Los clientes sin piezas se muestran automáticamente como colaboraciones.
 - El showreel se reproduce en bucle y arranca silenciado. El visitante puede activar o silenciar el audio con el botón de sonido bajo la pantalla. Los fragmentos de Servicios proceden del showreel y son independientes del reproductor principal.
 
