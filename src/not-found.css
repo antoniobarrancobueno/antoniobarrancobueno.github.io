@@ -1,0 +1,73 @@
+@import '@fontsource-variable/instrument-sans/wght.css';
+@import '@fontsource-variable/cormorant-garamond/wght.css';
+@import '@fontsource-variable/newsreader/standard.css';
+@import '@fontsource-variable/newsreader/standard-italic.css';
+@import './style.css';
+
+body { min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; }
+.header-layout { gap: 12px; }
+.nav-contact { font-size: .85rem; font-weight: 650; }
+main { margin-block: auto; padding-block: clamp(24px, 4svh, 70px); text-align: center; }
+
+/* All dimensions of the film, including the perforations, follow the frame height. */
+.film {
+  font-size: clamp(8px, min(1vw, 1.3svh), 13px);
+  display: flex; align-items: center; justify-content: center; gap: .75em;
+  position: relative; overflow: hidden; background: #1b1c15;
+  padding-block: 2.8em; box-shadow: 0 16px 30px -20px #211b1373;
+}
+.film::before, .film::after {
+  content: ''; flex: none; width: max(42em, 50vw); height: 21em;
+  background: linear-gradient(to right, #10130955, #10130911), url('/videos/paisaje.webp') 62% 42% / max(100%, 56em) auto;
+  filter: saturate(.72) brightness(.82);
+}
+.film::after { background-image: linear-gradient(to left, #10130955, #10130911), url('/videos/fotograma-17.webp'); }
+.frame {
+  flex: none; display: flex; gap: 1.25em; align-items: center; justify-content: center;
+  width: 42em; height: 21em; color: var(--paper);
+  background: radial-gradient(ellipse at 50% 45%, #37402d, #20271b 68%, #151a12);
+}
+.frame::before, .frame::after {
+  content: ''; position: absolute; left: 0; right: 0; top: .69em; height: 1.42em;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 13'%3E%3Crect width='12' height='13' rx='2' fill='%23f6f3eb'/%3E%3C/svg%3E") center / auto 100% repeat-x;
+}
+.frame::after { top: auto; bottom: .69em; }
+.frame span { font: 430 16em/1 var(--serif); transform: translateY(.075em); }
+.lens { width: 13em; }
+.message { margin-top: clamp(36px, 6svh, 78px); }
+h1 { font: 480 clamp(3rem, 5.7vw, 5.8rem)/1.02 var(--serif); letter-spacing: -.035em; text-wrap: balance; }
+.message p { margin: 14px auto 26px; font-size: clamp(1rem, 1.2vw, 1.125rem); text-wrap: balance; color: var(--muted); }
+.button-row { justify-content: center; gap: 12px 26px; }
+.button-dark { border-radius: 30px; background: #303928; padding: 6px 23px 6px 6px; gap: 15px; }
+.button-dark svg { width: 36px; height: 36px; padding: 9px; border-radius: 50%; background: #ffffff1a; }
+.projects { padding-inline: 0; border: 0; }
+.projects::before { content: none; }
+.projects:is(:hover, :focus-visible) { color: var(--title-accent); }
+.footer-base { justify-content: center; text-align: center; border-top: 1px solid var(--line); font-size: .64rem; line-height: 1.7; padding-block: 22px; }
+
+@media (max-width: 800px) {
+  .film { font-size: min(1.7vw, 10px); }
+  .nav-contact { padding-inline: 16px; }
+}
+@media (max-width: 540px) {
+  .film { font-size: 1.94vw; }
+  .film::before, .film::after { width: 30em; }
+  h1 { font-size: clamp(2.2rem, 11vw, 3.6rem); }
+  h1 em { display: block; font-size: 1.12em; }
+  .message p { max-width: 31ch; margin-block: 18px 24px; }
+  .button-row { gap: 6px 17px; }
+}
+@media (max-width: 360px) {
+  .logo small { display: none; }
+  .button-row { flex-direction: column; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .iris { animation: iris-open 1.45s cubic-bezier(.22,.7,.2,1) both; }
+  .message { animation: resolve .8s cubic-bezier(.2,.7,.2,1) backwards; }
+  .button svg { transition: transform .3s ease; }
+  .projects:hover svg { transform: translate(2px,-2px); }
+  .button-dark:hover svg { transform: translateX(-3px); }
+}
+@keyframes resolve {
+  from { transform: translateY(8px); opacity: .2; }
+}

@@ -68,6 +68,23 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Comprobar la página 404 en una ruta inexistente
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          document="$RUNNER_TEMP/404.html"
+          for attempt in {1..6}; do
+            if status=$(curl -sSL --max-time 10 -o "$document" -w '%{http_code}' "${PAGE_URL%/}/escena-no-encontrada/$GITHUB_SHA") &&
+               test "$status" = 404 &&
+               grep -Fq '404 · Escena no encontrada' "$document" &&
+               css=$(grep -oE '/assets/404-[[:alnum:]_-]+\.css' "$document") &&
+               curl -fsSL --max-time 10 "${PAGE_URL%/}$css" -o /dev/null; then
+              echo "HTTP 404 con la página personalizada y su hoja de estilos"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
       - name: Verificar los recursos públicos
         env:
           PAGE_URL: ${{ steps.deployment.outputs.page_url }}
