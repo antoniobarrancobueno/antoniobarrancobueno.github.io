@@ -22,6 +22,27 @@ function tilt(event: PointerEvent<HTMLDivElement>) {
   frame.style.setProperty('--tilt-y', `${((event.clientX - left) / width - 0.5) * 12}deg`);
 }
 
+const frames = ['food', 'shop', 'pottery', 'sunset'];
+
+function FilmStrip({ running }: { running: boolean }) {
+  return (
+    <div className="cine__strip" aria-hidden="true" data-running={running}>
+      {[0, 2].map(offset => (
+        <div className="cine__window" key={offset}>
+          {/* Repeat the opening frame so the film can loop without a visible cut. */}
+          <div className="cine__track">
+            {Array.from({ length: frames.length + 1 }, (_, index) => (
+              <div className="cine__cell" key={index} data-frame={frames[(offset + index) % frames.length]}>
+                <span className="cine__exposure" />
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function Showreel({ skipOpening, ready }: { skipOpening: boolean; ready: boolean }) {
   const reduce = useReducedMotion();
   const glow = useRef<HTMLCanvasElement>(null);
@@ -99,10 +120,7 @@ function Showreel({ skipOpening, ready }: { skipOpening: boolean; ready: boolean
 
   return (
     <div className="cine" data-intro={opening}>
-      <div className="cine__strip" aria-hidden="true">
-        <div className="cine__still" />
-        <div className="cine__still" />
-      </div>
+      <FilmStrip running={!opening && playing && shouldPlay && !failed} />
       <div className="cine__screen" ref={screen} data-intro={opening}
         onPointerMove={tilt}
         onPointerLeave={({ currentTarget }) => {
